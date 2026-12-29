@@ -60,23 +60,23 @@ struct HighProcessData {
 class IAIWorldLocation {
 public:
   virtual void Slot0() = 0;
-  virtual void Slot1() = 0;
-  virtual void Slot2() = 0;
-  virtual void Slot3() = 0;
-  virtual void Slot4() = 0;
-  virtual void Slot5() = 0;
-  virtual void Slot6() = 0;
-  virtual void Slot7() = 0;
-  virtual void Slot8() = 0;
-  virtual void Slot9() = 0;
-  virtual void Slot10() = 0;
-  virtual void Slot11() = 0;
-  virtual void Slot12() = 0;
-  virtual void Slot13() = 0;
-  virtual void Slot14() = 0;
-  virtual void Slot15() = 0;
-  virtual void Slot16() = 0;
-  virtual void Slot17() = 0;
+  virtual void Clone() = 0;
+  virtual void RecycleChildren() = 0;
+  virtual void IsInSameSpaceAs() = 0;
+  virtual void GetRefDistanceSqFrom() = 0;
+  virtual void IsRefAt() = 0;
+  virtual void GetOrientation() = 0;
+  virtual void GetLocationCoord() = 0;
+  virtual void GetParentCell() = 0;
+  virtual void GetWorldSpace() = 0;
+  virtual void GetOuterBoundRadius() = 0;
+  virtual void GetRadius() = 0;
+  virtual void IsMobile() = 0;
+  virtual void GetPathingShouldOrientAtEnd() = 0;
+  virtual void GetPreferSoftPathing() = 0;
+  virtual void GetPathingOrientAtEndTolerance() = 0;
+  virtual void GetWorldLocation() = 0;
+  virtual void IsSpherical() = 0;
   // The virtual call takes a hidden destination for the handle and returns its address.
   virtual Handle *GetReferenceHandle(Handle *result) = 0;
 };

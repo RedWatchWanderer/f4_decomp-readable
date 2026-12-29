@@ -10,8 +10,8 @@
 class hknpShape : public hkReferencedObject
 {
 public:
-    virtual void vfunc_20() const {}
-    virtual void vfunc_28() const {}
+    virtual void getType() const {}
+    virtual void calcSize() const {}
     virtual void calcAabb(const hkTransformf& transform, hkAabb& aabbOut) const {}
 
     hkUint16 m_flags;

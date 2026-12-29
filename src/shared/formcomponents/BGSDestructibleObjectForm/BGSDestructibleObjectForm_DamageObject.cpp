@@ -325,12 +325,12 @@ public:
 class BSFadeNode : public NiNode
 {
 public:
-    void ResetFade() { unknown1b4 = 1.0f; unknown1a4 = 1.0f; unknown1a0 = 1.0f; QFlags() |= 0x2000000000ui64; }
+    void ResetFade() { fPreviousMaxA = 1.0f; fCurrentDecalFade = 1.0f; unknown1a0 = 1.0f; QFlags() |= 0x2000000000ui64; }
     unsigned char unknown110[0x90];
     float unknown1a0;
-    float unknown1a4;
+    float fCurrentDecalFade;
     unsigned char unknown1a8[0xc];
-    float unknown1b4;
+    float fPreviousMaxA;
 };
 
 class NiControllerSequence
@@ -393,7 +393,7 @@ struct DestructibleObjectStage
     unsigned char ucHealthPercent;
     unsigned char ucFlags;
     unsigned char unknown003;
-    unsigned int unknown004;
+    unsigned int iSelfDamagePerSecond;
     BGSExplosion* pExplosion;
     BGSDebris* pDebris;
     unsigned int uiDebrisCount;
@@ -446,73 +446,73 @@ public:
     virtual void unknown020();
     virtual void unknown028();
     virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
     virtual bool AddChange(int aiChangeFlags); // +0x68
     virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
     virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
     virtual void unknown108();
     virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
     virtual void SetDelete(bool abDeleted); // +0x140
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void unknown190();
     virtual void unknown198();
     virtual void unknown1a0();
     virtual void unknown1a8();
-    virtual void unknown1b0();
-    virtual void unknown1b8();
-    virtual void unknown1c0();
-    virtual void unknown1c8();
-    virtual void unknown1d0();
-    virtual void unknown1d8();
-    virtual void unknown1e0();
-    virtual void unknown1e8();
-    virtual void unknown1f0();
-    virtual void unknown1f8();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
     virtual void unknown200();
-    virtual void unknown208();
-    virtual void unknown210();
-    virtual void unknown218();
-    virtual void unknown220();
-    virtual void unknown228();
-    virtual void unknown230();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
     virtual void unknown238();
-    virtual void unknown240();
-    virtual void unknown248();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
     void SetDestroyed(bool abDestroyed);
     bool IsDisabled() const { return (iFormFlags & 0x800) != 0; }
     bool IsDeleted() const { return (iFormFlags & 0x20) != 0; }
@@ -893,7 +893,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
         {
             if (pStage->ucStageIndex) uiNewStageIndex = pStage->ucStageIndex;
             if (pStage->pModel) { pModelSwap = pStage->pModel; uiModelSwapStage = uiStage; }
-            uiNewStageData = pStage->unknown004;
+            uiNewStageData = pStage->iSelfDamagePerSecond;
             uiNewStage = uiStage + 1;
             DestructibleObjectStage* pNextStage = GetStage(uiStage + 1);
             if ((pStage->ucFlags & 1) != 0 || (!abSelfDamage && pNextStage && (pNextStage->ucFlags & 8) != 0))
@@ -907,7 +907,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
         {
             uiOldStage = uiStage + 1;
             if (pStage->ucStageIndex) uiOldStageIndex = pStage->ucStageIndex;
-            uiOldStageData = pStage->unknown004;
+            uiOldStageData = pStage->iSelfDamagePerSecond;
         }
     }
     {

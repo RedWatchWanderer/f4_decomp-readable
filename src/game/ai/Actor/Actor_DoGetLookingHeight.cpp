@@ -91,21 +91,21 @@ class IMovementState
 {
 public:
     virtual ~IMovementState();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
+    virtual void DoGetEulerAngles();
+    virtual void DoGetMovementSpeed();
+    virtual void DoGetAnimationSpeed();
+    virtual void DoGetCurrentSpeed();
+    virtual void DoGetRotationSpeed();
+    virtual void DoGetMovementRotation();
+    virtual void DoGetCurrentMaxSpeeds();
+    virtual void DoGetMovementRadius();
+    virtual void DoGetMovementWidth();
+    virtual void DoGetMovementLength();
+    virtual void DoGetMovementHeight();
+    virtual void DoGetMovementPitch();
     virtual float DoGetLookingHeight() const = 0;
 };
 
@@ -224,13 +224,13 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventS
 {
 public:
     void* unk060;   // 0x60
-    void* unk068;   // 0x68
+    void* pSinksA_pBuffer;   // 0x68
     void* unk070;   // 0x70
     void* unk078;   // 0x78
-    void* unk080;   // 0x80
+    void* pPendingRegistersA_pBuffer;   // 0x80
     void* unk088;   // 0x88
     void* unk090;   // 0x90
-    void* unk098;   // 0x98
+    void* pPendingUnregistersA_pBuffer;   // 0x98
     void* unk0a0;   // 0xa0
     void* unk0a8;   // 0xa8
     void* unk0b0;   // 0xb0

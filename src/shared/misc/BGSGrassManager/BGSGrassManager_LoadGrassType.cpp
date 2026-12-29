@@ -126,44 +126,44 @@ class BSInstanceTriShape;
 class NiObject : public NiRefObject
 {
 public:
-    virtual void unknown010();
+    virtual void GetRTTI();
     virtual void unknown018();
     virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
     virtual NiObject* CreateClone(NiCloningProcess& arCloning);   // slot 26 (+0xd0)
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
     virtual void unknown140();
     virtual void unknown148();
     virtual void SetEffectState(NiObject* apEffect);   // slot 42 (+0x150)
@@ -285,7 +285,7 @@ public:
     uint64_t uiFlags;          // 0x30
     uint64_t unk38;            // 0x38
     uint64_t unk40;            // 0x40
-    uint64_t unk48;            // 0x48
+    uint64_t pFadeNode;            // 0x48
     uint64_t unk50;            // 0x50
     BSShaderMaterial* pMaterial;   // 0x58
     uint64_t unk60;            // 0x60
@@ -322,7 +322,7 @@ public:
     uint64_t unk118;           // 0x118
     uint64_t unk120;           // 0x120
     uint64_t unk128;           // 0x128
-    uint64_t unk130;           // 0x130
+    uint64_t kDepthRenderPassList_pPassList;           // 0x130
 };
 
 class BSGeometry : public NiAVObject
@@ -374,19 +374,19 @@ public:
 
     BSMultiStreamInstanceTriShape(BSTriShape* apSource, unsigned int auiFlags);
 
-    uint64_t unk140;           // 0x140
-    uint64_t unk148;           // 0x148
-    uint64_t unk150;           // 0x150
+    uint64_t spSkinInstance_m_pObject;           // 0x140
+    uint64_t pRendererData;           // 0x148
+    uint64_t uiVertexDesc;           // 0x150
     uint64_t unk158;           // 0x158
     uint64_t unk160;           // 0x160
     uint64_t unk168;           // 0x168
-    uint64_t unk170;           // 0x170
+    uint64_t GroupsA_pBuffer;           // 0x170
     uint64_t unk178;           // 0x178
     uint64_t unk180;           // 0x180
     uint64_t unk188;           // 0x188
     float fGrassRadius;        // 0x190
     unsigned int unk194;       // 0x194
-    uint64_t unk198;           // 0x198
+    uint64_t pfInstanceDataBuffer;           // 0x198
     uint64_t unk1a0;           // 0x1a0
     uint64_t unk1a8;           // 0x1a8
 };

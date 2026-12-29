@@ -111,13 +111,13 @@ class NiObjectNET
 {
 public:
     virtual void vf00();
-    virtual void vf01();
-    virtual void vf02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void vf03();
     virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual void* IsGeometry();
 
     NiExtraData* GetExtraData(const BSFixedString& arKey) const;
@@ -159,7 +159,7 @@ public:
     uint64_t unkE8;
     uint64_t unkF0;
     uint64_t unkF8;
-    uint64_t unk100;
+    uint64_t m_spCollisionObject_m_pObject;
     uint32_t uiFlags;
     uint32_t unk10C;
 };
@@ -170,7 +170,7 @@ public:
     template <class T>
     BSContainer::ForEachResult ForEachChild(const T& aFunctor) const;
 
-    uint64_t unk110;
+    uint64_t uiUserData;
     uint64_t unk118;
     uint64_t unk120;
     NiAVObject** ppChildren;

@@ -24,9 +24,9 @@ class hkTypeInfoRegistry
 public:
     virtual ~hkTypeInfoRegistry();
     virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void slot4();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void registerTypeInfo();
     virtual void finishLoadedObject(void* object, const char* className) const;
 };
 

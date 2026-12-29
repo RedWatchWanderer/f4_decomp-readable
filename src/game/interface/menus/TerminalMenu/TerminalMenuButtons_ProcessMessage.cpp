@@ -132,12 +132,12 @@ class TESFullName
 public:
     virtual ~TESFullName();
     virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk05();
     virtual void Unk06();
-    virtual void Unk07();
+    virtual void GetFullNameLength();
     virtual const char* GetFullName() const;
 };
 

@@ -27,16 +27,16 @@ struct ScriptVariable
 {
     ~ScriptVariable()
     {
-        if (unk10)
+        if (cName_pString)
         {
-            FreeMemory(unk10);
-            unk10 = 0;
+            FreeMemory(cName_pString);
+            cName_pString = 0;
         }
     }
 
     uint64_t unk00;  // +0x00
     uint64_t unk08;  // +0x08
-    void*    unk10;  // +0x10
+    void*    cName_pString;  // +0x10
     uint64_t unk18;  // +0x18
 };
 

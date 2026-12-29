@@ -274,7 +274,7 @@ struct hkbNodeInfo
     short m_index;                                        // 38
     unsigned char m_numParents;                           // 3a
     unsigned char m_countParents;                         // 3b
-    signed char unknown03c;                               // 3c
+    signed char m_flags_m_storage;                               // 3c
     uint8_t unknown03d[0x3];
 };
 

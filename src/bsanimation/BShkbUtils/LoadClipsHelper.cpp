@@ -44,10 +44,10 @@ public:
 
 	virtual void unknown020();
 	virtual void unknown028();
-	virtual void unknown030();
-	virtual void unknown038();
-	virtual void unknown040();
-	virtual void unknown048();
+	virtual void sampleIndividualTransformTracks();
+	virtual void sampleIndividualFloatTracks();
+	virtual void getSizeInBytes();
+	virtual void getNumOriginalFrames();
 	virtual void unknown050();
 	virtual void unknown058();
 	virtual void unknown060();
@@ -55,8 +55,8 @@ public:
 	virtual void unknown070();
 	virtual void unknown078();
 	virtual void unknown080();
-	virtual void unknown088();
-	virtual void unknown090();
+	virtual void getAnnotations();
+	virtual void requiresSkeleton();
 	virtual void unknown098();
 	virtual void setSkeleton(const hkaSkeleton* apSkeleton);
 
@@ -94,7 +94,7 @@ class hkbNode
 public:
 	void* unknown000;
 	unsigned __int64 unknown008;
-	void* unknown010;
+	void* m_variableBindingSet_m_pntr;
 	void* unknown018;
 	void* unknown020;
 	void* unknown028;
@@ -131,11 +131,11 @@ public:
 	void* unknown0a0;
 	void* unknown0a8;
 	void* unknown0b0;
-	int unknown0b8;
+	int m_userControlledTimeFraction;
 	short animationBindingIndex;
 	signed char mode;
-	signed char unknown0bf;
-	void* unknown0c0;
+	signed char m_flags;
+	void* m_animDatas_m_data;
 	void* unknown0c8;
 	void* animationControl;
 };
@@ -482,7 +482,7 @@ class BSTHashMap
 public:
 	void* unknown000;
 	void* unknown008;
-	void* unknown010;
+	void* m_variableBindingSet_m_pntr;
 	void* unknown018;
 	void* unknown020;
 	void* unknown028;
@@ -498,7 +498,7 @@ template <class TItem, class TAllocator, unsigned int CHUNK>
 class BSTObjectArena
 {
 public:
-	BSTObjectArena() : unknown008(0), unknown010(&unknown008), unknown018(0), unknown020(0), unknown028(0), unknown030(0), unknown038(0)
+	BSTObjectArena() : unknown008(0), m_variableBindingSet_m_pntr(&unknown008), unknown018(0), unknown020(0), unknown028(0), sampleIndividualTransformTracks(0), sampleIndividualFloatTracks(0)
 	{
 	}
 	~BSTObjectArena();
@@ -516,12 +516,12 @@ private:
 
 	TAllocator kAllocator;
 	void* unknown008;
-	void* unknown010;
+	void* m_variableBindingSet_m_pntr;
 	void* unknown018;
 	void* unknown020;
 	void* unknown028;
-	void* unknown030;
-	int unknown038;
+	void* sampleIndividualTransformTracks;
+	int sampleIndividualFloatTracks;
 };
 
 template <class TKey, class TValue, class TEntry, class TAllocator, unsigned int CHUNK, unsigned int FLAGS>
@@ -532,7 +532,7 @@ public:
 	{
 		TEntry* pRoot = static_cast<TEntry*>(kAllocator.Allocate(CHUNK));
 		pRoot->unknown068 = 0;
-		pRoot->unknown030 = 0;
+		pRoot->sampleIndividualTransformTracks = 0;
 		pRootEntry = pRoot;
 	}
 	~BSTBTreePolicy();
@@ -554,14 +554,14 @@ public:
 	{
 		void* unknown000;
 		void* unknown008;
-		void* unknown010;
+		void* m_variableBindingSet_m_pntr;
 		void* unknown018;
 		void* unknown020;
 		void* unknown028;
-		void* unknown030;
-		void* unknown038;
-		void* unknown040;
-		void* unknown048;
+		void* sampleIndividualTransformTracks;
+		void* sampleIndividualFloatTracks;
+		void* getSizeInBytes;
+		void* getNumOriginalFrames;
 		void* unknown050;
 		void* unknown058;
 		void* unknown060;

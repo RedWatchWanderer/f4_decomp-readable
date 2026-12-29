@@ -103,15 +103,15 @@ class CombatFormObject : public CombatObject
 class CombatInventoryItem : public CombatFormObject
 {
 public:
-    virtual void V07();
-    virtual void V08();
-    virtual void V09();
-    virtual void V10();
-    virtual void V11();
-    virtual void V12();
-    virtual void V13();
-    virtual void V14();
-    virtual void V15();
+    virtual void GetOptimalRange();
+    virtual void GetEquipRange();
+    virtual void CalculateScore();
+    virtual void Clone();
+    virtual void CheckBusy();
+    virtual void CheckShouldEquip();
+    virtual void GetResource();
+    virtual void Equip();
+    virtual void Unequip();
     virtual bool IsValid() const;   // slot 16 (+0x80)
 };
 

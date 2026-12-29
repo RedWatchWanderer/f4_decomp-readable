@@ -97,10 +97,10 @@ class __declspec(novtable) CombatObject
 {
 public:
     virtual ~CombatObject();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void v05();
     virtual void v06();
     unsigned int uiFlags;
@@ -128,12 +128,12 @@ public:
     float GetPathDistance() const;
     static float CalculateSpeed(Actor* apActor, SPEED aeSpeed);
 
-    virtual void v07();
+    virtual void Start();
     virtual void v08();
     virtual void v09();
     virtual void v10();
-    virtual void v11();
-    virtual void v12();
+    virtual void CheckFinalPathSegment();
+    virtual void CalculatePathLocation();
     virtual void SetSpeed(float afSpeed);
 
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActor;

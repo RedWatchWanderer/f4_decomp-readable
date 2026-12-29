@@ -25,28 +25,28 @@ public:
 class MagicCaster {
 public:
     virtual ~MagicCaster();
-    virtual void vfunc01();
-    virtual void vfunc02();
-    virtual void vfunc03();
-    virtual void vfunc04();
-    virtual void vfunc05();
-    virtual void vfunc06();
-    virtual void vfunc07();
-    virtual void vfunc08();
-    virtual void vfunc09();
-    virtual void vfunc10();
-    virtual void vfunc11();
-    virtual void vfunc12();
-    virtual void vfunc13();
+    virtual void Update();
+    virtual void CastSpellImmediate();
+    virtual void FindTouchTarget();
+    virtual void RequestCastImpl();
+    virtual void StartChargeImpl();
+    virtual void StartReadyImpl();
+    virtual void StartCastImpl();
+    virtual void FinishCastImpl();
+    virtual void InterruptCastImpl();
+    virtual void SpellCast();
+    virtual void CheckCast();
+    virtual void GetCasterStatsObject();
+    virtual void GetCasterAsActor();
     virtual TESObjectREFR* GetCasterStats(Actor*& a_actor); // +0x70 (14)
-    virtual void vfunc15();
-    virtual void vfunc16();
-    virtual void vfunc17();
-    virtual void vfunc18();
-    virtual void vfunc19();
-    virtual void vfunc20();
-    virtual void vfunc21();
-    virtual void vfunc22();
+    virtual void GetMagicNode();
+    virtual void ClearMagicNode();
+    virtual void SetCurrentSpellImpl();
+    virtual void SelectSpellImpl();
+    virtual void DeselectSpellImpl();
+    virtual void SetSkipCheckCast();
+    virtual void SetCastingTimerForCharge();
+    virtual void GetCastingSource();
     virtual bool IsDualCasting(); // +0xb8 (23)
 
 protected:

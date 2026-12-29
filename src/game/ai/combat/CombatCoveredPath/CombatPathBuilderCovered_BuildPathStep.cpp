@@ -150,7 +150,7 @@ class CombatNavmeshSearchNode
 public:
     CombatNavmeshSearchNode(const CombatNavmeshSearchNode& aOther)
         : unknown000(aOther.unknown000), unknown008(aOther.unknown008), unknown010(aOther.unknown010),
-          unknown020(aOther.unknown020), unknown024(aOther.unknown024), unknown026(aOther.unknown026), unknown027(aOther.unknown027)
+          unknown020(aOther.unknown020), unknown024(aOther.unknown024), ucGoalIndex(aOther.ucGoalIndex), unknown027(aOther.unknown027)
     {
     }
 
@@ -161,7 +161,7 @@ public:
     unsigned char unknown01c[4];
     unsigned int unknown020;
     unsigned short unknown024;
-    unsigned char unknown026;
+    unsigned char ucGoalIndex;
     unsigned char unknown027;
 };
 
@@ -311,7 +311,7 @@ public:
     unsigned char unknown000[8];
     NiPoint3 unknown010;
     unsigned char unknown01c[0xC0];
-    unsigned char unknown0dc;
+    unsigned char ActorAttributes_ucTraversalFlags;
     unsigned char unknown0dd[0x63];
     unsigned int hActor;
     CombatFlagsT<int> Flags;
@@ -329,13 +329,13 @@ class CombatPathingRequestCovered : public CombatPathingRequest
 public:
     virtual void FinishedSearch(CombatNavmeshSearch* apSearch) override;
 
-    CombatCoverSearch* unknown168;
-    BSPathingSolution* unknown170;
-    float unknown178;
-    float unknown17c;
-    float unknown180;
-    unsigned int unknown184;
-    unsigned int unknown188;
+    CombatCoverSearch* spCoverSearch_m_pObject;
+    BSPathingSolution* spPath_pPtr;
+    float Parameters_fAdvanceDistance;
+    float Parameters_fStopDistance;
+    float Parameters_fActorHeading;
+    unsigned int Parameters_uiCoverKey;
+    unsigned int uiPathNode;
     unsigned char unknown18c[4];
 };
 
@@ -670,16 +670,16 @@ void CombatPathBuilderCovered::BuildPathStep()
 {
     ExpiredNavmeshesAutoReadLock lockNavmeshes;
     CombatPathingRequestCovered* pRequest = static_cast<CombatPathingRequestCovered*>(spRequest.pPtr);
-    CombatCoverSearchData* pSearchData = &pRequest->unknown168->SearchData;
+    CombatCoverSearchData* pSearchData = &pRequest->spCoverSearch_m_pObject->SearchData;
 
-    BSScrapArray<BSPathingLocation> pathLocationArray(pRequest->unknown170->CurrentPathingNodes.size);
-    BSTArray_BSPathingNode_BSTArrayHeapAllocator_ForEach_lambda_5f967448(&pRequest->unknown170->CurrentPathingNodes, PathLocationCapture(&pathLocationArray));
+    BSScrapArray<BSPathingLocation> pathLocationArray(pRequest->spPath_pPtr->CurrentPathingNodes.size);
+    BSTArray_BSPathingNode_BSTArrayHeapAllocator_ForEach_lambda_5f967448(&pRequest->spPath_pPtr->CurrentPathingNodes, PathLocationCapture(&pathLocationArray));
 
     float fLengthSoFar = (pRequest->unknown010 - pathLocationArray[0].Location).Length();
     float fTotalLength = fLengthSoFar;
     unsigned int uiBestIndex = (unsigned int)-1;
 
-    unsigned int uiNodeCount = pRequest->unknown170->CurrentPathingNodes.size;
+    unsigned int uiNodeCount = pRequest->spPath_pPtr->CurrentPathingNodes.size;
     BSScrapArray<BSTTuple<NiPoint3, float> > pathSegmentArray(uiNodeCount - 1);
     for (unsigned int i = 1; i < pathLocationArray.size; ++i)
     {
@@ -691,7 +691,7 @@ void CombatPathBuilderCovered::BuildPathStep()
         pathSegmentArray.Add(BSTTuple<NiPoint3, float>(kDirection, fSegmentLength));
     }
 
-    float fAngle = pRequest->unknown180;
+    float fAngle = pRequest->Parameters_fActorHeading;
     bool bAngleSet = fAngle < FLT_MAX;
     float fFactor;
     if (bAngleSet)
@@ -707,13 +707,13 @@ void CombatPathBuilderCovered::BuildPathStep()
             fAngle = 0.0f;
     }
 
-    float fPathVar = pRequest->unknown178;
+    float fPathVar = pRequest->Parameters_fAdvanceDistance;
 
     BSScrapArray<CombatNavmeshSearchNode> pathNodeArray(0x20);
     BSScrapArray<BSFastNavmeshEdgeHandle> pathLinkArray(0x20);
 
     static const float fMaxStepHeight = 64.0f; // Q14: a local static const here keeps the abs mask loaded once for the whole main loop
-    FindTriangleForLocationTraversableFilter filter(spRequest.pPtr->unknown0dc, 0.0f, fMaxStepHeight);
+    FindTriangleForLocationTraversableFilter filter(spRequest.pPtr->ActorAttributes_ucTraversalFlags, 0.0f, fMaxStepHeight);
 
     unsigned int uiFirstIndex = (unsigned int)-1;
     BSFastNavmeshTriLocation startLocation;
@@ -790,7 +790,7 @@ void CombatPathBuilderCovered::BuildPathStep()
 
             float fRemainingLength = fTotalLength - fLengthSoFar;
             float fBeforeSegment = fRemainingLength - fSegmentLength;
-            float fSearchVar = pRequest->unknown17c - fBeforeSegment;
+            float fSearchVar = pRequest->Parameters_fStopDistance - fBeforeSegment;
             float fEndDist = fCombatCoveredPathSearchEndDistance.uValue.f;
             if (!(fSearchVar > fEndDist))
                 fSearchVar = fEndDist;
@@ -810,10 +810,10 @@ void CombatPathBuilderCovered::BuildPathStep()
                         }
                     }
                     NiPoint3 kNewCenter = endLocation.Location + kScaled;
-                    pRequest->unknown168->SetThreatLocation(kNewCenter);
+                    pRequest->spCoverSearch_m_pObject->SetThreatLocation(kNewCenter);
                 }
 
-                pRequest->unknown168->ClearSearchData();
+                pRequest->spCoverSearch_m_pObject->ClearSearchData();
 
                 float fOutputMin = (bAngleSet && i - 1 == 0) ? fCombatCoveredPathCoverSearchRadiusStartMin.uValue.f : fCombatCoveredPathCoverSearchRadiusStartMax.uValue.f;
                 float fMapValue = (fPathVar - fLengthSoFar) - fOutputMin;
@@ -853,9 +853,9 @@ void CombatPathBuilderCovered::BuildPathStep()
 
                 pSearchArea->unknown010.AddShape<CombatMathUtilities::Sphere>(CombatMathUtilities::Sphere(pathLocationArray[0].Location, fFactor), 0, CombatFlagsT<char>(1));
 
-                pRequest->unknown168->SetSearchArea(pSearchArea);
-                if (pRequest->unknown184 != 0)
-                    pRequest->unknown168->AddCoverKey(pRequest->unknown184);
+                pRequest->spCoverSearch_m_pObject->SetSearchArea(pSearchArea);
+                if (pRequest->Parameters_uiCoverKey != 0)
+                    pRequest->spCoverSearch_m_pObject->AddCoverKey(pRequest->Parameters_uiCoverKey);
 
                 if (navmeshSearch.Search() == CombatNavmeshSearch::STATE_1)
                 {
@@ -865,12 +865,12 @@ void CombatPathBuilderCovered::BuildPathStep()
                     CombatNavmeshSearchNode* pNode0 = static_cast<CombatNavmeshSearchNode*>(navmeshSearch.NodeArray.QBuffer());
                     pNode0->unknown010 = pFirst->Location;
                     for (unsigned int j = 0; j < uiFirstIndex; ++j)
-                        BSTArray_BSPathingNode_BSTArrayHeapAllocator_Add(&spSolution.pPtr->CurrentPathingNodes, &static_cast<BSPathingNode*>(pRequest->unknown170->CurrentPathingNodes.QBuffer())[j]);
+                        BSTArray_BSPathingNode_BSTArrayHeapAllocator_Add(&spSolution.pPtr->CurrentPathingNodes, &static_cast<BSPathingNode*>(pRequest->spPath_pPtr->CurrentPathingNodes.QBuffer())[j]);
 
                     if (ConstructPath(&navmeshSearch))
                     {
                         unsigned short usShapeId = usCoveredPathShapeIDConst;
-                        pRequest->unknown188 = i;
+                        pRequest->uiPathNode = i;
                         pRequest->RemoveSearchAreas(usShapeId);
                         eState = STATE_4;
                     }
@@ -892,8 +892,8 @@ void CombatPathBuilderCovered::BuildPathStep()
         segmentLinkArray.AppendTo<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>(pathLinkArray);
     }
 
-    pRequest->unknown168->ClearDebugData();
-    pRequest->unknown168->FinishedSearch();
-    pRequest->unknown168->FinishedPath();
+    pRequest->spCoverSearch_m_pObject->ClearDebugData();
+    pRequest->spCoverSearch_m_pObject->FinishedSearch();
+    pRequest->spCoverSearch_m_pObject->FinishedPath();
     eState = spSolution.pPtr->CurrentPathingNodes.size > 0 ? STATE_4 : STATE_5;
 }

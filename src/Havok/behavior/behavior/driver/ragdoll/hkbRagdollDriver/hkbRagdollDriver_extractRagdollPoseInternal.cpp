@@ -85,23 +85,23 @@ class hkbRagdollInterface : public hkReferencedObject
 {
 public:
     virtual void slot2() = 0;
-    virtual void slot3() = 0;
-    virtual void slot4() = 0;
+    virtual void clone() = 0;
+    virtual void scaleBy() = 0;
     virtual void* getRigidBody(int idx) const = 0;       // +0x38
-    virtual void slot6() = 0;
-    virtual void slot7() = 0;
+    virtual void getConstraintOfBone() = 0;
+    virtual void updateConstraints() = 0;
     virtual const hkaSkeleton* getSkeleton() const = 0;  // +0x50
-    virtual void slot9() = 0;
-    virtual void slot10() = 0;
-    virtual void slot11() = 0;
-    virtual void slot12() = 0;
-    virtual void slot13() = 0;
-    virtual void slot14() = 0;
-    virtual void slot15() = 0;
+    virtual void setSkeleton() = 0;
+    virtual void getPoseWorldSpace() = 0;
+    virtual void setPoseWorldSpace() = 0;
+    virtual void addToWorld() = 0;
+    virtual void removeFromWorld() = 0;
+    virtual void setRigidBodyDisabled() = 0;
+    virtual void isRigidBodyDisabled() = 0;
     virtual bool hasKeyframedBones() const = 0;          // +0x90
     virtual bool isBoneKeyframed(int idx) const = 0;     // +0x98
-    virtual void slot18() = 0;
-    virtual void slot19() = 0;
+    virtual void addRagdollToWorld() = 0;
+    virtual void setDisabledRigidBodiesSize() = 0;
     virtual int getNumBones() const = 0;                 // +0xb0
 };
 

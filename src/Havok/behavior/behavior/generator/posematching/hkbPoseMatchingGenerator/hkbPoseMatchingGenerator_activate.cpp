@@ -55,7 +55,7 @@ public:
     virtual bool isInWorld() const;
     virtual hkbRagdollInterface* clone() const;
     virtual void scaleBy(hkReal scale);
-    virtual void vf7();
+    virtual void getRigidBodyOfBone();
     virtual void vf8();
     virtual void updateConstraints();
     virtual const hkaSkeleton* getSkeleton() const;
@@ -98,12 +98,12 @@ public:
     void setData(hkbBehaviorGraphData* data);
     void generate(const hkbContext& context, class hkbGeneratorOutput& output, bool setCharacterPose,
                   hkReal timeOffset, bool doUpdateActiveNodesFirst);
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    virtual void collectBindables();
+    virtual void copyVariablesToMembers();
+    virtual void copyVariableToEnable();
     virtual void activate(const hkbContext& context);
     virtual void vf8();
-    virtual void vf9();
+    virtual void handleEvent();
     virtual void deactivate(const hkbContext& context);
     static void* operator new(size_t n) throw()
     {

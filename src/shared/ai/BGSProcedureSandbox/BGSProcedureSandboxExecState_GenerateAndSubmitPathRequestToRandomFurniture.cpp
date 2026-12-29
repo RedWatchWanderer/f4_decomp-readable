@@ -308,16 +308,16 @@ public:
     // Q14: inline setters for request goal flags and values
     void SetFlagA()
     {
-        unknown083 &= 0xfd;
-        unknown083 |= 1;
+        Goal_Location_uiClientData &= 0xfd;
+        Goal_Location_uiClientData |= 1;
     }
     void SetGoal(float afValue, float afRadius, float afDefaultRadius)
     {
-        unknown083 &= 0xf7;
-        unknown083 |= 4;
+        Goal_Location_uiClientData &= 0xf7;
+        Goal_Location_uiClientData |= 4;
         unknown048 = afValue;
         if (afRadius != afDefaultRadius)
-            unknown054 = afRadius;
+            Goal_fTargetAngleTolerance = afRadius;
     }
 
     uint64_t unknown010;
@@ -330,15 +330,15 @@ public:
     float unknown048;
     uint32_t unknown04c;
     uint32_t unknown050;
-    float unknown054;
+    float Goal_fTargetAngleTolerance;
     uint64_t unknown058;
     uint64_t unknown060;
     uint64_t unknown068;
     uint64_t unknown070;
     uint64_t unknown078;
     uint16_t unknown080;
-    uint8_t unknown082;
-    uint8_t unknown083;
+    uint8_t Goal_Location_uiFlags;
+    uint8_t Goal_Location_uiClientData;
     uint32_t unknown084;
     uint64_t unknown088;
     float fNormalizedSpeed;
@@ -348,7 +348,7 @@ public:
     uint64_t unknown0a8;
     uint64_t unknown0b0;
     uint16_t unknown0b8;
-    uint16_t unknown0ba;
+    uint16_t SearchParameters_uiFlags;
     uint32_t unknown0bc;
     uint64_t unknown0c0;
     uint64_t unknown0c8;
@@ -366,7 +366,7 @@ public:
     uint64_t unknown128;
     uint64_t unknown130;
     uint16_t unknown138;
-    uint8_t unknown13a;
+    uint8_t bDisablePathEndIdle;
     uint8_t unknown13b;
     uint32_t unknown13c;
 };
@@ -879,12 +879,12 @@ bool BGSProcedureSandboxExecState::GenerateAndSubmitPathRequestToRandomFurniture
                                             // Q14: stage rotation and normalized speed in locals before storing on sppathRequest
                                             float fRot = markersA[uiMarker].EntriesA[uiPoint].fRotation;
                                             sppathRequest->SetGoal(fRot, DEG_TO_RAD_BGSProcedureSandbox * fFurnitureMarkerAngleTolerance_uValue_str, FLT_MIN);
-                                            sppathRequest->unknown0ba &= 0xfffe;
+                                            sppathRequest->SearchParameters_uiFlags &= 0xfffe;
                                             if (markersA[uiMarker].EntriesA[uiPoint].fLeftFootAnimTime != FLT_MAX || markersA[uiMarker].EntriesA[uiPoint].fRightFootAnimTime != FLT_MAX)
                                             {
                                                 float fSpeed = apActor->GetNormalizedSpeedFromMoveMode(false, false);
                                                 sppathRequest->fNormalizedSpeed = fSpeed;
-                                                sppathRequest->unknown13a = 1;
+                                                sppathRequest->bDisablePathEndIdle = 1;
                                             }
                                             BSPathManager::QInstance()->BuildPath(sppathRequest, spPathToFurnitureQueue, true);
                                             // Q14: hold non-const MarkerData reference so the entry copy and marker ID share one base load

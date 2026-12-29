@@ -368,7 +368,7 @@ public:
     virtual void Unk_013();
     virtual void Unk_014();
     virtual void SetAccelerationDecelerationMult(float afAcceleration, float afDeceleration);
-    virtual void Unk_016();
+    virtual void GetPathRequest();
     virtual CombatPathingRequest* GetPathingRequest();
 };
 

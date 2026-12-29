@@ -639,8 +639,8 @@ public:
     uint64_t unk240, unk248, unk250, unk258, unk260, unk268, unk270, unk278, unk280, unk288, unk290, unk298;
     uint64_t unk2a0, unk2a8, unk2b0, unk2b8, unk2c0;
     uint32_t unk2c8;
-    uint16_t unk2cc;
-    uint8_t unk2ce;
+    uint16_t WeaponData_usRank;
+    uint8_t WeaponData_cAccuracyBonus;
     uint8_t eType;
 };
 

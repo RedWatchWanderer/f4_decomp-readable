@@ -37,8 +37,8 @@ class hkbSymbolIdMap
 public:
     virtual void slot0();
     virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual int getExternal(int aiId) const;
 };
 
@@ -77,14 +77,14 @@ class hkbNode
 public:
     virtual void slot0();
     virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void slot4();
-    virtual void slot5();
-    virtual void slot6();
-    virtual void slot7();
-    virtual void slot8();
-    virtual void slot9();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void collectBindables();
+    virtual void copyVariablesToMembers();
+    virtual void copyVariableToEnable();
+    virtual void activate();
+    virtual void update();
+    virtual void handleEvent();
     virtual void deactivate(const hkbContext& arContext);
 
     char m_baseFields[0x50];

@@ -101,7 +101,7 @@ public:
     virtual void __first_virtual_table_function__();
     virtual void deleteThisReferencedObject();
     virtual void unk1();
-    virtual void unk2();
+    virtual void filterBodyPairs();
     virtual bool isCollisionEnabled(
         int queryType,
         bool isQuery,

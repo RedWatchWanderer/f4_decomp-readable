@@ -135,12 +135,12 @@ public:
     virtual bool IsBoundAnimObject();        // slot 74
     virtual void* GetWaterType() const;      // slot 75
     virtual bool IsAutoCalc() const;         // slot 76 (+0x260)
-    virtual void v77(); virtual void v78(); virtual void v79(); virtual void v80(); virtual void v81();
-    virtual void v82(); virtual void v83(); virtual void v84(); virtual void v85(); virtual void v86();
-    virtual void v87(); virtual void v88(); virtual void v89(); virtual void v90(); virtual void v91();
-    virtual void v92(); virtual void v93(); virtual void v94(); virtual void v95(); virtual void v96();
-    virtual void v97(); virtual void v98(); virtual void v99(); virtual void v100(); virtual void v101();
-    virtual void v102(); virtual void v103();
+    virtual void SetAutoCalc(); virtual void v78(); virtual void UnClone3D(); virtual void IsMarker(); virtual void IsOcclusionMarker();
+    virtual void v82(); virtual void IncRef(); virtual void DecRef(); virtual void LoadGraphics(); virtual void CreateInstanceData();
+    virtual void GetBaseInstanceData(); virtual void GetAttachedMarkersVisible(); virtual void SetAttachedMarkersVisible(); virtual void QSupportsCountPerInstance(); virtual void SetObjectVoiceType();
+    virtual void GetObjectVoiceType(); virtual void GetSoundForTag(); virtual void v94(); virtual void v95(); virtual void GetActivateText();
+    virtual void CalculateDoFavor(); virtual void HandleRemoveItemFromContainer(); virtual void OnRemove3D(); virtual void OnCheckModels(); virtual void OnCopyReference();
+    virtual void OnFinishScale(); virtual void GetHasPLSpecTex();
     virtual TESCombatStyle* GetCombatStyle() const;          // slot 104 (+0x340)
     virtual void SetCombatStyle(TESCombatStyle* apStyle);    // slot 105 (+0x348)
     virtual void InitItemImpl();

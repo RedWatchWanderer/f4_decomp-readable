@@ -27,7 +27,7 @@ class hknpCollisionQueryCollector
 public:
     virtual void v0() = 0;                     // slot 0
     virtual void v1() = 0;                     // slot 1
-    virtual void v2() = 0;                     // slot 2
+    virtual void reset() = 0;                     // slot 2
     virtual void addHit(hknpCollisionResult const& hit) = 0;  // slot 3
 
     void* m_field8;                            // 0x08..0x10

@@ -40,9 +40,9 @@ public:
 class BSStorage {
 public:
     virtual ~BSStorage();
-    virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
     virtual BSStorageDefs::ErrorCode Read(uint64_t auiSize, void* apBuffer) const;
 
     template <class T>

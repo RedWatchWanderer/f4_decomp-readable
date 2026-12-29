@@ -47,12 +47,12 @@ public:
     virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
     virtual void V05(); virtual void V06(); virtual void V07(); virtual void V08(); virtual void V09();
     virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13(); virtual void V14();
-    virtual void V15(); virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
-    virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23(); virtual void V24();
-    virtual void V25(); virtual void V26(); virtual void V27(); virtual void V28(); virtual void V29();
-    virtual void V30(); virtual void V31(); virtual void V32(); virtual void V33(); virtual void V34();
-    virtual void V35(); virtual void V36(); virtual void V37(); virtual void V38(); virtual void V39();
-    virtual void V40(float afTime, bool abFlag);
+    virtual void IsNiTriBasedGeom(); virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom();
+    virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody(); virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject(); virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables();
+    virtual void SaveBinary(); virtual void IsEqual(); virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager();
+    virtual void Deactivate(float afTime, bool abFlag);
 };
 
 class NiControllerManager : public NiRefObject
@@ -270,7 +270,7 @@ void BShkbAnimationGraph::SetTargetImpl(NiAVObject& arRoot, bool abMapBonesC)
         {
             pManager->m_usFlags &= ~8;
             for (unsigned int i = 0; i < pManager->m_uiSequenceCount; ++i)
-                pManager->m_ppSequences[i]->V40(0.0f, false);
+                pManager->m_ppSequences[i]->Deactivate(0.0f, false);
         }
     }
 

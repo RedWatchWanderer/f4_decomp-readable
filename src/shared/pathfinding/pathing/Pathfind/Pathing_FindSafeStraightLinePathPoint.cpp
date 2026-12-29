@@ -224,7 +224,7 @@ public:
 class BSPathing {
 public:
   virtual ~BSPathing();
-  virtual void slot1();
+  virtual void GetPotentialNavMeshInfoForLocation();
   virtual void slot2();
   virtual void GetLoadedMeshes(BSScrapArray<const BSNavmeshInfo *> &);
   bool Pathfind(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> &,

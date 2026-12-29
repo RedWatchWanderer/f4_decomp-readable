@@ -172,12 +172,12 @@ class IAITarget {
 public:
     virtual ~IAITarget();
     virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void GetAsPackageLocation();
+    virtual void IsRefAtLocation();
     virtual ObjectHandle GetTargetHandle(AITargetContext &) const;
-    virtual void slot5();
-    virtual void slot6();
-    virtual void slot7();
+    virtual void GetObjectA();
+    virtual void GetAcquireType();
+    virtual void IsValidTarget();
     virtual bool HasNextTarget() const;
     virtual void AdvanceTarget();
 };

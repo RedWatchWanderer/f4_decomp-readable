@@ -159,7 +159,7 @@ public:
 
     bool TestFlag(unsigned int auiBit) const { return ((unknown020 >> auiBit) & 1) != 0; }
     unsigned int unknown020;
-    signed char unknown024;
+    signed char PackData_cPackType;
     uint8_t unknown025[0x1B];
     PackageTarget* unknown040;
 };
@@ -387,7 +387,7 @@ void AIProcess::GetTargetForPackage(Actor* apActor, TESPackage* apPackage, NiPoi
     {
         if (apPackage == CurrentPackage.pPackage)
             bIsCurrentPackage = true;   // Q14: whether this is the current package, kept for the bytes (the PDB lists no such local)
-        switch (apPackage->unknown024)
+        switch (apPackage->PackData_cPackType)
         {
         case 15:
         {
@@ -465,7 +465,7 @@ void AIProcess::GetTargetForPackage(Actor* apActor, TESPackage* apPackage, NiPoi
                 return;
             }
 
-            int iType1 = apPackage->unknown024;
+            int iType1 = apPackage->PackData_cPackType;
             switch (iType1)
             {
             case 1:
@@ -509,7 +509,7 @@ void AIProcess::GetTargetForPackage(Actor* apActor, TESPackage* apPackage, NiPoi
             float facquireDist;   // Q14: declared here for the stack-slot assignment and frame bytes
             if (!ObjectList.m_pkNext && !ObjectList.m_item)
             {
-                int iType2 = apPackage->unknown024;
+                int iType2 = apPackage->PackData_cPackType;
                 switch (iType2)
                 {
                 case 1:

@@ -41,8 +41,8 @@ public:
     virtual void v1() = 0;
     virtual void v2() = 0;
     virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
+    virtual void GetBufferInfo() = 0;
+    virtual void DoRead() = 0;
     virtual unsigned __int64 DoWrite(const void* apvBuffer, unsigned __int64 auiBytes) = 0;
     virtual void Seek(__int64 aiOffset, int aiWhence) = 0;
 

@@ -1024,14 +1024,14 @@ public:
     virtual void unknown070();
     virtual void unknown078();
     virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
+    virtual void SetCurrentSpellImpl();
+    virtual void SelectSpellImpl();
+    virtual void DeselectSpellImpl();
+    virtual void SetSkipCheckCast();
+    virtual void SetCastingTimerForCharge();
+    virtual void GetCastingSource();
+    virtual void GetIsDualCasting();
+    virtual void SetDualCasting();
     virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 
     uint8_t unknown008[0x40];

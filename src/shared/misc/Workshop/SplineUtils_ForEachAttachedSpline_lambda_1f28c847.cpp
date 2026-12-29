@@ -63,13 +63,13 @@ public:
     void* unk050;
     void* unk058;
     void* unk060;
-    void* unk068;
+    void* pSinksA_pBuffer;
     void* unk070;
     void* unk078;
-    void* unk080;
+    void* pPendingRegistersA_pBuffer;
     void* unk088;
     void* unk090;
-    void* unk098;
+    void* pPendingUnregistersA_pBuffer;
     void* unk0A0;
     void* unk0A8;
     void* unk0B0;
@@ -78,7 +78,7 @@ public:
     uint64_t unk0C8;
     uint64_t unk0D0;
     uint64_t unk0D8;
-    uint64_t unk0E0;
+    uint64_t data_pObjectReference;
     uint64_t unk0E8;
     void* pLoadedData;   // 0xf0
     void* pInventoryList;   // 0xf8

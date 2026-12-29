@@ -137,7 +137,7 @@ public:
 	float CalcCoverWaitTime() const;
 
 	CombatCoverLocation* pCoverLocation;
-	uint64_t unk08;
+	uint64_t spSuppressiveFireBehavior_m_pObject;
 	AITimer UpdateTimer;
 };
 
@@ -166,11 +166,11 @@ template<> NiPointer<CombatAimController>& NiPointer<CombatAimController>::opera
 class CombatPath : public NiRefObject
 {
 public:
-	virtual void unknown010();
-	virtual void unknown018();
-	virtual void unknown020();
-	virtual void unknown028();
-	virtual void unknown030();
+	virtual void GetObjectType();
+	virtual void SaveGame();
+	virtual void LoadGame();
+	virtual void Update();
+	virtual void Queue();
 	virtual void Start();
 };
 

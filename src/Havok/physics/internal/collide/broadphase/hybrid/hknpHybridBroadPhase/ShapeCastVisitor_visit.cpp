@@ -279,9 +279,9 @@ class hknpCollisionFilter
 public:
     virtual ~hknpCollisionFilter();
     virtual void unknown008();
-    virtual void unknown010();
+    virtual void getClassType();
     virtual void unknown018();
-    virtual void unknown020();
+    virtual void filterBodyPairs();
     virtual void unknown028();
     virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum queryType, const hknpQueryFilterData& queryFilterData, const hknpBody& body) const;
     virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum queryType, hknpBodyId queryBodyId, hknpBodyId targetBodyId) const;
@@ -293,7 +293,7 @@ class hknpShapeTagCodec
 public:
     virtual ~hknpShapeTagCodec();
     virtual void unknown008();
-    virtual void unknown010();
+    virtual void getClassType();
     virtual void unknown018();
     virtual void overrideInitialFilterData(hknpCollisionQueryType::Enum queryType, const hknpBody* body, const hknpShape* targetShape, hknpQueryFilterData* targetShapeFilterData) const;
 };

@@ -64,7 +64,7 @@ public:
 struct BSXAudio2StreamState
 {
     uint8_t unknown000[0x94];
-    unsigned char unknown094;
+    unsigned char LoopState;
 };
 
 class BSAudioManager
@@ -210,7 +210,7 @@ void BSXAudio2GameSound::SubmitStreamPacket(BSXAudio2DataSrc::StreamPacket& arPa
         if (((uiSoundTypeFlags & 0x800) != 0 || (uiSoundTypeFlags & 0x2000) != 0 || (uiSoundTypeFlags & 0x1000) != 0)
             && SampleIndexForDataOffset < uiloopStart
             && EndSampleIndex > uiloopStart
-            && spStreamState.pPtr->unknown094 != 0)
+            && spStreamState.pPtr->LoopState != 0)
         {
             submissionBuffer.PlayBegin = uiloopStart - SampleIndexForDataOffset;
         }

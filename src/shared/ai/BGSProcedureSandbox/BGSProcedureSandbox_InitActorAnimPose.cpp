@@ -330,16 +330,16 @@ public:
   virtual void Slot6();
   virtual void Slot7();
   virtual void Slot8();
-  virtual void Slot9();
-  virtual void Slot10();
-  virtual void Slot11();
-  virtual void Slot12();
-  virtual void Slot13();
-  virtual void Slot14();
-  virtual void Slot15();
-  virtual void Slot16();
-  virtual void Slot17();
-  virtual void Slot18();
+  virtual void GetWorldSpace();
+  virtual void GetOuterBoundRadius();
+  virtual void GetRadius();
+  virtual void IsMobile();
+  virtual void GetPathingShouldOrientAtEnd();
+  virtual void GetPreferSoftPathing();
+  virtual void GetPathingOrientAtEndTolerance();
+  virtual void GetWorldLocation();
+  virtual void IsSpherical();
+  virtual void GetAsRef();
   virtual bool IsValid() const;
 };
 class BSTArrayIteratorBase {
@@ -415,7 +415,7 @@ public:
   virtual void Slot0();
   virtual void Slot1();
   virtual void Slot2();
-  virtual void Slot3();
+  virtual void Save();
   virtual void Slot4();
   virtual void Slot5();
   virtual void Slot6();

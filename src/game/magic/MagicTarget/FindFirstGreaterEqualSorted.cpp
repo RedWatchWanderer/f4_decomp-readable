@@ -13,14 +13,14 @@ public:
     virtual ~ActiveEffect();                                                // 0x00
     virtual void AdjustForPerks(Actor* apCaster, MagicTarget* apTarget);    // 0x08
     virtual void OnAdd(MagicTarget* apTarget);                              // 0x10
-    virtual void Unknown18();                                               // 0x18
-    virtual void Unknown20();                                               // 0x20
-    virtual void Unknown28();                                               // 0x28
+    virtual void OnRemove();                                               // 0x18
+    virtual void GetVisualsTarget();                                               // 0x20
+    virtual void Update();                                               // 0x28
     virtual void EvaluateConditions(float afElapsed, bool abForce);         // 0x30
     virtual void EvaluateActiveStatus(float afElapsed, bool abForce);       // 0x38
-    virtual void Unknown40();                                               // 0x40
-    virtual void Unknown48();                                               // 0x48
-    virtual void Unknown50();                                               // 0x50
+    virtual void IsCausingHealthDamage();                                               // 0x40
+    virtual void IsCausingRadDamage();                                               // 0x48
+    virtual void SetLocation();                                               // 0x50
     virtual void SaveGame(BGSSaveFormBuffer* apBuffer) const;               // 0x58
     virtual void LoadGame(BGSLoadFormBuffer* apBuffer);                     // 0x60
     virtual void FinishLoadGame(BGSLoadFormBuffer* apBuffer);               // 0x68

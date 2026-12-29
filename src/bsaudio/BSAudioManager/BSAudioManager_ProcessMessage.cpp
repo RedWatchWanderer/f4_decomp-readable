@@ -548,10 +548,10 @@ public:
     virtual uint16_t GetCategoryAttenuation(BSISoundCategoryUtils::FadeType aeType) const;   // +0x30
     virtual void V07();
     virtual void V08();
-    virtual void V09();
+    virtual void SetCategoryPaused();
     virtual void V10();
-    virtual void V11();
-    virtual void V12();
+    virtual void SetCategoryMute();
+    virtual void GetMinFrequencyMult();
     virtual void V13();
     virtual bool QKeepsOutputModel() const;   // +0x70
 };
@@ -710,17 +710,17 @@ public:
     virtual void Copy(BSGameSound* apOther, bool abKeepState);    // +0x58
     virtual void UpdateLooping();                                 // +0x60
     virtual void V13();
-    virtual void V14();
-    virtual void V15();
-    virtual void V16();
+    virtual void DoApplyFrequency();
+    virtual void Seek();
+    virtual void WaitForSyncedSeek();
     virtual void SeekForClone(const BSGameSound& arOther);        // +0x88
-    virtual void V18();
-    virtual void V19();
-    virtual void V20();
-    virtual void V21();
-    virtual void V22();
-    virtual void V23();
-    virtual void V24();
+    virtual void PlayImpl();
+    virtual void PauseImpl();
+    virtual void StopImpl();
+    virtual void StartSyncedPlaybackImpl();
+    virtual void StopSyncedPlaybackImpl();
+    virtual void SetVolumeImpl();
+    virtual void RecalcAttenuationCurveImpl();
     virtual void DoApplyEffectChain();                            // +0xc8
     virtual void DoApplyReverbIndex();                            // +0xd0
 
@@ -772,7 +772,7 @@ public:
 
     uint64_t unk08[5];
     NiPoint3 vBeamEnd;                       // 0x30
-    uint32_t unk3c;
+    uint32_t BackupPosition_x;
     uint64_t unk40;
     struct {
         uint32_t uiFile;
@@ -831,7 +831,7 @@ public:
     virtual BSGameSound* CreateSound(const BSResource::ID& arFile);       // +0x18
     virtual void DestroySound(BSGameSound* apSound);                      // +0x20
     virtual void V05();
-    virtual void V06();
+    virtual void ApplyReverbType();
     virtual void SetTime(float afTime);                                   // +0x38
 
     BSAudioListener* pListener;   // 0x8

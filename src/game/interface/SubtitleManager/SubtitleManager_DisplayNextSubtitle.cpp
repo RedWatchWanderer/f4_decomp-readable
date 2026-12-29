@@ -34,10 +34,10 @@ class TESForm
 public:
     virtual ~TESForm();
 
-    uint64_t unk08;
-    uint32_t unk10;
+    uint64_t SourceFiles_pArray;
+    uint32_t iFormFlags;
     uint32_t formID;
-    uint16_t unk18;
+    uint16_t sInGameFormFlags;
     uint8_t formType;
     uint8_t unk1b[5];
 };
@@ -67,13 +67,13 @@ class TESFullName
 {
 public:
     virtual ~TESFullName();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Slot5();
     virtual void Slot6();
-    virtual void Slot7();
+    virtual void GetFullNameLength();
     virtual const char* GetFullName() const;
 };
 

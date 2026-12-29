@@ -377,22 +377,22 @@ class BSMergeInstancedTriShape;
 class BSGeometry
 {
 public:
-    virtual void v0() = 0;  virtual void v1() = 0;  virtual void v2() = 0;  virtual void v3() = 0;
-    virtual void v4() = 0;  virtual void v5() = 0;  virtual void v6() = 0;  virtual void v7() = 0;
-    virtual void v8() = 0;  virtual void v9() = 0;  virtual void v10() = 0; virtual void v11() = 0;
-    virtual void v12() = 0; virtual void v13() = 0; virtual void v14() = 0; virtual void v15() = 0;
-    virtual void v16() = 0; virtual void v17() = 0; virtual void v18() = 0; virtual void v19() = 0;
-    virtual void v20() = 0; virtual void v21() = 0; virtual void v22() = 0; virtual void v23() = 0;
-    virtual void v24() = 0; virtual void v25() = 0; virtual void v26() = 0; virtual void v27() = 0;
-    virtual void v28() = 0; virtual void v29() = 0; virtual void v30() = 0; virtual void v31() = 0;
-    virtual void v32() = 0; virtual void v33() = 0; virtual void v34() = 0; virtual void v35() = 0;
-    virtual void v36() = 0; virtual void v37() = 0; virtual void v38() = 0; virtual void v39() = 0;
-    virtual void v40() = 0; virtual void v41() = 0; virtual void v42() = 0; virtual void v43() = 0;
-    virtual void v44() = 0; virtual void v45() = 0; virtual void v46() = 0; virtual void v47() = 0;
-    virtual void v48() = 0; virtual void v49() = 0; virtual void v50() = 0; virtual void v51() = 0;
-    virtual void v52() = 0; virtual void v53() = 0; virtual void v54() = 0; virtual void v55() = 0;
-    virtual void v56() = 0; virtual void v57() = 0; virtual void v58() = 0; virtual void v59() = 0;
-    virtual void v60() = 0; virtual void v61() = 0; virtual void v62() = 0;
+    virtual void v0() = 0;  virtual void DeleteThis() = 0;  virtual void GetRTTI() = 0;  virtual void v3() = 0;
+    virtual void v4() = 0;  virtual void IsSwitchNode() = 0;  virtual void IsFadeNode() = 0;  virtual void IsMultiBoundNode() = 0;
+    virtual void IsGeometry() = 0;  virtual void IsTriStrips() = 0;  virtual void IsTriShape() = 0; virtual void IsDynamicTriShape() = 0;
+    virtual void IsSegmentedTriShape() = 0; virtual void IsSubIndexTriShape() = 0; virtual void IsNiGeometry() = 0; virtual void IsNiTriBasedGeom() = 0;
+    virtual void IsNiTriShape() = 0; virtual void IsParticlesGeom() = 0; virtual void IsParticleSystem() = 0; virtual void IsLinesGeom() = 0;
+    virtual void IsLight() = 0; virtual void IsBhkNiCollisionObject() = 0; virtual void IsBhkBlendCollisionObject() = 0; virtual void IsBhkRigidBody() = 0;
+    virtual void IsBhkLimitedHingeConstraint() = 0; virtual void IsbhkNPCollisionObject() = 0; virtual void CreateClone() = 0; virtual void LoadBinary() = 0;
+    virtual void LinkObject() = 0; virtual void RegisterStreamables() = 0; virtual void SaveBinary() = 0; virtual void IsEqual() = 0;
+    virtual void ProcessClone() = 0; virtual void PostLinkObject() = 0; virtual void StreamCanSkip() = 0; virtual void GetStreamableRTTI() = 0;
+    virtual void GetBlockAllocationSize() = 0; virtual void GetGroup() = 0; virtual void SetGroup() = 0; virtual void IsNiControllerManager() = 0;
+    virtual void UpdateControllers() = 0; virtual void PerformOp() = 0; virtual void AttachProperty() = 0; virtual void SetMaterialNeedsUpdate() = 0;
+    virtual void SetDefaultMaterialNeedsUpdateFlag() = 0; virtual void SetAppCulled() = 0; virtual void GetObjectByName() = 0; virtual void SetSelectiveUpdateFlags() = 0;
+    virtual void UpdateDownwardPass() = 0; virtual void UpdateSelectedDownwardPass() = 0; virtual void UpdateRigidDownwardPass() = 0; virtual void UpdateWorldBound() = 0;
+    virtual void UpdateWorldData() = 0; virtual void UpdateTransformAndBounds() = 0; virtual void UpdateTransforms() = 0; virtual void PreAttachUpdate() = 0;
+    virtual void PostAttachUpdate() = 0; virtual void OnVisible() = 0; virtual void UpdatePropertyControllers() = 0; virtual void GetSegmentData() = 0;
+    virtual void SetSegmentData() = 0; virtual void GetCustomIndexBuffer() = 0; virtual void IsBSCombinedTriShape() = 0;
     virtual BSMergeInstancedTriShape* IsBSMergeInstancedTriShape() = 0;
 
     unsigned char pad08[0x68];

@@ -1230,28 +1230,28 @@ public:
     virtual void unknown070();
     virtual void unknown078();
     virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
     virtual NiObject* CreateClone(NiCloningProcess& arProcess);
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
     virtual void unknown0f0();
     virtual void unknown0f8();
     virtual void unknown100();
-    virtual void unknown108();
+    virtual void PostLinkObject();
     virtual void unknown110();
-    virtual void unknown118();
+    virtual void GetStreamableRTTI();
     virtual void* unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
+    virtual void GetGroup();
+    virtual void SetGroup();
     virtual void unknown138();
 
     NiObject* Clone();
@@ -1281,24 +1281,24 @@ public:
 class NiAVObject : public NiObjectNET
 {
 public:
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled();
     virtual NiAVObject* unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
+    virtual void SetSelectiveUpdateFlags();
+    virtual void UpdateDownwardPass();
     virtual void unknown188();
-    virtual void unknown190();
-    virtual void unknown198();
-    virtual void unknown1a0();
-    virtual void unknown1a8();
-    virtual void unknown1b0();
-    virtual void unknown1b8();
-    virtual void unknown1c0();
-    virtual void unknown1c8();
+    virtual void UpdateRigidDownwardPass();
+    virtual void UpdateWorldBound();
+    virtual void UpdateWorldData();
+    virtual void UpdateTransformAndBounds();
+    virtual void UpdateTransforms();
+    virtual void PreAttachUpdate();
+    virtual void PostAttachUpdate();
+    virtual void OnVisible();
 
     uint8_t unknown028[0x8];
     NiTransform m_kLocal;   // 30

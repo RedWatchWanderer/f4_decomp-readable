@@ -363,13 +363,13 @@ public:
     virtual void Start();
     virtual void Unk_008();
     virtual void Unk_009();
-    virtual void Unk_010();
-    virtual void Unk_011();
-    virtual void Unk_012();
+    virtual void GetPathDistance();
+    virtual void CheckFinalPathSegment();
+    virtual void CalculatePathLocation();
     virtual void Unk_013();
     virtual void Unk_014();
-    virtual void Unk_015();
-    virtual void Unk_016();
+    virtual void SetAccelerationDecelerationMult();
+    virtual void GetPathRequest();
     virtual BSPathingRequest* GetRequest() const;
 
     static float GetNormalizedSpeed(SPEED aeSpeed);

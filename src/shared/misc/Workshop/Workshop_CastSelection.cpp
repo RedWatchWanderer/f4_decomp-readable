@@ -64,8 +64,8 @@ struct hknpBodyId;
 class hknpShape : public hkReferencedObject
 {
 public:
-    virtual void vf20() const;
-    virtual void vf28() const;
+    virtual void getType() const;
+    virtual void calcSize() const;
     virtual void calcAabb(const hkTransformf& transform, hkAabb& aabbOut) const;
 };
 class hknpBSCustomCollisionFilter;
@@ -621,24 +621,24 @@ public:
     uint64_t unk5e0;
     uint64_t unk5e8;
     uint64_t unk5f0;
-    uint64_t unk5f8;
+    uint64_t m_dirtyQualities_m_storage_m_words_m_data;
     uint64_t unk600;
     uint64_t unk608;
-    uint64_t unk610;
+    uint64_t m_shapeManager_m_mutableShapeInfos_m_data;
     uint64_t unk618;
-    uint64_t unk620;
+    uint64_t m_shapeManager_m_freeMutableShapeInfos_m_data;
     uint64_t unk628;
     uint64_t unk630;
-    uint64_t unk638;
-    uint64_t unk640;
-    uint64_t unk648;
-    uint64_t unk650;
+    uint64_t m_shapeTagCodec_m_pntr;
+    uint64_t m_nullShapeTagCodec;
+    uint64_t m_eventDispatcher_m_pntr;
+    uint64_t m_internalPhysicsCommandDispatcher_m_pntr;
     uint64_t unk658;
-    uint64_t unk660;
-    uint64_t unk668;
+    uint64_t m_postCollideTask;
+    uint64_t m_postSolveTask;
     uint64_t unk670;
-    uint64_t unk678;
-    uint64_t unk680;
+    uint64_t m_simulationContext;
+    uint64_t m_actionManager;
     uint64_t unk688;
     mutable hknpThreadSafetyCheck m_threadSafetyCheck;
 };
@@ -1011,17 +1011,17 @@ struct hknpShapeCastQuery : hknpCollisionQuery
         : shape(&sourceShape), accuracy(0.001f)
     {
         // body as the kept copy 0x140065000
-        unknown70 = 0;
-        unknown64 = 0.0f;
-        unknown68 = 0.0f;
+        m_body_m_storage = 0;
+        m_startTolerance_m_storage = 0.0f;
+        m_hitTolerance_m_storage = 0.0f;
         hkcdRay_setEndPoints_r21(ray, start, end, hkSimdFloat32::getConstant<HK_QUADREAL_1>());
     }
     const hknpShape* shape;
     hkcdRay ray;
     float accuracy;
-    float unknown64;
-    float unknown68;
-    void* unknown70;
+    float m_startTolerance_m_storage;
+    float m_hitTolerance_m_storage;
+    void* m_body_m_storage;
 };
 
 
@@ -1047,7 +1047,7 @@ static_assert(offsetof(hknpShapeCastQuery, shape) == 0x20, "shape pointer offset
 static_assert(offsetof(hknpShapeCastQuery, ray) + offsetof(hkcdRay, m_origin) == 0x30, "shape origin offset");
 static_assert(offsetof(hknpShapeCastQuery, ray) + offsetof(hkcdRay, m_invDirection) == 0x50, "shape inverse offset");
 static_assert(offsetof(hknpShapeCastQuery, accuracy) == 0x60, "shape accuracy offset");
-static_assert(offsetof(hknpShapeCastQuery, unknown70) == 0x70, "shape final pointer offset");
+static_assert(offsetof(hknpShapeCastQuery, m_body_m_storage) == 0x70, "shape final pointer offset");
 static_assert(sizeof(Workshop::hknpWorkshopCastCollector) == 0xb0, "collector extent");
 static_assert(offsetof(Workshop::hknpWorkshopCastCollector, hit) + offsetof(hknpCollisionResult, fraction) == 0x40, "fraction offset");
 static_assert(offsetof(Workshop::hknpWorkshopCastCollector, hit) + offsetof(hknpCollisionResult, targetBody) == 0x60, "body offset");

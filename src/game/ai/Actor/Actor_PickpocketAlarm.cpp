@@ -875,17 +875,17 @@ public:
     virtual ~TBO_InstanceData();
     virtual void unknownVirtual008();
     virtual void unknown010();
-    virtual void unknown018();
+    virtual void CreateKeywordData();
     virtual void unknown020();
-    virtual void unknown028();
+    virtual void DeleteBlockBashData();
     virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
+    virtual void GetEnchantmentArray();
+    virtual void DeleteEnchantmentArray();
+    virtual void CreateEnchantmentArray();
+    virtual void GetMaterialSwapArray();
     virtual void unknown058();
     virtual void unknown060();
-    virtual void unknown068();
+    virtual void GetWeight();
     virtual int GetValue() const;
 
     uint8_t unknown008[0x8];

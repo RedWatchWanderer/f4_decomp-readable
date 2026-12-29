@@ -21,15 +21,15 @@ class BGSPerkEntry
 public:
     BGSPerkEntry() : unk08(0) {}
 
-    virtual void Unk_00() {}
-    virtual void Unk_01() {}
-    virtual void Unk_02() {}
+    virtual void CheckConditionFilters() {}
+    virtual void GetFunction() {}
+    virtual void GetFunctionData() {}
     virtual void Unk_03() {}
-    virtual void Unk_04() {}
-    virtual void Unk_05() {}
-    virtual void Unk_06() {}
-    virtual void Unk_07() {}
-    virtual void Unk_08() {}
+    virtual void GetType() {}
+    virtual void ClearData() {}
+    virtual void InitItem() {}
+    virtual void Load() {}
+    virtual void SetConditionParams() {}
     virtual void Initialize(void* a_arg) {}
     virtual ~BGSPerkEntry() {}
 
@@ -56,17 +56,17 @@ public:
 class BGSEntryPointPerkEntry : public BGSPerkEntry
 {
 public:
-    BGSEntryPointPerkEntry() : unk18(0), unk20(0), unk28(0)
+    BGSEntryPointPerkEntry() : unk18(0), pConditionsArray(0), pParent(0)
     {
         unk10 = 0;
-        unk12 = 0;
+        Data_cNumConditions = 0;
     }
 
     uint16_t unk10;  // 0x10
-    uint8_t unk12;   // 0x12
+    uint8_t Data_cNumConditions;   // 0x12
     void* unk18;     // 0x18
-    void* unk20;     // 0x20
-    void* unk28;     // 0x28
+    void* pConditionsArray;     // 0x20
+    void* pParent;     // 0x28
 };
 
 BGSPerkEntry* BGSPerkEntry_CreatePerkEntryOfType(uint32_t a_type, void* a_arg)

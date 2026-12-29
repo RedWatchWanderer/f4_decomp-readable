@@ -335,7 +335,7 @@ class TESPackage
 {
 public:
     uint8_t unknown000[0xc0];
-    uint32_t unknown0c0;
+    uint32_t ePROCEDURE_TYPE;
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -682,7 +682,7 @@ void BGSProcedureFleeExecState::ProcessHigh(BGSProcessContext& arContext, bool a
     bool bPathingComplete = bCurrentRequest && rActor.IsPathingComplete();   // Q14: kept in a local for the two tests below (a register local, so the PDB does not list it)
 
     TESPackage* pRunningPackage = pProcess->GetPackageThatIsRunning();
-    bool bEssentialDown = pRunningPackage && (pRunningPackage->unknown0c0 == 0x32);
+    bool bEssentialDown = pRunningPackage && (pRunningPackage->ePROCEDURE_TYPE == 0x32);
 
     if (bFaceFleeTarget)
     {

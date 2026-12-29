@@ -69,8 +69,8 @@ class ImageSpaceManager;
 class BSLight {
 public:
     virtual void VFunc00();
-    virtual void VFunc08();
-    virtual void VFunc10();
+    virtual void DeleteThis();
+    virtual void SetLight();
     virtual bool GetIsShadowLight();
     virtual void GetProjection(unsigned int uiSplit, DirectX::XMMATRIX& aOut);
     virtual void VFunc28();

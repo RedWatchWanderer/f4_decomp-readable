@@ -210,10 +210,10 @@ protected:
     virtual void Slot22();
     virtual void Slot23();
     virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
+    virtual void StartRequest();
+    virtual void QueueRequest();
+    virtual void BuildPath();
+    virtual void CreateRequest();
     virtual CombatPathingRequest* CloneRequest();
 
     void UpdateRequest();

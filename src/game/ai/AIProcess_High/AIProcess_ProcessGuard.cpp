@@ -241,16 +241,16 @@ class IAIWorldLocation
 {
 public:
     virtual ~IAIWorldLocation();
-    virtual void unknown008();
+    virtual void Clone();
     virtual void unknown010();
     virtual void unknown018();
-    virtual void unknown020();
+    virtual void GetRefDistanceSqFrom();
     virtual bool IsRefAt(TESObjectREFR* apRef) const;
     virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
+    virtual void GetLocationCoord();
+    virtual void GetParentCell();
     virtual void unknown048();
-    virtual void unknown050();
+    virtual void GetOuterBoundRadius();
     virtual float GetRadius() const;
 };
 

@@ -366,7 +366,7 @@ public:
     virtual void _pad_vfunc_130();
     virtual void _pad_vfunc_131();
     virtual void _pad_vfunc_132();
-    virtual void vfunc_428();
+    virtual void InitHavok();
     virtual void _pad_vfunc_134();
     virtual void _pad_vfunc_135();
     virtual void Set3D(NiNode* apNode, bool abUpdate);
@@ -416,7 +416,7 @@ public:
     virtual void _pad_vfunc_180();
     virtual void _pad_vfunc_181();
     virtual void _pad_vfunc_182();
-    virtual bool vfunc_5b8(TESObjectCELL* apCell);
+    virtual bool OnAddCellPerformQueueReference(TESObjectCELL* apCell);
     virtual void _pad_vfunc_184();
     virtual void _pad_vfunc_185();
     virtual void _pad_vfunc_186();
@@ -509,7 +509,7 @@ public:
     virtual void _cpad_38();
     virtual void _cpad_39();
     virtual void _cpad_40();
-    virtual void vfunc_148(bool abFlag);
+    virtual void SetAltered(bool abFlag);
 
     unsigned char pad0[0x08];
     unsigned int uiFormFlags;       // +0x10
@@ -608,7 +608,7 @@ void TESObjectCELL::AddReference(TESObjectREFR* apRef, bool abOnTop)
             pWorldSpace->AddToPersistentRefData(apRef);
         }
         if (!TESDataHandler_bSaveLoad) {
-            this->vfunc_148(true);
+            this->SetAltered(true);
         }
         return;
     }
@@ -678,7 +678,7 @@ void TESObjectCELL::AddReference(TESObjectREFR* apRef, bool abOnTop)
     }
 
     if (!HasBit(apRef->uiFormFlags, 11) && apRef->Get3D() && !apRef->AsActor()) {
-        apRef->vfunc_428();
+        apRef->InitHavok();
     }
 
     if (!TESDataHandler_bSaveLoad && CheckRefWants3D(this, apRef)) {
@@ -693,7 +693,7 @@ void TESObjectCELL::AddReference(TESObjectREFR* apRef, bool abOnTop)
         if (attachNow) {
             if (p3D) {
                 AttachReference3D(apRef, abOnTop, true);
-            } else if (apRef->vfunc_5b8(this)) {
+            } else if (apRef->OnAddCellPerformQueueReference(this)) {
                 if (!HasBit(uiFormFlags, 13) || !apRef->AsActor()) {
                     Actor* pActor = apRef->AsActor();
                     if (pActor) {

@@ -358,62 +358,62 @@ public:
     void* unk180;                         // 0x180
     void* unk188;                         // 0x188
     void* unk190;                         // 0x190
-    void* unk198;                         // 0x198
-    void* unk1a0;                         // 0x1A0
-    void* unk1a8;                         // 0x1A8
-    void* unk1b0;                         // 0x1B0
-    void* unk1b8;                         // 0x1B8
-    void* unk1c0;                         // 0x1C0
-    void* unk1c8;                         // 0x1C8
-    void* unk1d0;                         // 0x1D0
-    void* unk1d8;                         // 0x1D8
-    void* unk1e0;                         // 0x1E0
-    void* unk1e8;                         // 0x1E8
-    void* unk1f0;                         // 0x1F0
-    void* unk1f8;                         // 0x1F8
-    void* unk200;                         // 0x200
-    void* unk208;                         // 0x208
-    void* unk210;                         // 0x210
-    void* unk218;                         // 0x218
-    void* unk220;                         // 0x220
-    void* unk228;                         // 0x228
-    void* unk230;                         // 0x230
-    void* unk238;                         // 0x238
-    void* unk240;                         // 0x240
-    void* unk248;                         // 0x248
-    void* unk250;                         // 0x250
-    void* unk258;                         // 0x258
-    void* unk260;                         // 0x260
-    void* unk268;                         // 0x268
-    void* unk270;                         // 0x270
-    void* unk278;                         // 0x278
-    void* unk280;                         // 0x280
-    void* unk288;                         // 0x288
-    void* unk290;                         // 0x290
-    void* unk298;                         // 0x298
-    void* unk2a0;                         // 0x2A0
-    void* unk2a8;                         // 0x2A8
-    void* unk2b0;                         // 0x2B0
-    void* unk2b8;                         // 0x2B8
-    void* unk2c0;                         // 0x2C0
-    void* unk2c8;                         // 0x2C8
-    void* unk2d0;                         // 0x2D0
-    void* unk2d8;                         // 0x2D8
-    void* unk2e0;                         // 0x2E0
-    void* unk2e8;                         // 0x2E8
-    void* unk2f0;                         // 0x2F0
-    void* unk2f8;                         // 0x2F8
-    void* unk300;                         // 0x300
-    void* unk308;                         // 0x308
-    void* unk310;                         // 0x310
-    void* unk318;                         // 0x318
-    void* unk320;                         // 0x320
-    void* unk328;                         // 0x328
-    void* unk330;                         // 0x330
-    void* unk338;                         // 0x338
-    void* unk340;                         // 0x340
-    void* unk348;                         // 0x348
-    ActorValueInfo* unk350;                // 0x350: the value a workshop object reads before Workshop::IsPowered
+    void* pPOWER_ARMOR_HEAD_CONDITION;                         // 0x198
+    void* pPOWER_ARMOR_TORSO_CONDITION;                         // 0x1A0
+    void* pPOWER_ARMOR_LEFT_ARM_CONDITION;                         // 0x1A8
+    void* pPOWER_ARMOR_RIGHT_ARM_CONDITION;                         // 0x1B0
+    void* pPOWER_ARMOR_LEFT_LEG_CONDITION;                         // 0x1B8
+    void* pPOWER_ARMOR_RIGHT_LEG_CONDITION;                         // 0x1C0
+    void* pRAD_HEALTH_MAX;                         // 0x1C8
+    void* pRADS;                         // 0x1D0
+    void* pFATIGUE_AP_MAX;                         // 0x1D8
+    void* pFATIGUE;                         // 0x1E0
+    void* pREFLECT_DAMAGE;                         // 0x1E8
+    void* pRESTORE_CONDITION_RATE;                         // 0x1F0
+    void* pRIGHT_ATTACK_CONDITION;                         // 0x1F8
+    void* pRIGHT_ITEM_CHARGE;                         // 0x200
+    void* pRIGHT_MOBILITY_CONDITION;                         // 0x208
+    void* pROTATION_SPEED_CONDITION;                         // 0x210
+    void* pSHIELD_PERKS;                         // 0x218
+    void* pSHOUT_RECOVERY_MULT;                         // 0x220
+    void* pSNEAK;                         // 0x228
+    void* pSPEECHCRAFT;                         // 0x230
+    void* pSPEED_MULT;                         // 0x238
+    void* pSTAMINA;                         // 0x240
+    void* pSTRENGTH;                         // 0x248
+    void* pSUSPICIOUS;                         // 0x250
+    void* pTELEKINESIS;                         // 0x258
+    void* pUNARMED_DAMAGE;                         // 0x260
+    void* pVANS_PERK;                         // 0x268
+    void* pWARD_POWER;                         // 0x270
+    void* pWAITING_FOR_PLAYER;                         // 0x278
+    void* pWATER_BREATHING;                         // 0x280
+    void* pWATER_WALKING;                         // 0x288
+    void* pWEAPON_SPEED_MULT;                         // 0x290
+    void* pWEAP_RELOAD_SPEED_MULT;                         // 0x298
+    void* pRESTORE_HEALTH_RATE;                         // 0x2A0
+    void* pRESTORE_AP_RATE;                         // 0x2A8
+    void* pAP_RATE_MULT;                         // 0x2B0
+    void* pRESTORE_RADS_RATE;                         // 0x2B8
+    void* pRADS_RATE_MULT;                         // 0x2C0
+    void* pRESTORE_FATIGUE_RATE;                         // 0x2C8
+    void* pFATIGUE_RATE_MULT;                         // 0x2D0
+    void* pCONDITION_RATE_MULT;                         // 0x2D8
+    void* pFIRE_RESISTANCE;                         // 0x2E0
+    void* pELECTRICAL_RESISTANCE;                         // 0x2E8
+    void* pFROST_RESISTANCE;                         // 0x2F0
+    void* pMAGIC_RESISTANCE;                         // 0x2F8
+    void* pRAD_INGESTION_RESISTANCE;                         // 0x300
+    void* pRAD_EXPOSURE_RESISTANCE;                         // 0x308
+    void* pENERGY;                         // 0x310
+    void* pENERGY_RESISTANCE;                         // 0x318
+    void* pPARALYSIS;                         // 0x320
+    void* pATTACK_CONDITION_ALT1;                         // 0x328
+    void* pATTACK_CONDITION_ALT2;                         // 0x330
+    void* pATTACK_CONDITION_ALT3;                         // 0x338
+    void* pPOWER_GENERATED;                         // 0x340
+    void* pPOWER_RADIATION;                         // 0x348
+    ActorValueInfo* pPOWER_REQUIRED;                // 0x350: the value a workshop object reads before Workshop::IsPowered
 };
 
 template <class T>
@@ -540,7 +540,7 @@ __forceinline bool IsTerminalUsable(const TESObjectREFR* apRef)
     bool bResult = true;
     if (Workshop::IsWorkshopItem(*apRef))
     {
-        const ActorValueInfo* pPower = BSTSingletonImplicit<ActorValue>::QInstance().unk350;
+        const ActorValueInfo* pPower = BSTSingletonImplicit<ActorValue>::QInstance().pPOWER_REQUIRED;
         if (apRef->GetBaseActorValue(*pPower) > 0.0f)
             bResult = Workshop::IsPowered(*const_cast<TESObjectREFR*>(apRef));
     }

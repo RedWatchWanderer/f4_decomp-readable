@@ -134,34 +134,34 @@ public:
     virtual void vfunc088();   // slot 17
     virtual void vfunc090();   // slot 18
     virtual void vfunc098();   // slot 19
-    virtual void vfunc0a0();   // slot 20
-    virtual void vfunc0a8();   // slot 21
-    virtual void vfunc0b0();   // slot 22
-    virtual void vfunc0b8();   // slot 23
-    virtual void vfunc0c0();   // slot 24
-    virtual void vfunc0c8();   // slot 25
-    virtual void vfunc0d0();   // slot 26
-    virtual void vfunc0d8();   // slot 27
-    virtual void vfunc0e0();   // slot 28
-    virtual void vfunc0e8();   // slot 29
-    virtual void vfunc0f0();   // slot 30
-    virtual void vfunc0f8();   // slot 31
-    virtual void vfunc100();   // slot 32
-    virtual void vfunc108();   // slot 33
-    virtual void vfunc110();   // slot 34
-    virtual void vfunc118();   // slot 35
-    virtual void vfunc120();   // slot 36
-    virtual void vfunc128();   // slot 37
-    virtual void vfunc130();   // slot 38
-    virtual void vfunc138();   // slot 39
-    virtual void vfunc140();   // slot 40
-    virtual void vfunc148();   // slot 41
-    virtual void vfunc150();   // slot 42
-    virtual void vfunc158();   // slot 43
-    virtual void vfunc160();   // slot 44
-    virtual void vfunc168();   // slot 45
-    virtual void vfunc170();   // slot 46
-    virtual void vfunc178();   // slot 47
+    virtual void IsLight();   // slot 20
+    virtual void IsBhkNiCollisionObject();   // slot 21
+    virtual void IsBhkBlendCollisionObject();   // slot 22
+    virtual void IsBhkRigidBody();   // slot 23
+    virtual void IsBhkLimitedHingeConstraint();   // slot 24
+    virtual void IsbhkNPCollisionObject();   // slot 25
+    virtual void CreateClone();   // slot 26
+    virtual void LoadBinary();   // slot 27
+    virtual void LinkObject();   // slot 28
+    virtual void RegisterStreamables();   // slot 29
+    virtual void SaveBinary();   // slot 30
+    virtual void IsEqual();   // slot 31
+    virtual void ProcessClone();   // slot 32
+    virtual void PostLinkObject();   // slot 33
+    virtual void StreamCanSkip();   // slot 34
+    virtual void GetStreamableRTTI();   // slot 35
+    virtual void GetBlockAllocationSize();   // slot 36
+    virtual void GetGroup();   // slot 37
+    virtual void SetGroup();   // slot 38
+    virtual void IsNiControllerManager();   // slot 39
+    virtual void SetSceneGraphObject();   // slot 40
+    virtual void UpdateWorldData();   // slot 41
+    virtual void Initialize();   // slot 42
+    virtual void Convert();   // slot 43
+    virtual void LockMotionImpl();   // slot 44
+    virtual void CreateInstance();   // slot 45
+    virtual void AddToWorld();   // slot 46
+    virtual void RemoveFromWorld();   // slot 47
     virtual void SetCollisionFilterInfo(CFilter aFilter);   // slot 48 (+0x180)
 
     hknpBSWorld* bhkNPCollisionObject_GetWorld();   // bhkNPCollisionObject::AccessWorld
@@ -213,8 +213,8 @@ public:
     unsigned int uiPackFlags;   // 0x20
     unsigned int unknown24;   // 0x24
     uint64_t unknown28;   // 0x28
-    uint64_t unknown30;   // 0x30
-    uint64_t unknown38;   // 0x38
+    uint64_t pPackData;   // 0x30
+    uint64_t pPackLoc;   // 0x38
     PackageTarget* pPackTarget;   // 0x40
     PackageTarget* GetPackTarget() const { return pPackTarget; }   // stand-in accessor (the target is read before the handle is built)
     uint64_t unknown048;   // 0x48
@@ -239,7 +239,7 @@ class TESRace
 {
 public:
     uint64_t unknown000;   // 0x0
-    uint64_t unknown008;   // 0x8
+    uint64_t SourceFiles_pArray;   // 0x8
     uint64_t unknown010;   // 0x10
     uint64_t unknown018;   // 0x18
     uint64_t unknown020;   // 0x20
@@ -339,7 +339,7 @@ public:
     uint64_t unknown0c0;   // 0xc0
     uint64_t unknown0c8;   // 0xc8
     uint64_t unknown0d0;   // 0xd0
-    unsigned int unknownd8;   // 0xd8
+    unsigned int hIdleTarget_iBits;   // 0xd8
     short sFormListNumb;   // 0xdc
     unsigned char ucLowProcessFlags;   // 0xde
     unsigned char ucProcessLevel;   // 0xdf
@@ -629,7 +629,7 @@ public:
     uint64_t unknown1d0;   // 0x1d0
     uint64_t unknown1d8;   // 0x1d8
     uint64_t unknown1e0;   // 0x1e0
-    uint64_t unknown1e8;   // 0x1e8
+    uint64_t pPendingRegistersA_pBuffer;   // 0x1e8
     uint64_t unknown1f0;   // 0x1f0
     uint64_t unknown1f8;   // 0x1f8
     uint64_t unknown200;   // 0x200
@@ -654,7 +654,7 @@ public:
     uint64_t unknown298;   // 0x298
     uint64_t unknown2a0;   // 0x2a0
     uint64_t unknown2a8;   // 0x2a8
-    uint64_t unknown2b0;   // 0x2b0
+    uint64_t pPendingUnregistersA_pBuffer;   // 0x2b0
     uint64_t unknown2b8;   // 0x2b8
     uint64_t unknown2c0;   // 0x2c0
     uint64_t unknown2c8;   // 0x2c8
@@ -662,23 +662,23 @@ public:
     uint64_t unknown2d8;   // 0x2d8
     uint64_t unknown2e0;   // 0x2e0
     uint64_t unknown2e8;   // 0x2e8
-    uint64_t unknown2f0;   // 0x2f0
-    uint64_t unknown2f8;   // 0x2f8
+    uint64_t pEditorLocForm;   // 0x2f0
+    uint64_t pEditorLocation;   // 0x2f8
     AIProcess* pCurrentProcess;   // 0x300
-    uint64_t unknown308;   // 0x308
-    uint64_t unknown310;   // 0x310
-    uint64_t unknown318;   // 0x318
-    uint64_t unknown320;   // 0x320
-    uint64_t unknown328;   // 0x328
-    uint64_t unknown330;   // 0x330
-    uint64_t unknown338;   // 0x338
+    uint64_t pActorMover;   // 0x308
+    uint64_t pSpeakingAnimArchType;   // 0x310
+    uint64_t spMovementController_pPtr;   // 0x318
+    uint64_t pInitialPackage;   // 0x320
+    uint64_t pCombatController;   // 0x328
+    uint64_t pVendorFaction;   // 0x330
+    uint64_t AVStorage_BaseValuesA_pBuffer;   // 0x338
     uint64_t unknown340;   // 0x340
     uint64_t unknown348;   // 0x348
-    uint64_t unknown350;   // 0x350
+    uint64_t AVStorage_ModifiersA_pBuffer;   // 0x350
     uint64_t unknown358;   // 0x358
     uint64_t unknown360;   // 0x360
     uint64_t unknown368;   // 0x368
-    uint64_t unknown370;   // 0x370
+    uint64_t pExclusiveBranch;   // 0x370
     uint64_t unknown378;   // 0x378
     uint64_t unknown380;   // 0x380
     uint64_t unknown388;   // 0x388
@@ -697,13 +697,13 @@ public:
     uint64_t unknown3f0;   // 0x3f0
     uint64_t unknown3f8;   // 0x3f8
     uint64_t unknown400;   // 0x400
-    uint64_t unknown408;   // 0x408
-    uint64_t unknown410;   // 0x410
+    uint64_t pCastPowerItems;   // 0x408
+    uint64_t pSelectedPower;   // 0x410
     TESRace* pRace;   // 0x418
-    uint64_t unknown420;   // 0x420
-    uint64_t unknown428;   // 0x428
+    uint64_t pPerks;   // 0x420
+    uint64_t spBiped_pPtr;   // 0x428
     uint64_t unknown430;   // 0x430
-    unsigned int unknown438;   // 0x438
+    unsigned int PerkArrayLock_uiLock;   // 0x438
     unsigned int uiFlags;   // 0x43c
     uint64_t unknown440;   // 0x440
     uint64_t unknown448;   // 0x448

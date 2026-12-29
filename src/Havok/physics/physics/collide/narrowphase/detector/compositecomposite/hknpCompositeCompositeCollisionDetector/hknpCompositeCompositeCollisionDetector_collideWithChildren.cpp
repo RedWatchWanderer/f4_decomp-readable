@@ -292,8 +292,8 @@ class __declspec(align(16)) hknpShape : public hkReferencedObject
     virtual int getShapeKeys(unsigned int* shapeKeysOut, int capacity, unsigned int previousKey,
                              const GetShapeKeysConfig& config) const;
     virtual int getLeafShapes(const unsigned int* keys, int numKeys, hknpShapeCollector* collector) const;
-    virtual void unknown0b0();
-    virtual void unknown0b8();
+    virtual void castRayImpl();
+    virtual void queryPointImpl();
     virtual void unknown0c0();
     virtual void unknown0c8();
     virtual int selectLevelOfDetail(const hknpSolverInfo& solverInfo, const hknpCdBody& cdBody, int detail) const;
@@ -363,8 +363,8 @@ struct hknpShapeTagCodec
 {
     virtual ~hknpShapeTagCodec();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void overrideInitialFilterData(hknpCollisionQueryType::Enum queryType, const hknpBody* body,
                                            const hknpShape* shape, hknpQueryFilterData* filterData) const;
     virtual void decode(unsigned short tag, hknpCollisionQueryType::Enum queryType, const hknpBody* body,
@@ -391,9 +391,9 @@ class hknpModifier
     };
 
     virtual void unknown00() = 0;
-    virtual void unknown08() = 0;
-    virtual void unknown10() = 0;
-    virtual void unknown18() = 0;
+    virtual void getEnabledFunctions() = 0;
+    virtual void manifoldCreatedCallback() = 0;
+    virtual void manifoldProcessCallback() = 0;
     virtual void unknown20() = 0;
     virtual void unknown28() = 0;
     virtual void unknown30() = 0;

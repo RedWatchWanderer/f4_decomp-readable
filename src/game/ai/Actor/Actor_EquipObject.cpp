@@ -236,11 +236,11 @@ public:
     uint64_t unknown020;   // 0x20
     uint64_t unknown028;   // 0x28
     uint64_t unknown030;   // 0x30
-    uint64_t unknown038;   // 0x38
+    uint64_t ObjectTemplate_ItemA_pBuffer;   // 0x38
     uint64_t unknown040;   // 0x40
     uint64_t unknown048;   // 0x48
     uint64_t unknown050;   // 0x50
-    uint64_t unknown058;   // 0x58
+    uint64_t PreviewTransform_pTransform;   // 0x58
     uint64_t unknown060;   // 0x60
 };
 
@@ -307,7 +307,7 @@ public:
 struct BGSZoomData
 {
     uint64_t unknown000;   // 0x0
-    uint64_t unknown008;   // 0x8
+    uint64_t SourceFiles_pArray;   // 0x8
     uint64_t unknown010;   // 0x10
     uint64_t unknown018;   // 0x18
     float fOverlayFOVMult;   // 0x20

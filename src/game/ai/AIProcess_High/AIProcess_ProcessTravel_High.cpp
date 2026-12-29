@@ -641,8 +641,8 @@ public:
     uint64_t unk240, unk248, unk250, unk258, unk260, unk268, unk270, unk278, unk280, unk288, unk290, unk298;
     uint64_t unk2a0, unk2a8, unk2b0, unk2b8, unk2c0;
     uint32_t unk2c8;
-    uint16_t unk2cc;
-    uint8_t unk2ce;
+    uint16_t WeaponData_usRank;
+    uint8_t WeaponData_cAccuracyBonus;
     uint8_t eType;
 };
 
@@ -1124,7 +1124,7 @@ public:
     void SetAIControlledPackage(bool abControlled);
 
     uint64_t unk490[0x12d];
-    uint32_t unkdf8;
+    uint32_t CharGenHUDMode;
     uint16_t unkdfc;
     uint8_t ucControlFlags;             // 0xdfe
 };
@@ -1204,10 +1204,10 @@ public:
     unsigned int uiPackageFlags;        // 0x20
     char cPackageType;                  // 0x24
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t pPackData;
     PackageLocation* pPackLoc;          // 0x38
     void* pPackTarget;                  // 0x40
-    uint64_t unk48;
+    uint64_t pIdleCollection;
     PackageSchedule Schedule;           // 0x50
     uint64_t unk60[12];
     PACKAGE_PROCEDURE_TYPE eProcedureType;   // 0xc0
@@ -1229,9 +1229,9 @@ public:
     virtual ~IMovementParameters();
     virtual void Unk08() const;
     virtual void Unk10() const;
-    virtual void Unk18() const;
-    virtual void Unk20() const;
-    virtual void Unk28() const;
+    virtual void GetDeceleration() const;
+    virtual void GetAngleAcceleration() const;
+    virtual void GetRotationSpeedMult() const;
     virtual unsigned int GetType() const;
 };
 
@@ -1396,7 +1396,7 @@ public:
     PathingRequestFlyLand();
 
     ObjectRefHandle hLandingMarker;     // 0x160
-    unsigned int unk164;
+    unsigned int GroundLocation_x;
     uint64_t unk168;
     LAND_TYPE eLandType;                // 0x170
     uint64_t unk178;
@@ -1520,22 +1520,22 @@ struct MiddleHighProcessData
     NiPoint3 MountPosition;             // 0xd0
     NiPoint3 FurnitureEntryPoint;       // 0xdc
     NiPoint3 LastFollowPosition;        // 0xe8
-    unsigned int unkf4;
+    unsigned int hBleedoutAttacker_iBits;
     uint64_t unkf8[85];
-    unsigned int unk3a0;
+    unsigned int fHeadHeightOffset;
     ObjectRefHandle hCurrentFurniture;  // 0x3a4
     uint64_t unk3a8[14];
     float fFurnitureAngle;              // 0x418
-    unsigned int unk41c;
+    unsigned int fFurnitureEntryFootstepDeltaTarget;
     float fPackageIdleTimer;            // 0x420
     unsigned int unk424;
     uint64_t unk428[10];
     int iFurnitureMarkerID;             // 0x478
-    unsigned int unk47c;
+    unsigned int iOccupiedFurnitureMarkerId;
     uint64_t unk480[2];
     unsigned int unk490;
     short sAnimActionSuccess;           // 0x494
-    unsigned short unk496;
+    unsigned short usUpdate3DModel;
     unsigned int unk498;
     bool bClothesChanged;               // 0x49c
 };
@@ -1551,12 +1551,12 @@ struct HighProcessData
 {
     uint64_t unk00[111];
     float fPackageEvalTimer;            // 0x378
-    unsigned int unk37c;
+    unsigned int fUseItemTimer;
     uint64_t unk380[59];
     unsigned int unk558;
     COMMAND_TYPE eCommandType;          // 0x55c
     uint64_t unk560[5];
-    unsigned char unk588;
+    unsigned char bProcedureDoesEquip;
     bool bForceRotate;                  // 0x589
 };
 static_assert(offsetof(HighProcessData, eCommandType) == 0x55c, "command type");

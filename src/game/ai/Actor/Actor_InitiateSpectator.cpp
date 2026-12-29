@@ -1032,7 +1032,7 @@ class BGSPackageDataList
 public:
     void RemapInterruptData(PACK_INTERRUPT_TARGET aeTarget, PACK_INTERRUPT_LOCATION aeLocation, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
 
-    uint64_t unk00;
+    uint64_t pDataA;
 };
 
 class ActorPackageData

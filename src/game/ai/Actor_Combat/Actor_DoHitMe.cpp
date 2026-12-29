@@ -686,21 +686,21 @@ public:
     virtual ~ActionInput();
 protected:
     ActionInput(ACTIONPRIORITY, TESObjectREFR*, BGSAction*, TESObjectREFR*, Data);
-    uint64_t unk08;   // 0x8
-    uint64_t unk10;   // 0x10
-    uint64_t unk18;   // 0x18
+    uint64_t spRef_m_pObject;   // 0x8
+    uint64_t spTargetRef_m_pObject;   // 0x10
+    uint64_t pAction;   // 0x18
     uint64_t unk20;   // 0x20
 };
 // The action's results: the animation events it sent and their outcome.
 class ActionOutput {
 public:
-    ActionOutput() : uiResult(0), unk40(0), unk48(0), unk50(0) {}
+    ActionOutput() : uiResult(0), pSequence(0), pAnimObjIdle(0), uiSequenceIndex(0) {}
     BSFixedString sAnimEvent;    // 0x28 in the action data
     BSFixedString sTargetEvent;  // 0x30
     unsigned int uiResult;       // 0x38
-    void* unk40;                 // 0x40
-    void* unk48;                 // 0x48
-    unsigned int unk50;          // 0x50
+    void* pSequence;                 // 0x40
+    void* pAnimObjIdle;                 // 0x48
+    unsigned int uiSequenceIndex;          // 0x50
 };
 class BGSActionData : public ActionInput, public ActionOutput {
 public:

@@ -11,8 +11,8 @@ public:
 struct hkBuiltinTypeRegistry {
     virtual ~hkBuiltinTypeRegistry();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual const hkTypeInfoRegistry* getLoadedObjectRegistry() const;
     virtual const hkClassNameRegistry* getClassNameRegistry() const;
 };

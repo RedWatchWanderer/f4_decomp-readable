@@ -84,16 +84,16 @@ inline void operator delete[](void* apMemory) { GetMemoryManager().Deallocate(ap
 class IPackageData {
 public:
     virtual ~IPackageData();
-    virtual void vf01();
-    virtual void vf02();
+    virtual void InitItem();
+    virtual void Load();
     virtual void Copy(const IPackageData* apSource);
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf10();
+    virtual void Compare();
+    virtual void Validate();
+    virtual void RemapInterruptData();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void GetDescription();
     virtual const BSFixedString& GetTypeName() const;
 };
 

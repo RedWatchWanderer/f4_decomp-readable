@@ -620,10 +620,10 @@ struct IMovementState : public IMovementInterface
     virtual ~IMovementState();
     virtual void unknown008();
     virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
+    virtual void DoGetLocation();
+    virtual void DoGetEulerAngles();
+    virtual void DoGetMovementSpeed();
+    virtual void DoGetAnimationSpeed();
     virtual float DoGetCurrentSpeed() const = 0;
 };
 

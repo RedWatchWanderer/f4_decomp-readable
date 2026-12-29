@@ -53,10 +53,10 @@ extern BSSpinLock MessageSpinLock;
 class BSAudio {
 public:
   virtual ~BSAudio();
-  virtual void Slot1();
-  virtual void Slot2();
-  virtual void Slot3();
-  virtual void Slot4();
+  virtual void Init();
+  virtual void Shutdown();
+  virtual void GetGameSound();
+  virtual void ReleaseGameSound();
   virtual const BSFixedString &GetName() const;
 };
 template <class T> struct IBSTCreator {

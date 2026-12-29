@@ -50,12 +50,12 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 class QueuedFile {
 public:
     virtual ~QueuedFile();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
+    virtual void GetDescription();
+    virtual void Run();
+    virtual void Finish();
+    virtual void Cancel();
+    virtual void Process();
+    virtual void PostProcess();
     virtual void SetPriority(IO_TASK_PRIORITY);
     char taskState[7];
     unsigned char priority;

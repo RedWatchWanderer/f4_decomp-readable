@@ -363,7 +363,7 @@ public:
     ActorHandle hAttacker;                           // +0x068
     ActorHandle hTarget;                             // +0x06c
     ActorHandle hLastTarget;                         // +0x070
-    unsigned int unk074;
+    unsigned int eCurrentStance;
     uint64_t unk078[31];                             // +0x078
     unsigned int uiCacheCount;                       // +0x170
     unsigned int unk174;

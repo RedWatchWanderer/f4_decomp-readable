@@ -80,9 +80,9 @@ public:
     virtual void unknown010();
     virtual void unknown018();
     virtual NiNode* IsNode();   // slot 4 (+0x20)
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual BSGeometry* IsGeometry();   // slot 8 (+0x40)
 };
 

@@ -95,12 +95,12 @@ class TESFullName
 public:
     virtual ~TESFullName();
     virtual void unknownVirtual008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void unknown028();
     virtual void unknown030();
-    virtual void unknown038();
+    virtual void GetFullNameLength();
     virtual const char* GetFullName() const;
 
 private:

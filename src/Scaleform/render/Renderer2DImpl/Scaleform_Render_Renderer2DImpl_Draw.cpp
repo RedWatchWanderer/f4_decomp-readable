@@ -18,7 +18,7 @@ public:
     virtual void* GetHandle();
     virtual void* GetParent();
     virtual void Free(void* memory);
-    virtual void* Slot68();
+    virtual void* ShouldTrySmallBlockPools();
     virtual void* AllocAutoHeap(void* owner, size_t size, HeapAllocInfo* info);
 };
 extern IMemoryHeap* Scaleform_Memory_pGlobalHeap;

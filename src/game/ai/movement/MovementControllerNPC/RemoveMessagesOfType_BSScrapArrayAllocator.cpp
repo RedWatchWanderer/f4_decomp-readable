@@ -6,7 +6,7 @@ extern "C" uint32_t MovementMessageWarpToLocation_GetClassType();
 class MovementMessage {
 public:
     virtual ~MovementMessage();
-    virtual void Unk01();
+    virtual void GetMessageType();
     virtual uint32_t GetType() const;
 };
 

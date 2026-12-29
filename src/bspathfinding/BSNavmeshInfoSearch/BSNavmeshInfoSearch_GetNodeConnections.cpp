@@ -58,7 +58,7 @@ template <class T, template <class> class Policy = BSTSmartPointerIntrusiveRefCo
 class BSPathingCell {
   public:
     virtual ~BSPathingCell();
-    virtual void Unk01();
+    virtual void GetType();
     virtual void Unk02();
     virtual void Unk03();
     virtual void Unk04();
@@ -116,7 +116,7 @@ class BSPathingDoor : public BSIntrusiveRefCounted {
   public:
     virtual ~BSPathingDoor();
     void IncRef() { _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount)); }
-    virtual void Unk01();
+    virtual void GetType();
     virtual void Unk02();
     virtual void Unk03();
     virtual void Unk04();
@@ -124,12 +124,12 @@ class BSPathingDoor : public BSIntrusiveRefCounted {
     virtual void Unk06();
     virtual void Unk07();
     virtual void Unk08();
-    virtual void Unk09();
+    virtual void IsClosing();
     virtual bool GetThisSideLocation(BSPathingLocation &arLocation) const;
     virtual bool GetOtherSideLocation(BSPathingLocation &arLocation) const;
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
+    virtual void GetThisSideHeading();
+    virtual void GetOtherSideHeading();
+    virtual void GetApproachDistance();
     virtual float GetTraversalCost() const;
     virtual void GetLockedDoor(BSTSmartPointer<BSPathingDoor> &aspDoor) const;
 };
@@ -137,7 +137,7 @@ class BSPathingDoor : public BSIntrusiveRefCounted {
 class BSPathingLockData {
   public:
     virtual ~BSPathingLockData();
-    virtual void Unk01();
+    virtual void GetType();
     virtual void Unk02();
     virtual bool CanTraverseDoor(const BSTSmartPointer<BSPathingDoor> &aspDoor, float &afCost) const;
     virtual bool CanUnlockDoor(const BSTSmartPointer<BSPathingDoor> &aspDoor) const;

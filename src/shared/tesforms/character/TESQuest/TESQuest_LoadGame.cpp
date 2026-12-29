@@ -502,7 +502,7 @@ public:
 	uint64_t unk10;
 	unsigned int unk18;
 	unsigned short unk1c;
-	unsigned char unk1e;
+	unsigned char bInitialized;
 	unsigned char eState;   // 0x1f
 };
 

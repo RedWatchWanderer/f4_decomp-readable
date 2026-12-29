@@ -195,7 +195,7 @@ public:
     virtual void OnVisible(NiCullingProcess&);
     void Update(NiUpdateData& akData);
     BSFixedString m_kName;
-    uint64_t unk018;     uint64_t unk020;
+    uint64_t m_spControllers_m_pObject;     uint64_t unk020;
     NiNode* m_pkParent;
     NiTransform m_kLocal;
     NiTransform m_kWorld;
@@ -288,7 +288,7 @@ namespace BSSkin
     class Instance
     {
     public:
-        uint64_t unk000;         uint64_t unk008;         uint64_t unk010;         uint64_t unk018;         uint64_t unk020;         uint64_t unk028;         uint64_t unk030;         uint64_t unk038;
+        uint64_t unk000;         uint64_t unk008;         uint64_t unk010;         uint64_t m_spControllers_m_pObject;         uint64_t unk020;         uint64_t unk028;         uint64_t unk030;         uint64_t unk038;
         BoneData* spBoneData;
         uint64_t unk048;         uint64_t unk050;         uint64_t unk058;
         NiTransform kPivotOriginOffset;

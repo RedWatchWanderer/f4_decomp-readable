@@ -86,8 +86,8 @@ public:
     Block64 Chunk2;
     uint64_t Field280;
     uint64_t Field288;
-    uint64_t Field290;
-    uint32_t Field298;
+    uint64_t m_pCurrCell;
+    uint32_t m_currRefOffset;
     FORM m_currentform;
 };
 
@@ -116,10 +116,10 @@ public:
     Block512 S7;
     Block512 S8;
     Block512 S9;
-    uint64_t Field1400;
-    uint64_t Field1408;
-    uint64_t Field1410;
-    uint64_t Field1418;
+    uint64_t pLoadQueuedPriorityCallback;
+    uint64_t pLoadQueuedPriorityStartedCallback;
+    uint64_t pPauseCallback;
+    uint64_t pResumeCallback;
     uint32_t uiIOThreadID;
 };
 

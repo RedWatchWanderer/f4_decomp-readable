@@ -310,10 +310,10 @@ class IMovementParameters : public BSIntrusiveRefCounted
 public:
     virtual ~IMovementParameters();
     virtual float GetNormalizedSpeed() const;
-    virtual void V10();
-    virtual void V18();
-    virtual void V20();
-    virtual void V28();
+    virtual void GetAcceleration();
+    virtual void GetDeceleration();
+    virtual void GetAngleAcceleration();
+    virtual void GetRotationSpeedMult();
     virtual unsigned int QClassType() const;
 };
 
@@ -629,14 +629,14 @@ class TESForm
 public:
     enum { FORM_ACTOR = 0x41 };
     virtual ~TESForm();
-    virtual void V008(); virtual void V010(); virtual void V018(); virtual void V020(); virtual void V028(); virtual void V030(); virtual void V038(); virtual void V040(); virtual void V048(); virtual void V050();
+    virtual void V008(); virtual void V010(); virtual void V018(); virtual void V020(); virtual void V028(); virtual void V030(); virtual void V038(); virtual void ClearData(); virtual void V048(); virtual void V050();
     virtual void V058(); virtual void V060(); virtual void V068(); virtual void V070(); virtual void V078(); virtual void V080(); virtual void V088(); virtual void V090(); virtual void V098(); virtual void V0A0();
     virtual void V0A8(); virtual void V0B0(); virtual void V0B8(); virtual void V0C0(); virtual void V0C8(); virtual void V0D0(); virtual void V0D8(); virtual void V0E0(); virtual void V0E8(); virtual void V0F0();
-    virtual void V0F8(); virtual void V100(); virtual void V108(); virtual void V110(); virtual void V118(); virtual void V120(); virtual void V128(); virtual void V130(); virtual void V138(); virtual void V140();
-    virtual void V148(); virtual void V150(); virtual void V158(); virtual void V160(); virtual void V168(); virtual void V170(); virtual void V178(); virtual void V180(); virtual void V188(); virtual void V190();
-    virtual void V198(); virtual void V1A0(); virtual void V1A8(); virtual void V1B0(); virtual void V1B8(); virtual void V1C0(); virtual void V1C8(); virtual void V1D0(); virtual void V1D8(); virtual void V1E0();
-    virtual void V1E8(); virtual void V1F0(); virtual void V1F8(); virtual void V200(); virtual void V208(); virtual void V210(); virtual void V218(); virtual void V220(); virtual void V228(); virtual void V230();
-    virtual void V238(); virtual void V240(); virtual void V248(); virtual void V250(); virtual void V258(); virtual void V260(); virtual void V268(); virtual void V270(); virtual void V278(); virtual void V280();
+    virtual void IsHeadtrackMarker(); virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle(); virtual void QIsLODLandObject(); virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox(); virtual void SetDelete();
+    virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound(); virtual void SavePreviewTransform(); virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater(); virtual void V190();
+    virtual void V198(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy(); virtual void BelongsInGroup(); virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual void GetFormEditorID(); virtual void SetFormEditorID(); virtual void IsParentForm();
+    virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate(); virtual void Activate(); virtual void SetFormID(); virtual void GetObjectTypeName(); virtual void QAvailableInGame(); virtual void GetObjectTemplate(); virtual void GetPreviewTransform(); virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots(); virtual void GetFilledSlotsImpl(); virtual void GetDesirability(); virtual void V250(); virtual void V258(); virtual void V260(); virtual void V268(); virtual void V270(); virtual void V278(); virtual void V280();
     virtual void V288(); virtual void V290(); virtual void V298(); virtual void V2A0(); virtual void V2A8(); virtual void V2B0(); virtual void V2B8(); virtual void V2C0(); virtual void V2C8(); virtual void V2D0();
     virtual void V2D8(); virtual void V2E0(); virtual void V2E8(); virtual void V2F0(); virtual void V2F8(); virtual void V300(); virtual void V308(); virtual void V310(); virtual void V318(); virtual void V320();
     virtual void V328(); virtual void V330();

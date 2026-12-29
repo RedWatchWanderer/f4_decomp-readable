@@ -60,7 +60,7 @@ class BGSPrimitive
 {
 public:
     uint64_t unk00;
-    uint32_t unk08;
+    uint32_t eType;
     NiPoint3 bounds;
 };
 

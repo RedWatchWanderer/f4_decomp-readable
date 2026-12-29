@@ -156,12 +156,12 @@ public:
     virtual ~TESRegionDataObjects();
     virtual void vf01();
     virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
+    virtual void GetID();
+    virtual void Copy();
+    virtual void Blend();
+    virtual void BlendInto();
+    virtual void Validate();
+    virtual void LoadRegionDataObjectsOld();
     virtual void vf09();
     virtual TESRegionObjectList* GetObjectList();                 // slot 10
     virtual bool LoadRegionDataObjects(TESFile* file);

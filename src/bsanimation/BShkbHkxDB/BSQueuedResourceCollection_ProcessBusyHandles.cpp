@@ -92,19 +92,19 @@ private:
 
     uint64_t unknown00;
     uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint64_t unknown20;
-    uint64_t unknown28;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
     uint64_t unknown30;
     uint64_t unknown38;
     uint64_t unknown40;
-    uint64_t unknown48;
-    uint64_t unknown50;
+    uint64_t spParent_m_pObject;
+    uint64_t pChildren;
     uint64_t unknown58;
     uint64_t unknown60;
     uint64_t unknown68;
-    uint64_t unknown70;
+    uint64_t pNext;
     uint64_t unknown78;
     uint64_t unknown80;
     uint64_t unknown88;
@@ -199,22 +199,22 @@ struct HandleArray {
 struct BSQueuedResourceCollectionBase {
     uint64_t unknown00;
     uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint64_t unknown20;
-    uint64_t unknown28;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
     uint64_t unknown30;
     uint64_t unknown38;
     uint64_t unknown40;
-    uint64_t unknown48;
-    uint64_t unknown50;
+    uint64_t spParent_m_pObject;
+    uint64_t pChildren;
     uint64_t unknown58;
     uint64_t unknown60;
     uint64_t unknown68;
-    uint64_t unknown70;
+    uint64_t pNext;
 
     uint32_t busyCount;
-    uint32_t unknown7c;
+    uint32_t ePreviousPriority;
     uint64_t unknown80;
 };
 

@@ -309,10 +309,10 @@ public:
     uint64_t unk0C8;
     uint64_t unk0D0;
     uint64_t unk0D8;
-    uint64_t unk0E0;
+    uint64_t data_pObjectReference;
     uint64_t unk0E8;
-    uint64_t unk0F0;
-    uint64_t unk0F8;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
     ExtraDataList* pExtraList;
 };
 
@@ -363,7 +363,7 @@ public:
     uint64_t unk0A0;
     uint64_t unk0A8;
     uint64_t unk0B0;
-    uint64_t unk0B8;
+    uint64_t WaterSet_pTable;
     uint64_t unk0C0;
     TESWorldSpace* pWorldSpace;
 };
@@ -377,10 +377,10 @@ extern BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS_BGSDynamicP
 TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);
 
 struct UnloadedRefData {
-    UnloadedRefData() : iRefID(0), unk04(0), unk08(0x7fff7fff) {}
+    UnloadedRefData() : iRefID(0), iParentSpaceID(0), unk08(0x7fff7fff) {}
 
     unsigned int iRefID;
-    unsigned int unk04;
+    unsigned int iParentSpaceID;
     unsigned int unk08;
 };
 
@@ -398,9 +398,9 @@ public:
             delete this;
     }
 
-    uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
+    uint64_t iKey;
+    uint64_t pLeft;
+    uint64_t pRight;
     uint64_t unk020;
     uint64_t unk028;
     long iRefCount;
@@ -455,7 +455,7 @@ void BGSLargeRefData::PromoteLargeRefsForCell(TESObjectCELL* apCell)
             TESObjectCELL* pskycell = pworld->GetSkyCell();
 
             UnloadedRefData refdata;
-            refdata.unk04 = pworld->iFormID;
+            refdata.iParentSpaceID = pworld->iFormID;
 
             unsigned int count = data->size;
             for (unsigned int i = 0; i < count; ++i) {

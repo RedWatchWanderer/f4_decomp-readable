@@ -480,16 +480,16 @@ public:
     unsigned int uiRefCount;                                           // 0x8
     BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator> Vertices;         // 0x10
     BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> Triangles;      // 0x28
-    uint64_t unk40;   // 0x40
+    uint64_t ExtraEdgeInfo_pBuffer;   // 0x40
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
+    uint64_t DoorPortals_pBuffer;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t ClosedDoors_pBuffer;
     uint64_t unk78;
     uint64_t unk80;
-    uint64_t unk88;
+    uint64_t CoverArray_pBuffer;
     uint64_t unk90;
     uint64_t unk98;
     uint64_t unka0;

@@ -36,13 +36,13 @@ class NiCamera;
 // The engine's per-frame update arguments
 class NiUpdateData {
 public:
-    NiUpdateData(float afTime = 0.0f, const NiCamera* apCamera = nullptr) : m_fTime(afTime), m_spCamera(apCamera), m_uiFlags(0), unk14(0), unk18(0) {}
+    NiUpdateData(float afTime = 0.0f, const NiCamera* apCamera = nullptr) : m_fTime(afTime), m_spCamera(apCamera), m_uiFlags(0), RenderObjects(0), FadeNodeDepth(0) {}
 
     float m_fTime;
     const NiCamera* m_spCamera;
     unsigned int m_uiFlags;
-    unsigned int unk14;
-    unsigned int unk18;
+    unsigned int RenderObjects;
+    unsigned int FadeNodeDepth;
 };
 
 class NiAVObject {

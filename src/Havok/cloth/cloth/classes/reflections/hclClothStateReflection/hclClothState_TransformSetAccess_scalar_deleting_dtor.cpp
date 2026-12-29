@@ -7,7 +7,7 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unk00();
-	virtual void Unk01();
+	virtual void blockAlloc();
 	virtual void blockFree(void* a_memory, int32_t a_numBytes);
 };
 
@@ -16,14 +16,14 @@ struct hkMemoryRouter
 	uint64_t unk00;              // 00
 	uint64_t unk08;              // 08
 	uint64_t unk10;              // 10
-	uint64_t unk18;              // 18
-	uint64_t unk20;              // 20
-	uint64_t unk28;              // 28
-	uint64_t unk30;              // 30
-	uint64_t unk38;              // 38
-	uint64_t unk40;              // 40
-	uint64_t unk48;              // 48
-	uint64_t unk50;              // 50
+	uint64_t m_stack_m_cur;              // 18
+	uint64_t m_stack_m_end;              // 20
+	uint64_t m_stack_m_firstNonLifoEnd;              // 28
+	uint64_t m_stack_m_cachedEmptySlab;              // 30
+	uint64_t m_stack_m_slabAllocator;              // 38
+	uint64_t m_stack_m_largeAllocator;              // 40
+	uint64_t m_stack_m_internalAllocator;              // 48
+	uint64_t m_temp;              // 50
 	hkMemoryAllocator* heap;     // 58
 };
 

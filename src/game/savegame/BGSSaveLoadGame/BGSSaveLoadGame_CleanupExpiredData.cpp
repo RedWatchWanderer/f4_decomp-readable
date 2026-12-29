@@ -95,7 +95,7 @@ struct BSTScatterTableDefaultHashPolicy {
 
 template <class E>
 struct BSTScatterTableHeapAllocator {
-    uint64_t unk00;
+    uint64_t pScrapHeap;
     E* entries;
 };
 
@@ -192,7 +192,7 @@ public:
     template <class F>
     bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
 
-    uint32_t unk00;
+    uint32_t pScrapHeap;
     uint32_t size;
     uint32_t freeCount;
     uint32_t lastFree;
@@ -287,7 +287,7 @@ public:
     __forceinline bool RemoveAt(const K& key) { return table.RemoveAt(key); }
     uint32_t size() const { return table.QSize(); }
 
-    uint64_t unk00;
+    uint64_t pScrapHeap;
     BSTScatterTableBase<BSTScatterTableTraits<K, V, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<K>,
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
 };
@@ -411,7 +411,7 @@ public:
     uint64_t unk030;
     uint64_t unk038;
     unsigned short cCellFlags;
-    uint16_t unk042;
+    uint16_t sCellGameFlags;
     uint32_t unk044;
     uint64_t unk048;
     uint64_t unk050;
@@ -468,7 +468,7 @@ public:
     BSTObjectArenaScrapAllocBase();
     ~BSTObjectArenaScrapAllocBase();
 
-    uint64_t unk00;
+    uint64_t pScrapHeap;
 };
 
 class BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
@@ -638,22 +638,22 @@ public:
     uint64_t unk0b0;
     uint64_t unk0b8;
     uint64_t unk0c0;
-    uint64_t unk0c8;
+    uint64_t QueuedMoveToEditorLocationArray_pBuffer;
     uint64_t unk0d0;
     uint64_t unk0d8;
     BGSSaveLoadReferencesMap ReferencesMap;
     uint64_t unk178;
     uint64_t unk180;
     uint64_t unk188;
-    uint64_t unk190;
+    uint64_t ChangedFormIDMap_pTerminator;
     uint64_t unk198;
-    uint64_t unk1a0;
+    uint64_t ChangedFormIDMap_pTable;
     uint64_t unk1a8;
     uint64_t unk1b0;
     uint64_t unk1b8;
-    uint64_t unk1c0;
+    uint64_t ReconstructForms_pTerminator;
     uint64_t unk1c8;
-    uint64_t unk1d0;
+    uint64_t ReconstructForms_pTable;
     uint64_t unk1d8;
     uint64_t unk1e0;
     uint64_t unk1e8;
@@ -685,18 +685,18 @@ public:
     uint64_t unk2b8;
     uint64_t unk2c0;
     uint64_t unk2c8;
-    uint64_t unk2d0;
+    uint64_t FormIDMap_FormIDToIndexMap_pTerminator;
     uint64_t unk2d8;
-    uint64_t unk2e0;
+    uint64_t FormIDMap_FormIDToIndexMap_pTable;
     uint64_t unk2e8;
     uint64_t unk2f0;
     uint64_t unk2f8;
-    uint64_t unk300;
+    uint64_t FormIDMap_IndexToFormIDMap_pTerminator;
     uint64_t unk308;
-    uint64_t unk310;
+    uint64_t FormIDMap_IndexToFormIDMap_pTable;
     uint64_t unk318;
     BGSSaveLoadHistory History;
-    uint64_t unk338;
+    uint64_t FormDataArray_pBuffer;
     uint64_t unk340;
     uint64_t unk348;
     BGSSaveLoadChangesMap* pChangesMap;

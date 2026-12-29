@@ -563,21 +563,21 @@ class CombatPath : public NiRefObject
 {
 public:
     enum SPEED : int;
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
-    virtual void Unknown28();
-    virtual void Unknown30();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void Update();
+    virtual void Queue();
     virtual void Start();                       // slot 7 (+0x38)
     virtual void Unknown40();
     virtual void Unknown48();
-    virtual void Unknown50();
-    virtual void Unknown58();
-    virtual void Unknown60();
+    virtual void GetPathDistance();
+    virtual void CheckFinalPathSegment();
+    virtual void CalculatePathLocation();
     virtual void Unknown68();
     virtual void Unknown70();
-    virtual void Unknown78();
-    virtual void Unknown80();
+    virtual void SetAccelerationDecelerationMult();
+    virtual void GetPathRequest();
     virtual CombatPathingRequest* GetPathingRequest();    // slot 17 (+0x88)
 
     __forceinline void SetGoalHeading(float afHeading, float afTolerance)

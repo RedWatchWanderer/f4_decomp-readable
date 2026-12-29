@@ -74,8 +74,8 @@ class BSStorage
 public:
     BSStorage() { m_bHasBuffer = false; }
     virtual ~BSStorage();
-    virtual void Unk1();
-    virtual void Unk2();
+    virtual void GetSize();
+    virtual void GetPosition();
 
     BSStorageFlags m_flags;                                  // 0x08
     std::unique_ptr<BSStorageDefs::StreamBuffer> m_upBuffer; // 0x10

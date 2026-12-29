@@ -63,10 +63,10 @@ namespace BSStorageDefs {
 class BSStorage {
 public:
     virtual ~BSStorage();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual BSStorageDefs::ErrorCode WriteBytes(unsigned __int64 auiBytes, const void* apData);
 
     unsigned char pad08[0x08];
@@ -96,10 +96,10 @@ namespace BSScript {
 class IVMSaveLoadInterface {
 public:
     virtual ~IVMSaveLoadInterface();
-    virtual void v1() const = 0;
-    virtual void v2() const = 0;
-    virtual void v3() const = 0;
-    virtual void v4() const = 0;
+    virtual void GetSize() const = 0;
+    virtual void GetPosition() const = 0;
+    virtual void Seek() const = 0;
+    virtual void Read() const = 0;
     virtual void v5() const = 0;
     virtual void v6() const = 0;
     virtual void v7() const = 0;

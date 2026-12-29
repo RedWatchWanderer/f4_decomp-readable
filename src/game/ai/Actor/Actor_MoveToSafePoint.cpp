@@ -223,7 +223,7 @@ public:
     long refCount;
     BSPathingLocation unknown010;
     unsigned char unknown040[0x9c];
-    unsigned char unknown0dc;
+    unsigned char ActorAttributes_ucTraversalFlags;
     unsigned char unknown0dd[0x63];
 };
 
@@ -233,11 +233,11 @@ public:
     PathingRequestClosePoint();
     BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> unknown140;
     BSPathingLocation unknown148;
-    float unknown178;
+    float fMinDistance;
     float unknown17c;
     bool unknown180;
-    bool unknown181;
-    bool unknown182;
+    bool NonPreferredTrisOnly;
+    bool bStochastic;
     unsigned char unknown183[0xd];
 };
 
@@ -318,7 +318,7 @@ public:
     virtual void unknownVirtual0d8();
     virtual void unknownVirtual0e0();
     virtual void unknownVirtual0e8();
-    virtual bool unknown0f0() const;
+    virtual bool IsHeadingMarker() const;
     unsigned char unknown008[8];
 };
 
@@ -633,23 +633,23 @@ public:
         unknown008 = 0;
         unknown010 = 0;
         unknown018 = 0;
-        unknown01c = false;
-        unknown01d = false;
-        unknown01e = false;
-        unknown01f = true;
-        unknown020 = true;
-        unknown021 = false;
+        bRandomizeLocationInInterior = false;
+        bRandomizeLocationAtPerimeter = false;
+        bPreferredTrisOnly = false;
+        bLookingForSafePos = true;
+        bAllowMovingToSafePos = true;
+        bLocationFound = false;
     }
     virtual ~BGSVisitProceduresInitActorLocation();
     VisitorLocation* unknown008;
     void* unknown010;
     unsigned int unknown018;
-    bool unknown01c;
-    bool unknown01d;
-    bool unknown01e;
-    bool unknown01f;
-    bool unknown020;
-    bool unknown021;
+    bool bRandomizeLocationInInterior;
+    bool bRandomizeLocationAtPerimeter;
+    bool bPreferredTrisOnly;
+    bool bLookingForSafePos;
+    bool bAllowMovingToSafePos;
+    bool bLocationFound;
     unsigned char unknown022[6];
 };
 
@@ -994,7 +994,7 @@ public:
     virtual void unknownVirtual238();
     virtual void unknownVirtual240();
     virtual void unknownVirtual248();
-    virtual bool unknown250(Actor* pActor, int iValue, float fValue, bool bValue);
+    virtual bool IsActorAtLocation(Actor* pActor, int iValue, float fValue, bool bValue);
     unsigned char unknown008[0x1c];
     char cType;
     unsigned char unknown025[0x13];
@@ -1022,11 +1022,11 @@ bool Actor::MoveToSafePoint(bool abForceMove)
         if (pCurrentProcess)
         {
             pPackage = pCurrentProcess->CurrentPackage.pPackage;
-            if (pPackage && pPackage->pLocation && pPackage->unknown250(this, 0, -1.0f, false))
+            if (pPackage && pPackage->pLocation && pPackage->IsActorAtLocation(this, 0, -1.0f, false))
             {
                 if (pPackage->cType == 6 && pPackage->GetLocationReference(this))
                 {
-                    if (pPackage->GetLocationReference(this)->data.pObjectReference->unknown0f0())
+                    if (pPackage->GetLocationReference(this)->data.pObjectReference->IsHeadingMarker())
                         bBlocked = true;
                 }
                 if (!bBlocked && pPackage->pLocation->GetLocType() == PACK_LOC_TYPE_3 && pPackage->GetLocationRadius(this) == 0)
@@ -1093,10 +1093,10 @@ bool Actor::MoveToSafePoint(bool abForceMove)
                 {
                     GetWorldspace();
                     AIProcess_VisitProcedureTree(pCurrentProcess, *this, *pRunningPackage, initActorLocationVisitor, appTimer_fDelta, true, false, true);
-                    if (!initActorLocationVisitor.unknown020)
+                    if (!initActorLocationVisitor.bAllowMovingToSafePos)
                         goto CleanupVisitor;
                     VisitorLocation* pResult = initActorLocationVisitor.unknown008;
-                    if (initActorLocationVisitor.unknown01c)
+                    if (initActorLocationVisitor.bRandomizeLocationInInterior)
                     {
                         if (pResult)
                         {
@@ -1105,7 +1105,7 @@ bool Actor::MoveToSafePoint(bool abForceMove)
                                 dest = *pResult->unknown038();
                                 void* pA = pResult->unknown040();
                                 void* pB = pResult->unknown048();
-                                bVisitFlag = initActorLocationVisitor.unknown01e;
+                                bVisitFlag = initActorLocationVisitor.bPreferredTrisOnly;
                                 if (pA || pB)
                                 {
                                     float fResultDistance = pResult->unknown058();
@@ -1140,18 +1140,18 @@ bool Actor::MoveToSafePoint(bool abForceMove)
                                 bool bRaceFlag6 = ((pRace->uiFlags >> 6) & 1) != 0;  // held across the close point calls (3789 bytes with it, 3773 without)
                                 {
                                     BSPathfindingTemporary<PathingRequestClosePoint> closePointRequest;
-                                    closePointRequest.unknown0dc = GetTraversalFlags();
+                                    closePointRequest.ActorAttributes_ucTraversalFlags = GetTraversalFlags();
                                     closePointRequest.unknown010.SetKeepClientData(outLoc);
-                                    closePointRequest.unknown178 = fMaxDistance;
+                                    closePointRequest.fMinDistance = fMaxDistance;
                                     closePointRequest.unknown148 = outLoc;
                                     closePointRequest.unknown17c = fVisitDistance;
                                     closePointRequest.unknown180 = bVisitFlag;
-                                    closePointRequest.unknown181 = bVisitFlag ? false : closePointRequest.unknown181;
+                                    closePointRequest.NonPreferredTrisOnly = bVisitFlag ? false : closePointRequest.NonPreferredTrisOnly;
                                     if (((unsigned char)(pRace->uiFlags >> 8) & 1) == 0 && bRaceFlag6)
-                                        closePointRequest.unknown0dc |= 2;
+                                        closePointRequest.ActorAttributes_ucTraversalFlags |= 2;
                                     else
-                                        closePointRequest.unknown0dc &= 0xfd;
-                                    closePointRequest.unknown182 = true;
+                                        closePointRequest.ActorAttributes_ucTraversalFlags &= 0xfd;
+                                    closePointRequest.bStochastic = true;
                                     {
                                         BSTSmartPointer<PathingRequestClosePoint, BSTSmartPointerIntrusiveRefCount> spClose(&closePointRequest);
                                         Pathing::QInstance()->FindClosePointViaNavMesh(spClose, &dest);
@@ -1164,13 +1164,13 @@ bool Actor::MoveToSafePoint(bool abForceMove)
                                         if (fSqrDistance > (fSqrDistance < fVisitDistanceSq ? fSqrDistance : fVisitDistanceSq))
                                         {
                                             BSPathfindingTemporary<PathingRequestClosePoint> closePointRequest2;
-                                            closePointRequest2.unknown0dc = GetTraversalFlags();
+                                            closePointRequest2.ActorAttributes_ucTraversalFlags = GetTraversalFlags();
                                             closePointRequest2.unknown010.SetKeepClientData(outLoc);
-                                            closePointRequest2.unknown178 = fMaxDistance;
+                                            closePointRequest2.fMinDistance = fMaxDistance;
                                             closePointRequest2.unknown148 = outLoc;
                                             closePointRequest2.unknown17c = fVisitDistance;
                                             closePointRequest2.unknown180 = false;
-                                            closePointRequest2.unknown182 = true;
+                                            closePointRequest2.bStochastic = true;
                                             {
                                                 BSTSmartPointer<PathingRequestClosePoint, BSTSmartPointerIntrusiveRefCount> spClose2(&closePointRequest2);
                                                 Pathing::QInstance()->FindClosePointViaNavMesh(spClose2, &dest);

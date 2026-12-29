@@ -13,8 +13,8 @@ class hkVtableClassRegistry
 public:
     virtual void slot0();
     virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void slot4();
     virtual void slot5();
     virtual const hkClass* getClassFromVirtualInstance(const void* object) const;
@@ -25,8 +25,8 @@ class hkBuiltinTypeRegistry
 public:
     virtual void slot0();
     virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void slot4();
     virtual void slot5();
     virtual hkVtableClassRegistry* getVtableClassRegistry();

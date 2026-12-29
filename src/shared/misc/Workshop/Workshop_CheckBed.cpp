@@ -37,8 +37,8 @@ public:
     m_userData = 0;
   }
   // Two unused virtual slots precede the bounding box query.
-  virtual void vfunc4();
-  virtual void vfunc5();
+  virtual void getType();
+  virtual void calcSize();
   virtual void calcAabb(const hkTransformf &transform, hkAabb &aabbOut) const;
 
   hkUint16 m_flags;

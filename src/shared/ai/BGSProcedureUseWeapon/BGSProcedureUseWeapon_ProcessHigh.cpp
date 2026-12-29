@@ -1057,7 +1057,7 @@ public:
   virtual void unk5();
   virtual void unk6();
   virtual void unk7();
-  virtual void unk8();
+  virtual void CreateExecState();
   virtual void InitExecState(BGSProcessContext &arContext) const;
   struct ParameterArray {
     void *pTypes;

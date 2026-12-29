@@ -46,28 +46,28 @@ class TESRace
 {
 public:
     uint64_t unk000;   // 0x0
-    uint64_t unk008;   // 0x8
+    uint64_t SourceFiles_pArray;   // 0x8
     uint64_t unk010;   // 0x10
     uint64_t unk018;   // 0x18
     uint64_t unk020;   // 0x20
-    uint64_t unk028;   // 0x28
+    uint64_t strFullName_StringData_pData;   // 0x28
     uint64_t unk030;   // 0x30
     uint64_t unk038;   // 0x38
     uint64_t unk040;   // 0x40
     uint64_t unk048;   // 0x48
-    uint64_t unk050;   // 0x50
+    uint64_t pSpellData;   // 0x50
     uint64_t unk058;   // 0x58
-    uint64_t unk060;   // 0x60
+    uint64_t pFormSkin;   // 0x60
     uint64_t unk068;   // 0x68
     uint64_t unk070;   // 0x70
     uint64_t unk078;   // 0x78
     uint64_t unk080;   // 0x80
-    uint64_t unk088;   // 0x88
+    uint64_t pKeywordsA;   // 0x88
     uint64_t unk090;   // 0x90
     uint64_t unk098;   // 0x98
-    uint64_t unk0A0;   // 0xa0
+    uint64_t spAttackDataMap_m_pObject;   // 0xa0
     uint64_t unk0A8;   // 0xa8
-    uint64_t unk0B0;   // 0xb0
+    uint64_t pProperties;   // 0xb0
     uint64_t unk0B8;   // 0xb8
     uint64_t unk0C0;   // 0xc0
     uint64_t unk0C8;   // 0xc8
@@ -93,12 +93,12 @@ public:
     uint64_t unk168;   // 0x168
     uint64_t unk170;   // 0x170
     uint64_t unk178;   // 0x178
-    uint64_t unk180;   // 0x180
+    uint64_t Data_fHeight;   // 0x180
     uint64_t unk188;   // 0x188
     uint64_t unk190;   // 0x190
     uint64_t unk198;   // 0x198
     unsigned int iFlags;   // 0x1a0: bit 1 is set for races with a face generator
-    unsigned int unk1A4;   // 0x1a4
+    unsigned int Data_fAccelerate;   // 0x1a4
     uint64_t unk1A8;   // 0x1a8
     uint64_t unk1B0;   // 0x1b0
     uint64_t unk1B8;   // 0x1b8
@@ -111,19 +111,19 @@ public:
     uint64_t unk1F0;   // 0x1f0
     uint64_t unk1F8;   // 0x1f8
     uint64_t unk200;   // 0x200
-    uint64_t unk208;   // 0x208
-    uint64_t unk210;   // 0x210
-    uint64_t unk218;   // 0x218
+    uint64_t Data_pOnCrippleExplosion;   // 0x208
+    uint64_t Data_pOnCrippleGenericDebris;   // 0x210
+    uint64_t Data_pOnCrippleImpactDataSet;   // 0x218
     uint64_t unk220;   // 0x220
-    uint64_t unk228;   // 0x228
-    uint64_t unk230;   // 0x230
-    uint64_t unk238;   // 0x238
+    uint64_t Data_pDismemberExplosion;   // 0x228
+    uint64_t Data_pDismemberGenericDebris;   // 0x230
+    uint64_t Data_pDismemberImpactDataSet;   // 0x238
     uint64_t unk240;   // 0x240
-    uint64_t unk248;   // 0x248
-    uint64_t unk250;   // 0x250
-    uint64_t unk258;   // 0x258
+    uint64_t Data_pExplosion;   // 0x248
+    uint64_t Data_pExplosionGenericDebris;   // 0x250
+    uint64_t Data_pExplosionImpactDataSet;   // 0x258
     uint64_t unk260;   // 0x260
-    uint64_t unk268;   // 0x268
+    uint64_t Data_pSubsegmentExplosion;   // 0x268
     uint64_t unk270;   // 0x270
     uint64_t unk278;   // 0x278
     uint64_t unk280;   // 0x280
@@ -157,18 +157,18 @@ public:
     uint64_t unk360;   // 0x360
     uint64_t unk368;   // 0x368
     uint64_t unk370;   // 0x370
-    uint64_t unk378;   // 0x378
-    uint64_t unk380;   // 0x380
+    uint64_t pBodyPartData;   // 0x378
+    uint64_t SoundTagComponent;   // 0x380
     uint64_t unk388;   // 0x388
-    uint64_t unk390;   // 0x390
+    uint64_t AttachParents_pArray;   // 0x390
     uint64_t unk398;   // 0x398
-    uint64_t unk3A0;   // 0x3a0
-    uint64_t unk3A8;   // 0x3a8
-    uint64_t unk3B0;   // 0x3b0
-    uint64_t unk3B8;   // 0x3b8
-    uint64_t unk3C0;   // 0x3c0
-    uint64_t unk3C8;   // 0x3c8
-    uint64_t unk3D0;   // 0x3d0
+    uint64_t cFormEditorID_pData;   // 0x3a0
+    uint64_t pBloodImpactMaterial;   // 0x3a8
+    uint64_t pDismemberBlood;   // 0x3b0
+    uint64_t pMeatCapTextureSet;   // 0x3b8
+    uint64_t pMeatCollarTextureSet;   // 0x3c0
+    uint64_t pCorpseOpenSound;   // 0x3c8
+    uint64_t pCorpseCloseSound;   // 0x3d0
     uint64_t unk3D8;   // 0x3d8
     uint64_t unk3E0;   // 0x3e0
     uint64_t unk3E8;   // 0x3e8
@@ -233,15 +233,15 @@ public:
     uint64_t unk5C0;   // 0x5c0
     uint64_t unk5C8;   // 0x5c8
     uint64_t unk5D0;   // 0x5d0
-    uint64_t unk5D8;   // 0x5d8
+    uint64_t EquipSlotArray_pBuffer;   // 0x5d8
     uint64_t unk5E0;   // 0x5e0
     uint64_t unk5E8;   // 0x5e8
     uint64_t unk5F0;   // 0x5f0
-    uint64_t unk5F8;   // 0x5f8
-    uint64_t unk600;   // 0x600
-    uint64_t unk608;   // 0x608
-    uint64_t unk610;   // 0x610
-    uint64_t unk618;   // 0x618
+    uint64_t pUnarmedWeapon;   // 0x5f8
+    uint64_t pMorphRace;   // 0x600
+    uint64_t pArmorParentRace;   // 0x608
+    uint64_t pDialogueQuest;   // 0x610
+    uint64_t SpeedOverrideA_pBuffer;   // 0x618
     uint64_t unk620;   // 0x620
     uint64_t unk628;   // 0x628
     const BSFixedString* pLipSynchNames;   // 0x630: the names NonMorphFaceManagement::RequestInstanceHandle copies

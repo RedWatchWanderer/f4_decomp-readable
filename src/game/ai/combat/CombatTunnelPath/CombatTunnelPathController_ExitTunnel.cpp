@@ -189,22 +189,22 @@ class CombatPath
 {
 public:
     virtual ~CombatPath();
-    virtual void unknown008();
-    virtual void unknown010();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
     virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
+    virtual void LoadGame();
+    virtual void Update();
     virtual void unknown030();
-    virtual void unknown038();
+    virtual void Start();
     virtual void unknown040();
     virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
+    virtual void GetPathDistance();
+    virtual void CheckFinalPathSegment();
+    virtual void CalculatePathLocation();
     virtual void unknown068();
     virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
+    virtual void SetAccelerationDecelerationMult();
+    virtual void GetPathRequest();
     virtual CombatPathingRequest* GetRequest() const;
 };
 

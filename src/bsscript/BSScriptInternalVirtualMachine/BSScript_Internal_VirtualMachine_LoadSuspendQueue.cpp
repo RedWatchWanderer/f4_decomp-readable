@@ -43,9 +43,9 @@ class BSStorage
 {
 public:
     virtual ~BSStorage();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
     virtual BSStorageDefs::ErrorCode Read(unsigned __int64 auiSize, unsigned char* apBuffer) const;    // 0x20
 
     // src: PC_PDB_2019 0x140444740, 0x1413c74c0 bssystem/bsstorage.h:177-186
@@ -486,9 +486,9 @@ namespace BSScript
     {
     public:
         virtual ~IVMSaveLoadInterface();
-        virtual void Unk01() const;
-        virtual void Unk02() const;
-        virtual void Unk03() const;
+        virtual void GetSize() const;
+        virtual void GetPosition() const;
+        virtual void Seek() const;
         virtual void Unk04() const;
         virtual void Unk05() const;
         virtual void Unk06() const;

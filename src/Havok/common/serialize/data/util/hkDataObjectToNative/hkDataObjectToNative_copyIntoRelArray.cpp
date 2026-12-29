@@ -72,8 +72,8 @@ class hkClassNameRegistry
 public:
     virtual ~hkClassNameRegistry();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void v4();
     virtual const hkClass* getClassByName(const char* name) const = 0;   // slot 5 (+0x28)
 };

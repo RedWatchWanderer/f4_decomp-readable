@@ -266,7 +266,7 @@ struct BSNavmeshInfo {
 class BSNavmeshInfoMap {
 public:
   virtual void Unknown00();
-  virtual void Unknown01();
+  virtual void GetNavMeshInfoFixID();
   virtual BSNavmeshInfo *GetNavMeshInfo(unsigned id);
 };
 extern BSNavmeshInfoMap *BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;

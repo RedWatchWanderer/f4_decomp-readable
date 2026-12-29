@@ -57,13 +57,13 @@ public:
     long refCount; // 0x08
     uint32_t pad0C;
     NiPoint3 rotSpeed; // 0x10..0x18
-    float unk1C; // 0x1C = 2.0f
-    float unk20; // 0x20
-    float unk24; // 0x24
-    float unk28; // 0x28
+    float fMaxSpeed; // 0x1C = 2.0f
+    float fAcceleration; // 0x20
+    float fDeceleration; // 0x24
+    float fAngleAcceleration; // 0x28
 
     __forceinline MovementParameters(const NiPoint3& rot, float f1C, float f20, float f24, float f28)
-        : refCount(0), rotSpeed(rot), unk1C(f1C), unk20(f20), unk24(f24), unk28(f28) {}
+        : refCount(0), rotSpeed(rot), fMaxSpeed(f1C), fAcceleration(f20), fDeceleration(f24), fAngleAcceleration(f28) {}
     __forceinline void IncRef() { _InterlockedIncrement(&refCount); }
     __forceinline void DecRef() {
         if (_InterlockedDecrement(&refCount) == 0)

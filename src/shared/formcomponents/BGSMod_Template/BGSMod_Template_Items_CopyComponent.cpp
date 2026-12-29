@@ -11,9 +11,9 @@ class BaseFormComponent
 public:
     virtual void v00();
     virtual int GetComponentType();
-    virtual void v02();
+    virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
-    virtual void v04();
+    virtual void InitComponent();
 };
 
 namespace BGSMod

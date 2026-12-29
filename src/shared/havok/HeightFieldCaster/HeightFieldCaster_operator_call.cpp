@@ -113,7 +113,7 @@ public:
     uint64_t unk80;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
     uint64_t unkb0;
@@ -319,7 +319,7 @@ struct hknpBody
 {
     uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
     unsigned int flags;
-    unsigned int unk44;
+    unsigned int m_collisionFilterInfo;
     const hknpShape* shape;
     uint64_t unk50, unk58, unk60, unk68, unk70, unk78, unk80;
     bhkCollisionObject* collisionObject;

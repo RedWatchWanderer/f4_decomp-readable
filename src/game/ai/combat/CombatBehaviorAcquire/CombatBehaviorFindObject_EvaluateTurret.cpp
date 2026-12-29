@@ -202,10 +202,10 @@ class Actor : public TESObjectREFR
 public:
     SEX GetSex() const;
     // Q14: stand-in inline accessor for bit 26 of the actor's flag word at 0x2d0 (the byte-wide negation in the caller needs a bool).
-    bool IsPlayerTeammate() const { return (unknown2d0 >> 26) & 1; }
+    bool IsPlayerTeammate() const { return (m_uFlags_Flags >> 26) & 1; }
 
     unsigned char unknown110[0x1c0];
-    unsigned int unknown2d0;
+    unsigned int m_uFlags_Flags;
     unsigned char unknown2d4[0x144];
     TESRace* pRace;
 };

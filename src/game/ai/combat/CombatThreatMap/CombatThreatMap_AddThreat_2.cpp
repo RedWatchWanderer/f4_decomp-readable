@@ -268,8 +268,8 @@ public:
     unsigned int GetFormID() const { return formID; }
 
     uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
+    uint64_t SourceFiles_pArray;
+    uint32_t iFormFlags;
     uint32_t formID;
 };
 
@@ -300,8 +300,8 @@ public:
 class CombatThreat : public CombatObjectBase {
 public:
     virtual unsigned int GetThreatType() const;
-    virtual void unk18();
-    virtual void unk20();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void Initialize(const CombatThreatData& threatData);
 };
 

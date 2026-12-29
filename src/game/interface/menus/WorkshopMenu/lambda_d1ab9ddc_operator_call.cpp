@@ -30,15 +30,15 @@ class BGSConstructibleObject : public TESForm
 {
 public:
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t pPickupSound;
+    uint64_t pPutdownSound;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
+    uint64_t pRequiredItemA;
+    uint64_t Conditions_pHead;
     TESForm* pCreatedItem;
-    uint64_t unk68;
+    uint64_t pBenchKeyword;
     uint64_t unk70;
     BGSTypedKeywordValueArray<9> FilterKeywordA;
 };

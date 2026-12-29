@@ -8,11 +8,11 @@ inline void operator delete(void*, void*) {}
 
 class IMemoryHeap {
 public:
-    virtual void* v00(); virtual void* v01(); virtual void* v02(); virtual void* v03();
-    virtual void* v04(); virtual void* v05(); virtual void* v06(); virtual void* v07();
-    virtual void* v08(); virtual void* v09(); virtual void* v0a(); virtual void* v0b();
+    virtual void* v00(); virtual void* Size(); virtual void* GetMemoryStats(); virtual void* ContainsBlockImpl();
+    virtual void* AllocateAlignImpl(); virtual void* DeallocateAlignImpl(); virtual void* TryAllocateImpl(); virtual void* GetName();
+    virtual void* Allocate(); virtual void* Deallocate(); virtual void* PointerInHeap(); virtual void* TotalSize();
     virtual void Free(void* memory);
-    virtual void* v0d();
+    virtual void* ShouldTrySmallBlockPools();
     virtual void* AllocAutoHeap(void* owner, size_t size, void* info);
 };
 extern IMemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -120,19 +120,19 @@ using Render::TreeNode;
 class DisplayObjectBase {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
+    virtual void Size();
+    virtual void GetMemoryStats();
     virtual void SetMatrix(const Matrix2F& m);
-    virtual void v04();
+    virtual void AllocateAlignImpl();
     virtual void SetMatrix3D(const Matrix3F& m);
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v0a();
-    virtual void v0b();
+    virtual void TryAllocateImpl();
+    virtual void GetName();
+    virtual void Allocate();
+    virtual void Deallocate();
+    virtual void PointerInHeap();
+    virtual void TotalSize();
     virtual void v0c();
-    virtual void v0d();
+    virtual void ShouldTrySmallBlockPools();
     virtual void v0e();
     virtual void v0f();
     virtual void v10();

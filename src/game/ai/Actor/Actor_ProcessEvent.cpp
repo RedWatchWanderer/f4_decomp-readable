@@ -136,7 +136,7 @@ public:
   virtual void Slot1();
   virtual void Slot2();
   virtual void Slot3();
-  virtual void Slot4();
+  virtual void GetMotionDriven();
   virtual bool IsNonMotionDriven() const;
   virtual bool IsAllowingRotation() const;
 };

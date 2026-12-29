@@ -260,8 +260,8 @@ public:
 	virtual void manifoldCreatedCallback();
 	virtual void manifoldProcessCallback();
 	virtual void manifoldDestroyedCallback();
-	virtual void unknown28();
-	virtual void unknown30();
+	virtual void postContactJacobianSetup();
+	virtual void postContactJacobianReused();
 	virtual void postContactSolve(const hknpSimulationThreadContext& tl, const ContactSolverCallbackInput& input, const hkVector4f& contactImpulses, hkFloat32 frictionFactor);
 	virtual void postContactImpulseClipped(const hknpSimulationThreadContext& tl, const hknpModifier::ContactSolverCallbackInput& input, const hkFloat32& sumImpulsesUnclipped, const hkFloat32& sumImpulses);
 };

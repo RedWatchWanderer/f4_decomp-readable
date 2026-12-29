@@ -43,10 +43,10 @@ public:
 class MovementControllerNPC {
 public:
     virtual ~MovementControllerNPC() throw();
-    virtual void v1();
+    virtual void RegisterInterface();
     virtual void v2();
     virtual MovementData* v3(void*) throw();
-    virtual void v4();
+    virtual void UnregisterInterface();
     volatile long refCount;
     MovementControllerNPC* IncRef() throw() {
         _InterlockedIncrement(&refCount);

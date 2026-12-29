@@ -40,7 +40,7 @@ class NiUpdateData;
 class NiAVObject : public NiRefObject
 {
 public:
-    virtual void vf_03();
+    virtual void GetRTTI();
     virtual void vf_02();
     virtual NiNode* IsNode();
     void Update(NiUpdateData& arData);

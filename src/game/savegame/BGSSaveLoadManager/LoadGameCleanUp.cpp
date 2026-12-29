@@ -220,10 +220,10 @@ struct GameVM {
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk80;
     uint64_t unk88;
-    uint64_t unk90;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk98;
     uint64_t unka0;
     uint64_t unka8;

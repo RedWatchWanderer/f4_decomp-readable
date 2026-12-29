@@ -359,7 +359,7 @@ public:
     unsigned int iChangeFlags;
     unsigned int iOldChangeFlags;
     unsigned short usFlags;
-    unsigned char unknown022;
+    unsigned char FormInfo_cData;
     unsigned char cVersion;
 };
 

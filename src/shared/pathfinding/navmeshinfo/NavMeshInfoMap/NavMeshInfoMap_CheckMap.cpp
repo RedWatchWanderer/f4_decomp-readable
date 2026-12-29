@@ -78,21 +78,21 @@ class BSPathingDoor : public BSIntrusiveRefCounted
 public:
     virtual ~BSPathingDoor();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
+    virtual void GetNumericID();
+    virtual void Write();
     virtual void unknown020();
     virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
+    virtual void IsOpen();
+    virtual void IsClosed();
+    virtual void IsOpening();
+    virtual void IsClosing();
+    virtual void GetThisSideDoorLoc();
+    virtual void GetOtherSideDoorLoc();
+    virtual void GetThisSideHeading();
+    virtual void GetOtherSideHeading();
+    virtual void GetApproachDistance();
+    virtual void GetAdditionalPathingCost();
+    virtual void GetOtherSideDoor();
     virtual bool IsEqual(const NavMeshSmartPointer<const BSPathingDoor>& door) const;
     virtual void PrintDebugText(char* text, int length) const;
 };
@@ -373,7 +373,7 @@ public:
         }
     }
 
-    uint64_t unk00;
+    uint64_t AllPaths_pBuffer;
     uint32_t unk08;
     uint32_t size;
     uint32_t freeCount;
@@ -398,7 +398,7 @@ public:
 class PrecomputedNavmeshInfoPathMap
 {
 public:
-    uint64_t unk00;
+    uint64_t AllPaths_pBuffer;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -406,7 +406,7 @@ public:
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t InfoToIndexMap_pTable;
 };
 
 class NavMeshInfoMap : public TESForm, public BSNavmeshInfoMap, public PrecomputedNavmeshInfoPathMap

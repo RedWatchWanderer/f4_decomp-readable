@@ -233,9 +233,9 @@ struct PathState {
 };
 class CombatPath : public NiRefObject {
 public:
-  virtual void vf2();
-  virtual void vf3();
-  virtual void vf4();
+  virtual void GetObjectType();
+  virtual void SaveGame();
+  virtual void LoadGame();
   virtual void vf5();
   virtual void vf6();
   virtual void Start();
@@ -246,8 +246,8 @@ public:
   virtual void vf12();
   virtual void vf13();
   virtual void vf14();
-  virtual void vf15();
-  virtual void vf16();
+  virtual void SetAccelerationDecelerationMult();
+  virtual void GetPathRequest();
   virtual PathState *GetState();
 };
 extern CombatPath *CombatPathUtilities_CreatePath_BGSWorldLocation(Actor *apActor, BGSWorldLocation const &arDestination, float afRadius,
@@ -266,9 +266,9 @@ struct CommandOptions {
 class CombatDisableAimController : public NiRefObject {
 public:
   enum PRIORITY { FleePriority = 5 };
-  virtual void vf2();
-  virtual void vf3();
-  virtual void vf4();
+  virtual void GetObjectType();
+  virtual void SaveGame();
+  virtual void LoadGame();
   virtual void vf5();
   virtual void vf6();
   virtual void vf7();

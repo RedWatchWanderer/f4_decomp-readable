@@ -120,9 +120,9 @@ struct BGSWorldLocation {
 struct CombatSearchLocation {
   BGSWorldLocation Location;
   ActorHandle hActor;
-  float f1c;
+  float eType;
   AITimeStamp ts;
-  float f24;
+  float fRadius;
   CombatFlags flags;
   unsigned pad2c;
   CombatSearchLocation() throw() {}
@@ -289,8 +289,8 @@ void CombatGroup::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
       LoadHandle<Actor>(apLoadGameBuffer, loc.hActor);
       BGSWorldLocation_LoadGame(&loc.Location, apLoadGameBuffer);
       AITimeStamp_LoadGame(&loc.ts, apLoadGameBuffer);
-      apLoadGameBuffer->LoadDataEndian(&loc.f1c, 4, 4);
-      apLoadGameBuffer->LoadDataEndian(&loc.f24, 4, 4);
+      apLoadGameBuffer->LoadDataEndian(&loc.eType, 4, 4);
+      apLoadGameBuffer->LoadDataEndian(&loc.fRadius, 4, 4);
       CombatFlagsT_int_LoadGame(&loc.flags, apLoadGameBuffer);
     }
 

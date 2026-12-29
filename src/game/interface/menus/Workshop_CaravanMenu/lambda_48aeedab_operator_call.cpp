@@ -141,7 +141,7 @@ inline BSTArrayConstIterator<T> end(const BSTArray<T, BSTArrayHeapAllocator>& ar
 class BGSKeyword : public TESForm
 {
 public:
-    uint64_t unk20;  // 20
+    uint64_t cFormEditorID_pData;  // 20
 };
 
 // src: PC_PDB_2019 0x14037f0b0, 0x140381530 (FindLocationWithKeyword, AreLocationsLinked)

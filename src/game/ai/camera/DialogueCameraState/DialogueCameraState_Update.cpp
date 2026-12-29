@@ -298,7 +298,7 @@ class BSInputEventUser
 {
 public:
     virtual ~BSInputEventUser();
-    virtual void v1();
+    virtual void ShouldHandleEvent();
     virtual void v2();
     virtual void v3();
     virtual void v4();

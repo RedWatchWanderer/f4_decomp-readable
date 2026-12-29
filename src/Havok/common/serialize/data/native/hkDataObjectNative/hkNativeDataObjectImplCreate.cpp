@@ -14,14 +14,14 @@ class hkDataWorldNative {
 public:
     virtual void v0() = 0;
     virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
-    virtual void v7() = 0;
-    virtual void v8() = 0;
-    virtual void v9() = 0;
+    virtual void getClassType() = 0;
+    virtual void deleteThisReferencedObject() = 0;
+    virtual void newClass() = 0;
+    virtual void newObject() = 0;
+    virtual void newArray() = 0;
+    virtual void getType() = 0;
+    virtual void getContents() = 0;
+    virtual void findAllClasses() = 0;
     virtual hkDataClassNative* findClass(const char* name) const = 0;
 };
 

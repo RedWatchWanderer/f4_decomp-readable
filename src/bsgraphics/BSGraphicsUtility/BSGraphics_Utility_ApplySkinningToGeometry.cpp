@@ -289,9 +289,9 @@ public:
   unsigned __int64 unke8;
   unsigned __int64 unkf0;
   unsigned __int64 unkf8;
-  unsigned __int64 unk100;
-  unsigned __int64 unk108;
-  unsigned __int64 unk110;
+  unsigned __int64 m_spCollisionObject_m_pObject;
+  unsigned __int64 m_uFlags_Flags;
+  unsigned __int64 uiUserData;
   unsigned __int64 unk118;
   unsigned __int64 unk120;
   unsigned __int64 unk128;

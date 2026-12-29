@@ -137,36 +137,36 @@ class TESBoundObject
 {
 public:
 virtual ~TESBoundObject();
-virtual void unknown008();
-virtual void unknown010();
-virtual void unknown018();
-virtual void unknown020();
+virtual void GetFormComponentType();
+virtual void InitializeDataComponent();
+virtual void ClearDataComponent();
+virtual void InitComponent();
 virtual void unknown028();
 virtual void unknown030();
 virtual void unknown038();
 virtual void unknown040();
-virtual void unknown048();
-virtual void unknown050();
+virtual void Load();
+virtual void LoadPartial();
 virtual void unknown058();
-virtual void unknown060();
-virtual void unknown068();
-virtual void unknown070();
-virtual void unknown078();
-virtual void unknown080();
-virtual void unknown088();
-virtual void unknown090();
-virtual void unknown098();
-virtual void unknown0a0();
-virtual void unknown0a8();
-virtual void unknown0b0();
-virtual void unknown0b8();
+virtual void CreateDuplicateForm();
+virtual void AddChange();
+virtual void RemoveChange();
+virtual void FindInFileFast();
+virtual void CheckSaveGame();
+virtual void SaveGame();
+virtual void LoadGame();
+virtual void InitLoadGame();
+virtual void FinishLoadGame();
+virtual void Revert();
+virtual void InitItemImpl();
+virtual void GetRevertFile();
 virtual void unknown0c0();
-virtual void unknown0c8();
-virtual void unknown0d0();
-virtual void unknown0d8();
-virtual void unknown0e0();
-virtual void unknown0e8();
-virtual bool unknown0f0();
+virtual void GetSavedFormType();
+virtual void GetFormDetailedString();
+virtual void GetKnown();
+virtual void GetRandomAnim();
+virtual void GetPlayable();
+virtual bool IsHeadingMarker();
 };
 
 // src: PDB 1.10.155 (TESObjectREFR's fields and methods; its further virtual slots named by offset)
@@ -379,9 +379,9 @@ virtual void unknown800();
     uint64_t unk0b0;
     TESObjectCELL* pParentCell;
     OBJ_REFR data;
-    uint64_t unk0f0;
-    uint64_t unk0f8;
-    uint64_t unk100;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
+    uint64_t spExtraList_pPtr;
     uint64_t unk108;
 };
 
@@ -441,15 +441,15 @@ public:
     uint64_t unk240;
     uint64_t unk248;
     uint64_t unk250;
-    uint64_t unk258;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk260;
     uint64_t unk268;
     uint64_t unk270;
     uint64_t unk278;
-    uint64_t unk280;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk288;
     uint64_t unk290;
-    uint64_t unk298;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk2a0;
     uint64_t unk2a8;
     uint64_t unk2b0;
@@ -465,7 +465,7 @@ public:
     AIProcess* pCurrentProcess;
     ActorMover* pActorMover;
     BGSKeyword* pSpeakingAnimArchType;
-    uint64_t unk318;
+    uint64_t spMovementController_pPtr;
     TESPackage* pInitialPackage;
     CombatController* pCombatController;
 };
@@ -489,9 +489,9 @@ class TESPackage
 public:
 virtual ~TESPackage();
 virtual void unknownVirtual008();
-virtual void unknown010();
-virtual void unknown018();
-virtual void unknown020();
+virtual void InitializeDataComponent();
+virtual void ClearDataComponent();
+virtual void InitComponent();
 virtual void unknown028();
 virtual void unknownVirtual030();
 virtual void unknownVirtual038();
@@ -512,55 +512,55 @@ virtual void unknownVirtual0a8();
 virtual void unknownVirtual0b0();
 virtual void unknownVirtual0b8();
 virtual void unknownVirtual0c0();
-virtual void unknown0c8();
-virtual void unknown0d0();
-virtual void unknown0d8();
-virtual void unknown0e0();
-virtual void unknown0e8();
-virtual void unknown0f0();
-virtual void unknown0f8();
-virtual void unknown100();
-virtual void unknown108();
-virtual void unknown110();
-virtual void unknown118();
-virtual void unknown120();
-virtual void unknown128();
-virtual void unknown130();
-virtual void unknown138();
-virtual void unknown140();
-virtual void unknown148();
-virtual void unknown150();
-virtual void unknown158();
-virtual void unknown160();
-virtual void unknown168();
-virtual void unknown170();
-virtual void unknown178();
-virtual void unknown180();
-virtual void unknown188();
+virtual void GetSavedFormType();
+virtual void GetFormDetailedString();
+virtual void GetKnown();
+virtual void GetRandomAnim();
+virtual void GetPlayable();
+virtual void IsHeadingMarker();
+virtual void IsHeadtrackMarker();
+virtual void GetDangerous();
+virtual void QHasCurrents();
+virtual void GetObstacle();
+virtual void QIsLODLandObject();
+virtual void GetOnLocalMap();
+virtual void GetMustUpdate();
+virtual void SetOnLocalMap();
+virtual void GetIgnoredBySandbox();
+virtual void SetDelete();
+virtual void SetAltered();
+virtual void SaveObjectBound();
+virtual void LoadObjectBound();
+virtual void SavePreviewTransform();
+virtual void LoadPreviewTransform();
+virtual void IsBoundObject();
+virtual void IsObject();
+virtual void IsMagicItem();
+virtual void IsWater();
 virtual void unknown190();
 virtual void unknown198();
-virtual void unknown1a0();
-virtual void unknown1a8();
-virtual void unknown1b0();
-virtual void unknown1b8();
-virtual void unknown1c0();
-virtual void unknown1c8();
-virtual void unknown1d0();
-virtual void unknown1d8();
-virtual void unknown1e0();
-virtual void unknown1e8();
-virtual void unknown1f0();
-virtual void unknown1f8();
-virtual void unknown200();
-virtual void unknown208();
-virtual void unknown210();
-virtual void unknown218();
-virtual void unknown220();
-virtual void unknown228();
-virtual void unknown230();
-virtual void unknown238();
-virtual void unknown240();
-virtual void unknown248();
+virtual void GetRefCount();
+virtual void GetTextForParsedSubTag();
+virtual void Copy();
+virtual void BelongsInGroup();
+virtual void CreateGroupData();
+virtual void GetFormEditorIDLength();
+virtual void GetFormEditorID();
+virtual void SetFormEditorID();
+virtual void IsParentForm();
+virtual void IsParentFormTree();
+virtual void IsFormTypeChild();
+virtual void LoopingActivate();
+virtual void Activate();
+virtual void SetFormID();
+virtual void GetObjectTypeName();
+virtual void QAvailableInGame();
+virtual void GetObjectTemplate();
+virtual void GetPreviewTransform();
+virtual void GetSoundTagComponent();
+virtual void GetFilledSlots();
+virtual void GetFilledSlotsImpl();
+virtual void GetDesirability();
 virtual bool unknown250(Actor* apActor, bool abArg, float afArg, bool abArg2);
 virtual bool unknown258(TESObjectREFR* apReference, Actor* apActor, bool abArg, float afArg, bool abArg2);
     int GetInitialTargetCount();
@@ -571,14 +571,14 @@ virtual bool unknown258(TESObjectREFR* apReference, Actor* apActor, bool abArg, 
     bool GetOncePerDay();
     bool GetIsCreated();
 
-    uint64_t unk008;
+    uint64_t SourceFiles_pArray;
     uint64_t unk010;
     uint64_t unk018;
     uint16_t unk020;
     uint8_t unknown022;
     uint8_t unknown023;
-    signed char unknown024;
-    uint8_t unk025;
+    signed char PackData_cPackType;
+    uint8_t PackData_cInterruptOverrideType;
     uint16_t unk026;
     uint64_t unk028;
     uint64_t unk030;
@@ -849,7 +849,7 @@ void AIProcess::UpdateLow(Actor* apActor)
                     if (!CurrentPackage.pPackage->unknown250(apActor, false, -1.0f, false))
                         break;
                     AddToProcedureIndexRunning(apActor, 1);
-                    if ((sptargetRef && sptargetRef->data.pObjectReference->unknown0f0()) ||
+                    if ((sptargetRef && sptargetRef->data.pObjectReference->IsHeadingMarker()) ||
                         (CurrentPackage.pPackage->unknown038 && (int)CurrentPackage.pPackage->unknown038->GetLocType() == 3))
                     {
                         apActor->SetHeading(sptargetRef ? sptargetRef->data.Angle.z : apActor->unknown348().z);
@@ -858,7 +858,7 @@ void AIProcess::UpdateLow(Actor* apActor)
                 }
                 else
                 {
-                    if ((sptargetRef && sptargetRef->data.pObjectReference->unknown0f0()) ||
+                    if ((sptargetRef && sptargetRef->data.pObjectReference->IsHeadingMarker()) ||
                         (CurrentPackage.pPackage->unknown038 && (int)CurrentPackage.pPackage->unknown038->GetLocType() == 3))
                     {
                         apActor->SetHeading(sptargetRef ? sptargetRef->data.Angle.z : apActor->unknown348().z);
@@ -968,9 +968,9 @@ void AIProcess::UpdateLow(Actor* apActor)
                     }
                     break;
                 }
-                if (pPackage->unknown024 == 0x1c)
+                if (pPackage->PackData_cPackType == 0x1c)
                     break;
-                if (pPackage->unknown024 == 1)
+                if (pPackage->PackData_cPackType == 1)
                 {
                     int iValue = pPackage->unknown040->GetTargValue();
                     if (!(apActor->GetDistanceSqFromReference(pTarget, false, false, true) > (float)iValue * (float)iValue))
@@ -982,7 +982,7 @@ void AIProcess::UpdateLow(Actor* apActor)
                 break;
             case 7:
             {
-                int iSubType = CurrentPackage.pPackage->unknown024;
+                int iSubType = CurrentPackage.pPackage->PackData_cPackType;
                 if (iSubType == 1 || iSubType == 2 || iSubType == 7 || iSubType == 22)
                     ProcessEscort_Low(apActor);
                 break;

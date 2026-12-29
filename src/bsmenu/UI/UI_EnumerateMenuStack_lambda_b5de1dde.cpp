@@ -23,12 +23,12 @@ public:
 
 class IMenu : public Scaleform::RefCountVImpl {
 public:
-    virtual void v08();
-    virtual void v10();
-    virtual void v18();
-    virtual void v20();
-    virtual void v28();
-    virtual void v30();
+    virtual void Call();
+    virtual void MapCodeObjectFunctions();
+    virtual void ProcessMessage();
+    virtual void AdvanceMovie();
+    virtual void PreDisplay();
+    virtual void PostDisplay();
     virtual bool OnButtonEventRelease(unsigned int auiType, const void* apArg);
     bool IsMenuDisplayEnabled() const;
 };

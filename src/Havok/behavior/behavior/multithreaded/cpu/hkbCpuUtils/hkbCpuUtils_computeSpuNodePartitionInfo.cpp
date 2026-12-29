@@ -113,25 +113,25 @@ public:
 class hkbNode : public hkbBindable
 {
 public:
-    virtual void vfunc_04() {}
-    virtual void vfunc_05() {}
-    virtual void vfunc_06() {}
-    virtual void vfunc_07() {}
-    virtual void vfunc_08() {}
-    virtual void vfunc_09() {}
-    virtual void vfunc_0A() {}
-    virtual void vfunc_0B() {}
-    virtual void vfunc_0C() {}
-    virtual void vfunc_0D() {}
-    virtual void vfunc_0E() {}
-    virtual void vfunc_0F() {}
-    virtual void vfunc_10() {}
-    virtual void vfunc_11() {}
-    virtual void vfunc_12() {}
-    virtual void vfunc_13() {}
-    virtual void vfunc_14() {}
-    virtual void vfunc_15() {}
-    virtual void vfunc_16() {}
+    virtual void collectBindables() {}
+    virtual void copyVariablesToMembers() {}
+    virtual void copyVariableToEnable() {}
+    virtual void activate() {}
+    virtual void update() {}
+    virtual void handleEvent() {}
+    virtual void deactivate() {}
+    virtual void getMaxNumChildren() {}
+    virtual void getChildren() {}
+    virtual void isValid() {}
+    virtual void precompute() {}
+    virtual void cloneNode() {}
+    virtual void createInternalState() {}
+    virtual void getInternalState() {}
+    virtual void getInternalStateUser() {}
+    virtual void setInternalState() {}
+    virtual void setInternalStateUser() {}
+    virtual void getActiveEvents() {}
+    virtual void getActiveVariablesSpecial() {}
     virtual void vfunc_17() {}
     virtual bool canRecycleOutput() { return false; }
 

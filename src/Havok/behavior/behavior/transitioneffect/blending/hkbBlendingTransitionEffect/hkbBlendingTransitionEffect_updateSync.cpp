@@ -123,8 +123,8 @@ class hkbBindable : public hkReferencedObject
 {
 public:
     virtual void collectBindables(hkbBindableCollector&);
-    virtual void unknown028();
-    virtual void unknown030();
+    virtual void copyVariablesToMembers();
+    virtual void copyVariableToEnable();
     virtual void unknown038();
     virtual void unknown040();
     virtual void unknown048();
@@ -175,10 +175,10 @@ class hkbGenerator : public hkbNode
 {
 public:
     virtual void updateSync(const hkbContext&);
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
+    virtual void setLocalTime();
+    virtual void startEcho();
+    virtual void preUpdate();
+    virtual void computePartitionInfo();
 
     hkbGeneratorSyncInfo& accessSyncInfo()
     {
@@ -221,11 +221,11 @@ public:
     static const unsigned char SELF_TRANSITION_MODE_CONTINUE_PREVIOUSLY_ACTIVE_FLAG = 0x80;
     static const unsigned char SELF_TRANSITION_MODE_MASK = 0x7f;
 
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
+    virtual void isDone();
+    virtual void getFromGeneratorBlendOutTime();
+    virtual void getToGeneratorBlendInTime();
+    virtual void setParentStateMachine();
+    virtual void computePatchedBindings();
 
 protected:
     void applySelfTransitionMode(const hkbContext&, hkbGenerator*, SelfTransitionMode);

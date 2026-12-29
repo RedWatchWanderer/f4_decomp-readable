@@ -69,7 +69,7 @@ public:
     NiExtraData* GetExtraData(const BSFixedString& arName) const;
 
     BSFixedString m_kName;               // 0x10
-    void* unknown018;                    // 0x18
+    void* m_spControllers_m_pObject;                    // 0x18
     NiExtraDataContainer* pExtra;        // 0x20
 };
 
@@ -272,7 +272,7 @@ public:
 
     UniqueBodyHit* m_hits;     // 0x20
     int m_numHits;             // 0x28
-    int unknown02c;            // 0x2c
+    int m_hits_m_capacityAndFlags;            // 0x2c
     UniqueBodyHit m_hitBuffer[10];   // 0x30
 };
 
@@ -283,7 +283,7 @@ public:
     hknpUniqueBodyIdHitCollector();
     virtual ~hknpUniqueBodyIdHitCollector();
 
-    void* unknown3f0;                    // 0x3f0
+    void* spLatentWorld_m_pntr;                    // 0x3f0
     unsigned char unknown3f8[8];         // 0x3f8
 };
 

@@ -191,9 +191,9 @@ public:
 };
 class CombatPath : public NiRefObject {
 public:
-  virtual void vf2();
-  virtual void vf3();
-  virtual void vf4();
+  virtual void GetObjectType();
+  virtual void SaveGame();
+  virtual void LoadGame();
   virtual void vf5();
   virtual void vf6();
   virtual void Start();
@@ -311,17 +311,17 @@ public:
 };
 class CombatTrackTargetAimController : public NiRefObject {
 public:
-  virtual void vf2();
-  virtual void vf3();
-  virtual void vf4();
+  virtual void GetObjectType();
+  virtual void SaveGame();
+  virtual void LoadGame();
   virtual void vf5();
   virtual void vf6();
   virtual void vf7();
   virtual void vf8();
   virtual void vf9();
   virtual void vf10();
-  virtual void vf11();
-  virtual void vf12();
+  virtual void CheckExactAim();
+  virtual void GetTargetLocation();
   virtual void Update();
   char aimState[0x24];
   struct Flags {

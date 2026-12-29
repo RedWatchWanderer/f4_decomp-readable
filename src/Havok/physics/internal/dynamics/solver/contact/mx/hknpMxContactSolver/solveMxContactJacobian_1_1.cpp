@@ -481,8 +481,8 @@ class hkBlockStreamCommandWriter {
 public:
     virtual ~hkBlockStreamCommandWriter();
     virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void exec(const hkCommand &command);
 };
 

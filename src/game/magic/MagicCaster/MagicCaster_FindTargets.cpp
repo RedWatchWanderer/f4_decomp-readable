@@ -463,10 +463,10 @@ public:
   uint64_t unk1b8;
   uint64_t unk1c0;
   uint64_t unk1c8;
-  uint64_t unk1d0;
+  uint64_t pSinksA_pBuffer;
   uint64_t unk1d8;
   uint64_t unk1e0;
-  uint64_t unk1e8;
+  uint64_t pPendingRegistersA_pBuffer;
   uint64_t unk1f0;
   uint64_t unk1f8;
   uint64_t unk200;
@@ -499,13 +499,13 @@ public:
   uint64_t unk2d8;
   uint64_t unk2e0;
   uint64_t unk2e8;
-  uint64_t unk2f0;
-  uint64_t unk2f8;
-  uint64_t unk300;
-  uint64_t unk308;
-  uint64_t unk310;
-  uint64_t unk318;
-  uint64_t unk320;
+  uint64_t pEditorLocForm;
+  uint64_t pEditorLocation;
+  uint64_t pCurrentProcess;
+  uint64_t pActorMover;
+  uint64_t pSpeakingAnimArchType;
+  uint64_t spMovementController_pPtr;
+  uint64_t pInitialPackage;
   CombatController* pCombatController;
 };
 class PlayerCharacter : public Actor

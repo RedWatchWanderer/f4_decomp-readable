@@ -99,37 +99,37 @@ public:
     uint64_t f50;
     NiPoint3 GoalPoint;                // 58
     uint32_t f64;
-    uint64_t f68;
-    uint64_t f70;
-    uint64_t f78;
+    uint64_t Goal_Location_pNavMesh;
+    uint64_t Goal_Location_pNavMeshes;
+    uint64_t Goal_Location_spCell_pPtr;
     uint64_t f80;
     uint64_t f88;
     uint64_t f90;
-    uint64_t f98;
+    uint64_t Restrictions_spAvoidNodeArray_m_pObject;
     uint64_t fA0;
     uint64_t fA8;
     uint64_t fB0;
     uint64_t fB8;
     float fActorRadius;                // c0
-    uint32_t fC4;
+    uint32_t ActorAttributes_fHeight;
     uint64_t fC8;
-    uint64_t fD0;
+    uint64_t ActorAttributes_spLockData_pPtr;
     uint64_t fD8;
     uint64_t fE0;
     uint64_t fE8;
     uint64_t fF0;
     uint64_t fF8;
-    uint64_t f100;
+    uint64_t spDefaultParameters_pPtr;
     uint64_t f108;
     uint64_t f110;
     uint64_t f118;
-    uint64_t f120;
+    uint64_t OptionalStartArray_pBuffer;
     uint64_t f128;
     uint64_t f130;
     uint64_t f138;
     uint64_t f140;
-    uint64_t f148;
-    uint32_t f150;
+    uint64_t pIdle;
+    uint32_t fIdleTargetSpeed;
     float fHeightOffsetMin;            // 154
     float fHeightOffsetMax;            // 158
     bool bUseHeightOffset;             // 15c

@@ -52,7 +52,7 @@ struct BSNavmeshTriangle
     unsigned short unk0A;
     unsigned short unk0E;
     unsigned short unk0C;
-    unsigned int unk10;
+    unsigned int TriangleFlags;
     unsigned int unk14;
 };
 

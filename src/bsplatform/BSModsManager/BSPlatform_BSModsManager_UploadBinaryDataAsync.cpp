@@ -124,8 +124,8 @@ class BSStorage {
 public:
   virtual ~BSStorage();
   virtual uint64_t GetSize() const;
-  virtual void v2();
-  virtual void v3();
+  virtual void GetPosition();
+  virtual void Seek();
   virtual int Read(uint64_t auiBytes, void* apBuffer);
 };
 

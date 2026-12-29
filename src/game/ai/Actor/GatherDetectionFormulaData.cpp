@@ -215,7 +215,7 @@ class MovementControllerNPC
 {
   public:
     virtual ~MovementControllerNPC();
-    virtual void slot1();
+    virtual void RegisterInterface();
     virtual void slot2();
     virtual MovementSpeed* GetInterface(const void*);
 };

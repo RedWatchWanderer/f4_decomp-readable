@@ -141,14 +141,14 @@ class CombatState
 {
 public:
 	uint8_t unknown000[0x22];
-	bool unknown022;
+	bool bTargetKnown;
 };
 
 class CombatInventory
 {
 public:
 	uint8_t unknown000[0x1b4];
-	float unknown1b4;
+	float fOptimalMinRange;
 };
 
 class CombatController
@@ -278,7 +278,7 @@ class CombatApproachTargetPathController : public CombatPathController
 {
 public:
 	CombatApproachTargetPathController(BSPointerHandle<Actor> ahTarget, float afDistance, float afTolerance)
-		: hTarget(ahTarget), unknown01c(afDistance), unknown020(afDistance + afTolerance), unknown024(FLT_MAX), unknown028(5), unknown02c(-FLT_MAX), unknown030(-FLT_MAX), unknown034(0)
+		: hTarget(ahTarget), fInnerRadius(afDistance), fOuterRadius(afDistance + afTolerance), fPathingDistance(FLT_MAX), eSpeed(5), unknown02c(-FLT_MAX), unknown030(-FLT_MAX), Flags_Flags(0)
 	{
 	}
 
@@ -286,13 +286,13 @@ public:
 	void Update(CombatPath* apPath);
 
 	BSPointerHandle<Actor> hTarget;
-	float unknown01c;
-	float unknown020;
-	float unknown024;
-	int unknown028;
+	float fInnerRadius;
+	float fOuterRadius;
+	float fPathingDistance;
+	int eSpeed;
 	float unknown02c;
 	float unknown030;
-	uint32_t unknown034;
+	uint32_t Flags_Flags;
 };
 
 class CombatPath : public NiRefObject
@@ -434,22 +434,22 @@ public:
 
 	void SetUpdateTimer(float afTime, float afInterval)
 	{
-		unknown038 = afTime;
+		UpdateTimer_fStartTime = afTime;
 		unknown03c = afInterval;
 	}
 
 	void CheckUpdate()
 	{
-		if (AITimer_fTimer - unknown038 >= unknown03c && QUpdateAllowed())
+		if (AITimer_fTimer - UpdateTimer_fStartTime >= unknown03c && QUpdateAllowed())
 			Update();
 	}
 
-	bool QFlag(int aiFlag) const { return ((unknown034 >> aiFlag) & 1) != 0; }
+	bool QFlag(int aiFlag) const { return ((Flags_Flags >> aiFlag) & 1) != 0; }
 	bool QUpdateAllowed() const { return !QFlag(1); }
 
 	uint8_t unknown010[0x34 - 0x10];
-	uint32_t unknown034;
-	float unknown038;
+	uint32_t Flags_Flags;
+	float UpdateTimer_fStartTime;
 	float unknown03c;
 };
 
@@ -498,7 +498,7 @@ class BSTScatterTableBase
 {
 public:
 	BSTScatterTableBase()
-		: unknown004(0), unknown008(0), unknown00c(0), unknown010((uint8_t*)BSTScatterTableKernel_deadbeef_BSTTuple_uchar), unknown020(0)
+		: unknown004(0), unknown008(0), unknown00c(0), unknown010((uint8_t*)BSTScatterTableKernel_deadbeef_BSTTuple_uchar), fOuterRadius(0)
 	{
 	}
 
@@ -515,7 +515,7 @@ public:
 	uint32_t unknown00c;
 	uint8_t* unknown010;
 	uint64_t unknown018;
-	uint64_t unknown020;
+	uint64_t fOuterRadius;
 };
 
 template <class MapKey, class MapValue, class MapTable>
@@ -621,11 +621,11 @@ public:
 // src: PC_PDB_2019 0x141117850
 void CombatBehaviorFlank::Enter()
 {
-	if (CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatState->unknown022)
+	if (CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatState->bTargetKnown)
 	{
 		CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
 		CombatHandlePtr<Actor> sptarget(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetTarget());
-		float fDistance = CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatInventory->unknown1b4;   // read back after calls; with this local 1585 bytes, without it 1649 bytes on the final text
+		float fDistance = CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatInventory->fOptimalMinRange;   // read back after calls; with this local 1585 bytes, without it 1649 bytes on the final text
 		float fFlankDistance = CombatAIFormulas::CalcFlankDistance(spattacker.pPointer, sptarget.pPointer) + fDistance;
 		spTargetLocationSearch = new CombatTargetLocationSearch(spattacker.pPointer, sptarget.pPointer, fDistance);
 		spTargetLocationSearchResult = new CombatTargetLocationSearchResult(spTargetLocationSearch);

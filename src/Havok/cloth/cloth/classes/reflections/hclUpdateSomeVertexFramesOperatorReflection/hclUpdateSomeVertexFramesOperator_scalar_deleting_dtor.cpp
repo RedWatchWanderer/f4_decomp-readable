@@ -8,7 +8,7 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unk00();
-	virtual void Unk01();
+	virtual void blockAlloc();
 	virtual void blockFree(void* a_memory, int32_t a_numBytes);
 };
 
@@ -52,15 +52,15 @@ public:
 	uint64_t unk48;  // 48
 	uint64_t unk50;  // 50
 	uint64_t unk58;  // 58
-	uint64_t unk60;  // 60
+	uint64_t m_triangleFlips_m_data;  // 60
 	uint64_t unk68;  // 68
-	uint64_t unk70;  // 70
+	uint64_t m_referenceVertices_m_data;  // 70
 	uint64_t unk78;  // 78
-	uint64_t unk80;  // 80
+	uint64_t m_tangentEdgeCosAngle_m_data;  // 80
 	uint64_t unk88;  // 88
-	uint64_t unk90;  // 90
+	uint64_t m_tangentEdgeSinAngle_m_data;  // 90
 	uint64_t unk98;  // 98
-	uint64_t unkA0;  // A0
+	uint64_t m_biTangentFlip_m_data;  // A0
 	uint64_t unkA8;  // A8
 	uint64_t unkB0;  // B0
 	uint64_t unkB8;  // B8

@@ -131,19 +131,19 @@ public:
 class TBO_InstanceData {
 public:
     virtual void VF0();
-    virtual void VF1();
-    virtual void VF2();
-    virtual void VF3();
-    virtual void VF4();
-    virtual void VF5();
-    virtual void VF6();
-    virtual void VF7();
-    virtual void VF8();
-    virtual void VF9();
-    virtual void VF10();
-    virtual void VF11();
-    virtual void VF12();
-    virtual void VF13();
+    virtual void GetKeywordData();
+    virtual void DeleteKeywordData();
+    virtual void CreateKeywordData();
+    virtual void GetBlockBashData();
+    virtual void DeleteBlockBashData();
+    virtual void CreateBlockBashData();
+    virtual void GetEnchantmentArray();
+    virtual void DeleteEnchantmentArray();
+    virtual void CreateEnchantmentArray();
+    virtual void GetMaterialSwapArray();
+    virtual void DeleteMaterialSwapArray();
+    virtual void CreateMaterialSwapArray();
+    virtual void GetWeight();
     virtual int GetValue() const; // +0x70
 };
 

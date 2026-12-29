@@ -218,7 +218,7 @@ struct __declspec(align(16)) NEW_REFR_DATA
         , pAddToRef(0)
         , unk40(_mm_setzero_si128())
         , vExtraZero(_mm_castps_si128(_mm_setzero_ps()))
-        , unk60(0)
+        , pModExtra(0)
         , uiFlags(0x1000000)
         , bForcePersist(true)
         , bClearInitiallyDisabled(false)
@@ -246,10 +246,10 @@ struct __declspec(align(16)) NEW_REFR_DATA
         __m128i vExtraZero;
         struct {
             ExtraDataList* pExtraList; // 0x50
-            uint64_t unk58;            // 0x58
+            uint64_t pInstanceFilter;            // 0x58
         };
     };
-    uint64_t unk60;            // 0x60
+    uint64_t pModExtra;            // 0x60
     uint32_t uiFlags;          // 0x68
     bool bForcePersist;        // 0x6c
     bool bClearInitiallyDisabled; // 0x6d

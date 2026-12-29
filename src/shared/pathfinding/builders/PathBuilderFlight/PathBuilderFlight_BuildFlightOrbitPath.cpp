@@ -158,7 +158,7 @@ public:
     uint64_t unk178;
     uint64_t unk180;
     uint64_t unk188;
-    uint64_t unk190;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk198;
     uint64_t unk1a0;
     uint64_t unk1a8;
@@ -166,13 +166,13 @@ public:
     uint64_t unk1b8;
     uint64_t unk1c0;
     uint64_t unk1c8;
-    uint64_t unk1d0;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk1d8;
     uint64_t unk1e0;
     uint64_t unk1e8;
     uint64_t unk1f0;
     uint64_t unk1f8;
-    uint64_t unk200;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk208;
     uint64_t unk210;
     uint64_t unk218;
@@ -202,8 +202,8 @@ public:
     uint64_t unk2d8;
     uint64_t unk2e0;
     uint64_t unk2e8;
-    uint64_t unk2f0;
-    uint64_t unk2f8;
+    uint64_t pEditorLocForm;
+    uint64_t pEditorLocation;
     AIProcess* pCurrentProcess;   // 0x300
 };
 
@@ -255,7 +255,7 @@ public:
 class BSPathingSpace
 {
 public:
-    virtual void Unk00();
+    virtual void GetType();
     virtual void Unk08();
     virtual bool GetMinHeight(const NiPoint3& arPosition, float afRadius, float& arfMinHeight) const;   // +0x10
     virtual ~BSPathingSpace();   // +0x18
@@ -286,10 +286,10 @@ class BSPathingCell : public BSIntrusiveRefCounted
 public:
     virtual ~BSPathingCell();
     virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
+    virtual void Write();
+    virtual void Read();
+    virtual void FixupNumericID();
+    virtual void IsEqual();
     virtual void GetSpace(BSPathingSpacePtr& arspSpace) const;   // +0x30
 };
 
@@ -448,8 +448,8 @@ public:
     }
 
     float fTargetAngle;
-    float unk04;
-    float unk08;
+    float TargetPoint_y;
+    float TargetPoint_z;
     float fTargetAngleTolerance;
     BSPathingLocation Location;
     float fZDelta;
@@ -506,7 +506,7 @@ public:
     uint64_t unk108;
     uint64_t unk110;
     uint64_t unk118;
-    uint64_t unk120;
+    uint64_t OptionalStartArray_pBuffer;
     uint64_t unk128;
     uint64_t unk130;
     uint64_t unk138;

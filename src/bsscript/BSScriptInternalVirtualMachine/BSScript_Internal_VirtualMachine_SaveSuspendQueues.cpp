@@ -24,10 +24,10 @@ public:
     };
 
     virtual ~BSStorage();
-    virtual void Vf08();
-    virtual void Vf10();
-    virtual void Vf18();
-    virtual void Vf20();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual BSStorageDefs::ErrorCode Write(unsigned __int64 auiSize, const char* apData);   // 28
 
     template <class T>

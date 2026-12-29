@@ -26,29 +26,29 @@ struct D3D11_SAMPLER_DESC
 // stand-in: only the slot at 0xb8 is reached here
 struct ID3D11Device
 {
-    virtual void vf00();
-    virtual void vf08();
-    virtual void vf10();
-    virtual void vf18();
-    virtual void vf20();
-    virtual void vf28();
-    virtual void vf30();
-    virtual void vf38();
-    virtual void vf40();
-    virtual void vf48();
-    virtual void vf50();
-    virtual void vf58();
-    virtual void vf60();
-    virtual void vf68();
-    virtual void vf70();
-    virtual void vf78();
-    virtual void vf80();
-    virtual void vf88();
-    virtual void vf90();
-    virtual void vf98();
-    virtual void vfa0();
-    virtual void vfa8();
-    virtual void vfb0();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
+    virtual void CreateBuffer();
+    virtual void CreateTexture1D();
+    virtual void CreateTexture2D();
+    virtual void CreateTexture3D();
+    virtual void CreateShaderResourceView();
+    virtual void CreateUnorderedAccessView();
+    virtual void CreateRenderTargetView();
+    virtual void CreateDepthStencilView();
+    virtual void CreateInputLayout();
+    virtual void CreateVertexShader();
+    virtual void CreateGeometryShader();
+    virtual void CreateGeometryShaderWithStreamOutput();
+    virtual void CreatePixelShader();
+    virtual void CreateHullShader();
+    virtual void CreateDomainShader();
+    virtual void CreateComputeShader();
+    virtual void CreateClassLinkage();
+    virtual void CreateBlendState();
+    virtual void CreateDepthStencilState();
+    virtual void CreateRasterizerState();
     virtual long __stdcall CreateSamplerState(const D3D11_SAMPLER_DESC* pSamplerDesc, ID3D11SamplerState** ppSamplerState);
 };
 
