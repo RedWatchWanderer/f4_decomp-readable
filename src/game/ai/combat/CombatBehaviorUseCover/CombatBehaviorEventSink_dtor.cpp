@@ -18,7 +18,7 @@ void CombatBehaviorEventSink_dtor_CombatBehaviorAttackFromCover_CombatActorHitEv
 {
     int64_t v1;
     uint8_t *this_00;
-    uint8_t *v2;
+    uint8_t *combatBehaviorThread;
     uint8_t *v3;
     uint8_t s18 [16];
 
@@ -30,7 +30,7 @@ void CombatBehaviorEventSink_dtor_CombatBehaviorAttackFromCover_CombatActorHitEv
         v3 = (uint8_t *) 0x0;
     }
     this_00 = *(uint8_t **)(*(int64_t *)(v1 + 0x158) + 0x68);
-    v2 = (uint8_t *)CombatPtr_ctor_CombatBehaviorThread(s18,v1,v3);
-    ((::CombatEventSource *)(this_00))->Unregister(CombatEventT_CombatActorHitEvent_uiEventID, *(::CombatPtr const *)(v2));
+    combatBehaviorThread = (uint8_t *)CombatPtr_ctor_CombatBehaviorThread(s18,v1,v3);
+    ((::CombatEventSource *)(this_00))->Unregister(CombatEventT_CombatActorHitEvent_uiEventID, *(::CombatPtr const *)(combatBehaviorThread));
     return;
 }

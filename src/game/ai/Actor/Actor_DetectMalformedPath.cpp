@@ -115,7 +115,7 @@ class BSPathingNode
 {
 public:
     BSPathingLocation Location;
-    uint64_t unk30;
+    uint64_t spActionAtNode_pPtr;
     uint64_t unk38;
     uint64_t unk40;
 };

@@ -170,7 +170,7 @@ public:
     virtual void vf05();
     virtual void vf06();
     virtual void vf07();
-    virtual void vf08();
+    virtual void LoadRegionData();
     virtual void vf09();
     virtual TESRegionObjectList* GetObjectList();                 // slot 10
     virtual bool LoadRegionDataObjectsOld(TESFile* file);

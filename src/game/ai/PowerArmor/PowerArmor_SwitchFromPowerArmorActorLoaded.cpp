@@ -172,7 +172,7 @@ public:
 class ActorValue
 {
 public:
-    void* unk000;
+    void* pABSORB_CHANCE;
     ActorValueInfo* pACTION_POINTS;
     void* unk010[0x30];
     ActorValueInfo* pPOWER_ARMOR_BATTERY;

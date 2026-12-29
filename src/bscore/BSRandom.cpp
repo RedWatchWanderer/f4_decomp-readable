@@ -127,13 +127,13 @@ extern float Float01Dist;
 extern float Float01Dist_Par_Max;
 uint64_t std_mersenne_twister_operator_call(uint64_t);
 
-float BSRandom_Float(float arg1,float arg2)
+float BSRandom_Float(float aMin,float aMax)
 {
   uint32_t value1;
 
   value1 = (uint32_t)(std_mersenne_twister_operator_call((uint64_t)(Generator_2)));
   return ((Float01Dist_Par_Max - Float01Dist) * ((float)value1 * real_2f800000) + Float01Dist) *
-         (arg2 - arg1) + arg1;
+         (aMax - aMin) + aMin;
 }
 }   // namespace ns_BSRandom_Float
 

@@ -148,14 +148,14 @@ struct StringObj
     size_t capacity;
 };
 
-bool Json_Value_isMember_basic_string(const char* arg1, const StringObj* s)
+bool Json_Value_isMember_basic_string(const char* self, const StringObj* s)
 {
     const size_t cap = s->capacity;
     const char* begin = (cap >= 0x10) ? s->heap_buf : s->inline_buf;
     const size_t len = s->length;
     const char* first = (cap >= 0x10) ? s->heap_buf : (const char*)s;
     const char* last = begin + len;
-    return Json_Value_find(arg1, first, last) != 0;
+    return Json_Value_find(self, first, last) != 0;
 }
 }   // namespace ns_Json_Value_isMember_basic_string
 

@@ -1212,14 +1212,14 @@ namespace ns_Scaleform_HeapPT_AllocLite_ReleaseSegment {
 extern void Scaleform_RadixTree_Remove_DualTNode_AllocLite_AddrAccessor(uint64_t, uint64_t);
 extern void Scaleform_RadixTreeMulti_Remove_HeapPT(uint64_t, uint64_t);
 
-void Scaleform_HeapPT_AllocLite_ReleaseSegment(int64_t argument1,int64_t argument2)
+void Scaleform_HeapPT_AllocLite_ReleaseSegment(int64_t self,int64_t seg)
 {
   int64_t value1;
 
-  value1 = *(int64_t *)(argument2 + 0x20);
-  *(int64_t *)(argument1 + 0x28) = *(int64_t *)(argument1 + 0x28) - *(int64_t *)(value1 + 0x48);
-  Scaleform_RadixTreeMulti_Remove_HeapPT((uint64_t)(argument1 + 0x18), (uint64_t)(value1));
-  Scaleform_RadixTree_Remove_DualTNode_AllocLite_AddrAccessor((uint64_t)(argument1 + 0x20), (uint64_t)(value1));
+  value1 = *(int64_t *)(seg + 0x20);
+  *(int64_t *)(self + 0x28) = *(int64_t *)(self + 0x28) - *(int64_t *)(value1 + 0x48);
+  Scaleform_RadixTreeMulti_Remove_HeapPT((uint64_t)(self + 0x18), (uint64_t)(value1));
+  Scaleform_RadixTree_Remove_DualTNode_AllocLite_AddrAccessor((uint64_t)(self + 0x20), (uint64_t)(value1));
   return;
 }
 }   // namespace ns_Scaleform_HeapPT_AllocLite_ReleaseSegment
@@ -1426,7 +1426,7 @@ namespace ns_Scaleform_RadixTreeMulti_Remove_HeapPT {
 
 void Scaleform_RadixTree_Remove_DualTNode_AllocLite_SizeAccessor(uint8_t*, uint8_t*);
 
-void Scaleform_RadixTreeMulti_Remove_HeapPT(uint8_t* a0, uint8_t* a1)
+void Scaleform_RadixTreeMulti_Remove_HeapPT(uint8_t* self, uint8_t* node)
 {
     uint64_t v0;
     uint64_t v1;
@@ -1438,23 +1438,23 @@ void Scaleform_RadixTreeMulti_Remove_HeapPT(uint8_t* a0, uint8_t* a1)
     uint64_t t3;
     uint64_t t4;
     uint64_t t5;
-    t0 = *(uint64_t*)(a1);
-    if ((t0 != (uint64_t)a1)) {
-        t1 = *(uint64_t*)(a1 + 0x8);
+    t0 = *(uint64_t*)(node);
+    if ((t0 != (uint64_t)node)) {
+        t1 = *(uint64_t*)(node + 0x8);
         *(uint64_t*)((uint8_t*)(uint8_t*)t1) = t0;
         *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8) = t1;
-        t2 = *(uint64_t*)(a1 + 0x10);
+        t2 = *(uint64_t*)(node + 0x10);
         if ((t2 != (uint64_t)0)) {
-            if (((uint64_t)a1 == *(uint64_t*)(a0))) {
-                *(uint64_t*)(a0) = t0;
+            if (((uint64_t)node == *(uint64_t*)(self))) {
+                *(uint64_t*)(self) = t0;
                 v0 = t1;
             } else {
                 t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t2 + 0x18);
-                *(uint64_t*)(((uint8_t*)(uint8_t*)t2 + (t3 != (uint64_t)a1) * 8) + 0x18) = t0;
-                v0 = (uint64_t)(t3 != (uint64_t)a1);
+                *(uint64_t*)(((uint8_t*)(uint8_t*)t2 + (t3 != (uint64_t)node) * 8) + 0x18) = t0;
+                v0 = (uint64_t)(t3 != (uint64_t)node);
             }
             *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x10) = t2;
-            t4 = *(uint64_t*)(a1 + 0x18);
+            t4 = *(uint64_t*)(node + 0x18);
             if ((t4 != (uint64_t)0)) {
                 *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x18) = t4;
                 *(uint64_t*)((uint8_t*)(uint8_t*)t4 + 0x10) = t0;
@@ -1462,7 +1462,7 @@ void Scaleform_RadixTreeMulti_Remove_HeapPT(uint8_t* a0, uint8_t* a1)
             } else {
                 v1 = (uint64_t)0;
             }
-            t5 = *(uint64_t*)(a1 + 0x20);
+            t5 = *(uint64_t*)(node + 0x20);
             if ((t5 != (uint64_t)0)) {
                 *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x20) = t5;
                 *(uint64_t*)((uint8_t*)(uint8_t*)t5 + 0x10) = t0;
@@ -1474,12 +1474,12 @@ void Scaleform_RadixTreeMulti_Remove_HeapPT(uint8_t* a0, uint8_t* a1)
         } else {
             v3 = t1;
         }
-        *(uint64_t*)(a1 + 0x20) = (uint64_t)0;
-        *(uint64_t*)(a1 + 0x18) = (uint64_t)0;
-        *(uint64_t*)(a1 + 0x10) = (uint64_t)0;
+        *(uint64_t*)(node + 0x20) = (uint64_t)0;
+        *(uint64_t*)(node + 0x18) = (uint64_t)0;
+        *(uint64_t*)(node + 0x10) = (uint64_t)0;
         return;
     } else {
-        Scaleform_RadixTree_Remove_DualTNode_AllocLite_SizeAccessor(a0, a1);
+        Scaleform_RadixTree_Remove_DualTNode_AllocLite_SizeAccessor(self, node);
         return;
     }
 }

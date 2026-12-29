@@ -550,8 +550,8 @@ void Scaleform_HeapMH_AllocEngineMH_GetPageInfoWithSize_PageMH(Object* apThis, u
 	apArg3->u0 = 0;
 	apArg3->u8 = 0;
 	apArg3->u10 = 0;
-	unsigned __int64 r0 = Scaleform_HeapMH_AllocBitSet2MH_GetUsableSize(&apThis->k18);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 k182 = Scaleform_HeapMH_AllocBitSet2MH_GetUsableSize(&apThis->k18);
+	unsigned __int64 v0 = k182;
 	apArg3->u0 = auiArg1;
 	apArg3->u10 = v0;
 }

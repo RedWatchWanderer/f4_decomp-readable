@@ -235,7 +235,7 @@ void BSPCMouseDevice_PerFrameReset(Object* apThis)
 	apThis->u7c = 0xffffffffffffffff;
 	apThis->u72 = 0;
 	apThis->u74 = 0;
-	unsigned char v0 = apThis->u71;
-	apThis->u70 = (unsigned char)v0;
+	unsigned char u712 = apThis->u71;
+	apThis->u70 = (unsigned char)u712;
 }
 }   // namespace ns_BSPCMouseDevice_PerFrameReset

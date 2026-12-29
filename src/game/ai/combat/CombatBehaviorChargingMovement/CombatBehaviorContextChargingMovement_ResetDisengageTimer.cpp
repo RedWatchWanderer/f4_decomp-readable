@@ -9,7 +9,7 @@ class CombatBehaviorContextChargingMovement
 {
 public:
     uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    float unk40;
+    float AllowChargeRoar_fTimeStamp;
     float disengageAllowedTime;   // 0x44
     void DelayDisengage();
 };

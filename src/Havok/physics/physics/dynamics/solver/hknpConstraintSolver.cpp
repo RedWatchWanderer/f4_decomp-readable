@@ -6,6 +6,7 @@
 #include <new>
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "fields/hknpCsJacRange.h"
 
 // @f4 0x141764bd0
 namespace ns_hknpSolverStep_init {
@@ -144,17 +145,17 @@ Node* hknpConstraintSolver_iterateAllocateTemps(Callback callback, Node* node, v
 namespace ns_hknpConstraintSolver_iterateSolveJacobians {
 typedef uint64_t vfunc_t(...);
 
-uint8_t * hknpConstraintSolver_iterateSolveJacobians(vfunc_t *a1,uint8_t *a2,uint8_t *a3, uint8_t *a4,uint8_t *a5,uint8_t *a6, uint8_t *a7,uint8_t *a8,uint8_t *a9)
+uint8_t * hknpConstraintSolver_iterateSolveJacobians(vfunc_t *impl,uint8_t *tl,uint8_t *stepInfo, uint8_t *solverStep,uint8_t *jacRange_,uint8_t *solverVelA, uint8_t *solverVelB,uint8_t *motionEntryA,uint8_t *motionEntryB)
 {
     uint8_t v1;
 
-    v1 = a5[0x20];
+    v1 = jacRange_[0x20];
     do {
-        if (a1 != (vfunc_t *)0x0) {
-            (*(vfunc_t *)(a1))(a2,a3,a4,a5,a6,a7,a8,a9);
+        if (impl != (vfunc_t *)0x0) {
+            (*(vfunc_t *)(impl))(tl,stepInfo,solverStep,jacRange_,solverVelA,solverVelB,motionEntryA,motionEntryB);
         }
-        a5 = *(uint8_t **)(a5 + 0x10);
-    } while ((a5 != (uint8_t *)0x0) && (a5[0x20] == v1));
-    return a5;
+        jacRange_ = *(uint8_t * *)&((fields::hknpCsJacRange *)jacRange_)->m_next;
+    } while ((jacRange_ != (uint8_t *)0x0) && (jacRange_[0x20] == v1));
+    return jacRange_;
 }
 }   // namespace ns_hknpConstraintSolver_iterateSolveJacobians

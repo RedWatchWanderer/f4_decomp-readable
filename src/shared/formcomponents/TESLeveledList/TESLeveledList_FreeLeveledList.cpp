@@ -15,8 +15,8 @@ class ContainerItemExtra
 public:
     ~ContainerItemExtra();
 
-    uint64_t unk00; // 0x00
-    uint64_t unk08; // 0x08
+    uint64_t pOwnerForm; // 0x00
+    uint64_t pUnion; // 0x08
     uint64_t unk10; // 0x10
 };
 

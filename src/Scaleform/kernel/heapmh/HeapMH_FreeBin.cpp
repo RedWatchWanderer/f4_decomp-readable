@@ -15,11 +15,11 @@ namespace ns_Scaleform_HeapMH_ListBinMH_ctor {
 void memset_2(char*, uint32_t, uint32_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* Scaleform_HeapMH_ListBinMH_ctor(char* arg0)
+char* Scaleform_HeapMH_ListBinMH_ctor(char* self)
 {
-    *reinterpret_cast<char**>(arg0) = 0;
-    memset_2((arg0 + 0x8), 0, 0x200);
-    return arg0;
+    *reinterpret_cast<char**>(self) = 0;
+    memset_2((self + 0x8), 0, 0x200);
+    return self;
 }
 }   // namespace ns_Scaleform_HeapMH_ListBinMH_ctor
 
@@ -77,10 +77,10 @@ uint64_t Scaleform_HeapMH_BinNodeMH_GetPrevBlocks(Source* source)
 
 // @f4 0x14241cd40
 namespace ns_Scaleform_HeapMH_BinNodeMH_GetPrevBytes {
-uint64_t Scaleform_HeapMH_BinNodeMH_GetPrevBytes(uint64_t arg1)
+uint64_t Scaleform_HeapMH_BinNodeMH_GetPrevBytes(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 - 0x8);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 - 0x10);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self - 0x8);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self - 0x10);
     return (((static_cast<uint64_t>((value1 & 15)) << 4) | static_cast<uint64_t>((value2 & 15))) << 4);
 }
 }   // namespace ns_Scaleform_HeapMH_BinNodeMH_GetPrevBytes

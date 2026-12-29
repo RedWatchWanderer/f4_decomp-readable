@@ -4,6 +4,7 @@
 #include "BSSimpleList.h"
 #include "BSTEventSink.h"
 #include "NiPoint3.h"
+#include "stddef.h"
 
 class BSIAudioEffectChain;
 class BSAudioDataSrcBase;
@@ -235,7 +236,7 @@ class BSAudioDataSrcBase
 {
 public:
     virtual ~BSAudioDataSrcBase();
-    uint32_t unk08;                           // 0x08
+    uint32_t uiRefCount;                           // 0x08
     uint32_t uiFlags;                         // 0x0c
     bool IsStreamed() const { return ((uiFlags >> 25) & 1) != 0; }
 };
@@ -256,7 +257,7 @@ public:
     const uint32_t* pDecodedPacketCumulativeBytes;              // 0xc0
     uint32_t uiAudioBytes;                                      // 0xc8
     const uint8_t* pAudioData;                                  // 0xd0
-    uint32_t unkD8;                                             // 0xd8
+    uint32_t eAsyncState;                                             // 0xd8
 };
 
 static_assert(offsetof(BSXAudio2DataSrc, pFormat) == 0x58, "pFormat");
@@ -271,7 +272,7 @@ public:
     void ResetStream();
 
     uint8_t unk00[0x84];                                        // 0x00
-    uint32_t unk84;                                             // 0x84 (ResetStream sets -1)
+    uint32_t iDesiredDataOffset;                                             // 0x84 (ResetStream sets -1)
     uint8_t unk88[0xc];                                         // 0x88
     uint8_t ub96;                                               // 0x96 (ResetStream sets 1)
 };

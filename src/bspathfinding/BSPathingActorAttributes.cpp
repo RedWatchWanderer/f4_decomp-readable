@@ -119,17 +119,17 @@ public:
     virtual uint64_t Invoke(uint64_t) = 0;
 };
 
-uint64_t BSPathingActorAttributes_Read(uint64_t arg1, uint64_t arg2)
+uint64_t BSPathingActorAttributes_Read(uint64_t self, uint64_t arStream)
 {
     uint32_t outputValue1;
-    reinterpret_cast<DispatchInterface_19*>(arg2)->Invoke(arg1);
-    reinterpret_cast<DispatchInterface_26*>(arg2)->Invoke(arg1 + 0x4);
-    reinterpret_cast<DispatchInterface_33*>(arg2)->Invoke(arg1 + 0x8);
-    reinterpret_cast<DispatchInterface_40*>(arg2)->Invoke(arg1 + 0x18);
-    reinterpret_cast<DispatchInterface_4d*>(arg2)->Invoke(arg1 + 0x1c);
-    BSTPathingFactoryManager_Read_BSPathingLockData(arg2, arg1 + 0x10);
+    reinterpret_cast<DispatchInterface_19*>(arStream)->Invoke(self);
+    reinterpret_cast<DispatchInterface_26*>(arStream)->Invoke(self + 0x4);
+    reinterpret_cast<DispatchInterface_33*>(arStream)->Invoke(self + 0x8);
+    reinterpret_cast<DispatchInterface_40*>(arStream)->Invoke(self + 0x18);
+    reinterpret_cast<DispatchInterface_4d*>(arStream)->Invoke(self + 0x1c);
+    BSTPathingFactoryManager_Read_BSPathingLockData(arStream, self + 0x10);
     outputValue1 = 0;
-    const uint64_t callResult7 = reinterpret_cast<DispatchInterface_6f*>(arg2)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult7 = reinterpret_cast<DispatchInterface_6f*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult7;
 }
 }   // namespace ns_BSPathingActorAttributes_Read

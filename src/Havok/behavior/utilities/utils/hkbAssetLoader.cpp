@@ -15,10 +15,10 @@ struct vc0 {
 };
 
 
-void hkbAssetLoader_loadUniqueAsset(__int64 a0)
+void hkbAssetLoader_loadUniqueAsset(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s4();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s4();
     return;
 }
 }   // namespace ns_hkbAssetLoader_loadUniqueAsset
@@ -35,10 +35,10 @@ struct vc0 {
 };
 
 
-void hkbAssetLoader_unloadUniqueAsset(__int64 a0)
+void hkbAssetLoader_unloadUniqueAsset(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s5();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s5();
     return;
 }
 }   // namespace ns_hkbAssetLoader_unloadUniqueAsset

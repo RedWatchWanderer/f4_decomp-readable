@@ -20,23 +20,23 @@ namespace ns_Json_OurReader_recoverFromError {
 uint64_t Json_OurReader_readToken(uint64_t, uint64_t);
 uint64_t std_deque_resize_OurReader(uint64_t, uint64_t);
 
-uint8_t Json_OurReader_recoverFromError(int64_t argument1,int argument2)
+uint8_t Json_OurReader_recoverFromError(int64_t self,int skipUntilToken)
 
 {
   int value1;
-  char value2;
-  uint64_t value3;
+  char readToken;
+  uint64_t ourReader;
   int aiStack_28 [8];
 
-  value1 = *(int *)(argument1 + 0x48);
+  value1 = *(int *)(self + 0x48);
   do {
-    value2 = (char)(Json_OurReader_readToken((uint64_t)(argument1),(uint64_t)(aiStack_28)));
-    if (value2 == '\0') {
-      std_deque_resize_OurReader((uint64_t)(argument1 + 0x28),(uint64_t)((int64_t)value1));
+    readToken = (char)(Json_OurReader_readToken((uint64_t)(self),(uint64_t)(aiStack_28)));
+    if (readToken == '\0') {
+      std_deque_resize_OurReader((uint64_t)(self + 0x28),(uint64_t)((int64_t)value1));
     }
-  } while ((aiStack_28[0] != argument2) && (aiStack_28[0] != 0));
-  value3 = std_deque_resize_OurReader((uint64_t)(argument1 + 0x28),(uint64_t)((int64_t)value1));
-  return static_cast<uint8_t>(value3 & 0xffffffffffffff00);
+  } while ((aiStack_28[0] != skipUntilToken) && (aiStack_28[0] != 0));
+  ourReader = std_deque_resize_OurReader((uint64_t)(self + 0x28),(uint64_t)((int64_t)value1));
+  return static_cast<uint8_t>(ourReader & 0xffffffffffffff00);
 }
 }   // namespace ns_Json_OurReader_recoverFromError
 
@@ -45,23 +45,23 @@ namespace ns_Json_Reader_recoverFromError {
 uint64_t Json_Reader_readToken(uint64_t, uint64_t);
 uint64_t std_deque_resize_Reader(uint64_t, uint64_t);
 
-uint8_t Json_Reader_recoverFromError(int64_t argument1,int argument2)
+uint8_t Json_Reader_recoverFromError(int64_t self,int skipUntilToken)
 
 {
   int value1;
-  char value2;
-  uint64_t value3;
+  char readToken;
+  uint64_t reader;
   int aiStack_28 [8];
 
-  value1 = *(int *)(argument1 + 0x48);
+  value1 = *(int *)(self + 0x48);
   do {
-    value2 = (char)(Json_Reader_readToken((uint64_t)(argument1),(uint64_t)(aiStack_28)));
-    if (value2 == '\0') {
-      std_deque_resize_Reader((uint64_t)(argument1 + 0x28),(uint64_t)((int64_t)value1));
+    readToken = (char)(Json_Reader_readToken((uint64_t)(self),(uint64_t)(aiStack_28)));
+    if (readToken == '\0') {
+      std_deque_resize_Reader((uint64_t)(self + 0x28),(uint64_t)((int64_t)value1));
     }
-  } while ((aiStack_28[0] != argument2) && (aiStack_28[0] != 0));
-  value3 = std_deque_resize_Reader((uint64_t)(argument1 + 0x28),(uint64_t)((int64_t)value1));
-  return static_cast<uint8_t>(value3 & 0xffffffffffffff00);
+  } while ((aiStack_28[0] != skipUntilToken) && (aiStack_28[0] != 0));
+  reader = std_deque_resize_Reader((uint64_t)(self + 0x28),(uint64_t)((int64_t)value1));
+  return static_cast<uint8_t>(reader & 0xffffffffffffff00);
 }
 }   // namespace ns_Json_Reader_recoverFromError
 

@@ -101,15 +101,15 @@ uint64_t NiTimeController_ctor(uint64_t);
 
 extern unsigned char BSSimpleScaleController_vftable[];
 
-uint64_t BSSimpleScaleController_ctor(uint64_t arg1)
+uint64_t BSSimpleScaleController_ctor(uint64_t self)
 {
-    NiTimeController_ctor(arg1);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSSimpleScaleController_vftable);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x48) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x50) = 0;
-    const uint16_t value381 = *reinterpret_cast<const uint16_t*>(arg1 + 0x10);
-    *reinterpret_cast<uint16_t*>(arg1 + 0x10) = static_cast<uint16_t>(((((static_cast<uint64_t>(static_cast<uint32_t>(value381)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(value381)) & static_cast<uint16_t>(0xfff7))) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(((static_cast<uint64_t>(static_cast<uint32_t>(value381)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(value381)) & static_cast<uint16_t>(0xfff7)))) | 1)));
-    return arg1;
+    NiTimeController_ctor(self);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSSimpleScaleController_vftable);
+    *reinterpret_cast<uint64_t*>(self + 0x48) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>(self + 0x50) = 0;
+    const uint16_t value381 = *reinterpret_cast<const uint16_t*>(self + 0x10);
+    *reinterpret_cast<uint16_t*>(self + 0x10) = static_cast<uint16_t>(((((static_cast<uint64_t>(static_cast<uint32_t>(value381)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(value381)) & static_cast<uint16_t>(0xfff7))) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(((static_cast<uint64_t>(static_cast<uint32_t>(value381)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(value381)) & static_cast<uint16_t>(0xfff7)))) | 1)));
+    return self;
 }
 }   // namespace ns_BSSimpleScaleController_ctor
 
@@ -228,16 +228,16 @@ float NiTimeController_GetStartTime(C* self)
 
 // @f4 0x140e91c40
 namespace ns_NiTimeController_SetAnimType {
-void NiTimeController_SetAnimType(uint64_t arg1, uint64_t arg2)
+void NiTimeController_SetAnimType(uint64_t self, uint64_t eType)
 {
-    *reinterpret_cast<uint16_t*>(arg1 + 0x10) = (*reinterpret_cast<const uint16_t*>(arg1 + 0x10) & static_cast<uint16_t>(0xfffe));
-    *reinterpret_cast<uint16_t*>(arg1 + 0x10) = (*reinterpret_cast<const uint16_t*>(arg1 + 0x10) | static_cast<uint16_t>(arg2));
-    const uint16_t value3 = *reinterpret_cast<const uint16_t*>(arg1 + 0x10);
-    if (!(static_cast<uint32_t>(arg2) != 0)) {
-        *reinterpret_cast<uint16_t*>(arg1 + 0x10) = (static_cast<uint16_t>(static_cast<uint32_t>(value3)) | 8);
+    *reinterpret_cast<uint16_t*>(self + 0x10) = (*reinterpret_cast<const uint16_t*>(self + 0x10) & static_cast<uint16_t>(0xfffe));
+    *reinterpret_cast<uint16_t*>(self + 0x10) = (*reinterpret_cast<const uint16_t*>(self + 0x10) | static_cast<uint16_t>(eType));
+    const uint16_t value3 = *reinterpret_cast<const uint16_t*>(self + 0x10);
+    if (!(static_cast<uint32_t>(eType) != 0)) {
+        *reinterpret_cast<uint16_t*>(self + 0x10) = (static_cast<uint16_t>(static_cast<uint32_t>(value3)) | 8);
         return;
     }
-    *reinterpret_cast<uint16_t*>(arg1 + 0x10) = (static_cast<uint16_t>(static_cast<uint32_t>(value3)) & static_cast<uint16_t>(0xfff7));
+    *reinterpret_cast<uint16_t*>(self + 0x10) = (static_cast<uint16_t>(static_cast<uint32_t>(value3)) & static_cast<uint16_t>(0xfff7));
     return;
 }
 }   // namespace ns_NiTimeController_SetAnimType

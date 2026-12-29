@@ -1032,7 +1032,7 @@ class BGSPackageDataList
 public:
     void RemapInterruptData(PACK_INTERRUPT_TARGET aeTarget, PACK_INTERRUPT_LOCATION aeLocation, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
 
-    uint64_t unk00;
+    uint64_t pDataA;
 };
 
 class ActorPackageData
@@ -1057,7 +1057,7 @@ public:
     uint64_t unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
     uint64_t unk80, unk88, unk90, unk98, unka0, unka8, unkb0, unkb8;
     unsigned int eProcedureType;  // c0
-    unsigned int unkc4;
+    unsigned int uiRefCount;
 };
 
 class SpectatorPackage : public TESPackage

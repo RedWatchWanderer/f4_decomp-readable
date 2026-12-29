@@ -12,13 +12,13 @@
 namespace ns_hclPlaneShape_ctor_hkVector4f {
 extern unsigned char hclPlaneShape_vftable[];
 
-uint64_t hclPlaneShape_ctor_hkVector4f(uint64_t arg1, uint64_t arg2)
+uint64_t hclPlaneShape_ctor_hkVector4f(uint64_t self, uint64_t planeeq)
 {
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = 0xffff0001u;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = 1;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(hclPlaneShape_vftable);
-    const __m128 value4 = _mm_load_ps(reinterpret_cast<const float*>(arg2));
-    _mm_storeu_ps(reinterpret_cast<float*>(arg1 + 0x20), value4);
-    return arg1;
+    *reinterpret_cast<uint32_t*>(self + 0x8) = 0xffff0001u;
+    *reinterpret_cast<uint32_t*>(self + 0x10) = 1;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hclPlaneShape_vftable);
+    const __m128 value4 = _mm_load_ps(reinterpret_cast<const float*>(planeeq));
+    _mm_storeu_ps(reinterpret_cast<float*>(self + 0x20), value4);
+    return self;
 }
 }   // namespace ns_hclPlaneShape_ctor_hkVector4f

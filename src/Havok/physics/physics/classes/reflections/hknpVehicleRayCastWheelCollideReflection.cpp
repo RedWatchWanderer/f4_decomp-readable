@@ -7,6 +7,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "fields/hknpVehicleRayCastWheelCollide.h"
 
 // @f4 0x141e09f70
 namespace ns_hknpVehicleRayCastWheelCollide_staticClass {
@@ -23,16 +24,16 @@ namespace ns_finishLoadedObjecthknpVehicleRayCastWheelCollide {
 extern uint8_t hknpVehicleWheelCollide_vftable[];
 extern uint8_t hknpVehicleRayCastWheelCollide_vftable[];
 
-void finishLoadedObjecthknpVehicleRayCastWheelCollide(uint64_t *argument1,int argument2)
+void finishLoadedObjecthknpVehicleRayCastWheelCollide(uint64_t *p,int finishing)
 {
-  if (argument1 != (uint64_t *)0x0) {
-    *argument1 = reinterpret_cast<uint64_t>(hknpVehicleWheelCollide_vftable);
-    if (argument2 != 0) {
-      *(uint8_t *)((int64_t)argument1 + 0x11) = 0;
+  if (p != (uint64_t *)0x0) {
+    *p = reinterpret_cast<uint64_t>(hknpVehicleWheelCollide_vftable);
+    if (finishing != 0) {
+      *(uint8_t *)((int64_t)p + 0x11) = 0;
     }
-    *argument1 = reinterpret_cast<uint64_t>(hknpVehicleRayCastWheelCollide_vftable);
-    if (argument2 != 0) {
-      *(uint8_t *)((int64_t)argument1 + 0x11) = 1;
+    *p = reinterpret_cast<uint64_t>(hknpVehicleRayCastWheelCollide_vftable);
+    if (finishing != 0) {
+      *(uint8_t *)((int64_t)p + 0x11) = 1;
     }
   }
   return;
@@ -70,17 +71,17 @@ namespace ns_hknpVehicleRayCastWheelCollide_ctor {
 extern uint8_t hknpVehicleWheelCollide_vftable[];
 extern uint8_t hknpVehicleRayCastWheelCollide_vftable[];
 
-uint64_t * hknpVehicleRayCastWheelCollide_ctor(uint64_t *argument1,int argument2)
+uint64_t * hknpVehicleRayCastWheelCollide_ctor(uint64_t *self,int f)
 {
-  *argument1 = reinterpret_cast<uint64_t>(hknpVehicleWheelCollide_vftable);
-  if (argument2 != 0) {
-    *(uint8_t *)((int64_t)argument1 + 0x11) = 0;
+  *self = reinterpret_cast<uint64_t>(hknpVehicleWheelCollide_vftable);
+  if (f != 0) {
+    ((fields::hknpVehicleRayCastWheelCollide *)self)->m_type_m_storage = 0;
   }
-  *argument1 = reinterpret_cast<uint64_t>(hknpVehicleRayCastWheelCollide_vftable);
-  if (argument2 != 0) {
-    *(uint8_t *)((int64_t)argument1 + 0x11) = 1;
+  *self = reinterpret_cast<uint64_t>(hknpVehicleRayCastWheelCollide_vftable);
+  if (f != 0) {
+    ((fields::hknpVehicleRayCastWheelCollide *)self)->m_type_m_storage = 1;
   }
-  return argument1;
+  return self;
 }
 }   // namespace ns_hknpVehicleRayCastWheelCollide_ctor
 

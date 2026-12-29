@@ -111,14 +111,14 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiBezFloatKey_LoadBinary(uint64_t arg1, uint64_t arg2)
+uint64_t NiBezFloatKey_LoadBinary(uint64_t self, uint64_t stream)
 {
     NiFloatKey_LoadBinary();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_31*>(value2)->Invoke(arg1 + 0x8, 4);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(stream + 0x398);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_31*>(value2)->Invoke(self + 0x8, 4);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4f*>(value6)->Invoke(arg1 + 0xc, 4);
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(stream + 0x398);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4f*>(value6)->Invoke(self + 0xc, 4);
     *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult3);
     return callResult3;
 }
@@ -190,14 +190,14 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiBezFloatKey_SaveBinary(uint64_t arg1, uint64_t arg2)
+uint64_t NiBezFloatKey_SaveBinary(uint64_t stream, uint64_t pkKey)
 {
     NiFloatKey_SaveBinary();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x3a0);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_31*>(value2)->Invoke(arg2 + 0x8, 4);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(stream + 0x3a0);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_31*>(value2)->Invoke(pkKey + 0x8, 4);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x3a0);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4f*>(value6)->Invoke(arg2 + 0xc, 4);
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(stream + 0x3a0);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4f*>(value6)->Invoke(pkKey + 0xc, 4);
     *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult3);
     return callResult3;
 }

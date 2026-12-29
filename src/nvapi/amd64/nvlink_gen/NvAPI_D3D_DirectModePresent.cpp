@@ -10,7 +10,7 @@ extern void (*g_nvapi_callReturn)(int, uint64_t, int);
 
 int ValidateModuleHandle(int);
 
-int NvAPI_D3D_DirectModePresent(uint64_t a1, uint32_t a2, uint32_t a3, uint64_t a4)
+int NvAPI_D3D_DirectModePresent(uint64_t phDisplay, uint32_t hSurface, uint32_t flag, uint64_t pRenderDevice)
 {
     int s14 = 0;
     g_module_numApiInUse[s14] = g_module_numApiInUse[s14] + 1;
@@ -31,7 +31,7 @@ int NvAPI_D3D_DirectModePresent(uint64_t a1, uint32_t a2, uint32_t a3, uint64_t 
     if (g_nvapi_callStart != 0) {
         g_nvapi_callStart(0x8c84a92a, &s20);
     }
-    s18 = pc1(a1, a2, a3, a4);
+    s18 = pc1(phDisplay, hSurface, flag, pRenderDevice);
     if (g_nvapi_callReturn != 0) {
         g_nvapi_callReturn(0x8c84a92a, s20, s18);
     }

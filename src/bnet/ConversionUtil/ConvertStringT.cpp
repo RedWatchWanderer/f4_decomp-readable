@@ -154,9 +154,9 @@ void bnet_impl_detail_FixedString_format_512_0(unsigned __int64, void*, unsigned
 
 void bnet_ConversionUtil_ConvertStringT_OnError(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 v0 = apThis->u18;
-	bnet_impl_detail_FixedString_format_512_0(v0, str_s_s_not_found_in_JSON, apThis->u0, auiArg1);
-	Type1_10* v1 = apThis->p10;
+	unsigned __int64 u182 = apThis->u18;
+	bnet_impl_detail_FixedString_format_512_0(u182, str_s_s_not_found_in_JSON, apThis->u0, auiArg1);
+	Type1_10* p102 = apThis->p10;
 	apThis->p10->u0 = 0x2000000000005;
 }
 }   // namespace ns_bnet_ConversionUtil_ConvertStringT_OnError

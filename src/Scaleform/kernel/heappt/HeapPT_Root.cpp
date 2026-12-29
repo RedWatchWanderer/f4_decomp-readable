@@ -244,15 +244,15 @@ void Scaleform_HeapPT_SysAllocGranulator_AllocSysDirect(Object* allocator, uint6
 namespace ns_Scaleform_HeapPT_SysAllocWrapper_AllocSysDirect_HeapPT_Root {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_HeapPT_SysAllocWrapper_AllocSysDirect(int64_t argument1,int64_t argument2)
+void Scaleform_HeapPT_SysAllocWrapper_AllocSysDirect(int64_t self,int64_t size)
 {
   uint64_t value1;
   int64_t value2;
 
-  value1 = *(uint64_t *)(argument1 + 0x150);
-  value2 = ((argument2 + -1 + value1) / value1) * value1;
-  *(int64_t *)(argument1 + 0x160) = *(int64_t *)(argument1 + 0x160) + value2;
-                     ((Callback3V)(*(uint64_t *)(**(int64_t **)(argument1 + 0x140) + 0x20)))((uint64_t)(*(int64_t **)(argument1 + 0x140)), (uint64_t)(value2), (uint64_t)(*(uint64_t *)(argument1 + 0x158)));
+  value1 = *(uint64_t *)(self + 0x150);
+  value2 = ((size + -1 + value1) / value1) * value1;
+  *(int64_t *)(self + 0x160) = *(int64_t *)(self + 0x160) + value2;
+                     ((Callback3V)(*(uint64_t *)(**(int64_t **)(self + 0x140) + 0x20)))((uint64_t)(*(int64_t **)(self + 0x140)), (uint64_t)(value2), (uint64_t)(*(uint64_t *)(self + 0x158)));
   return;
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_AllocSysDirect_HeapPT_Root
@@ -291,9 +291,9 @@ namespace Scaleform {
 }
 
 void* Scaleform::HeapPT::SysAllocWrapper::AllocSysDirect(unsigned long long size,
-    unsigned long long align, unsigned long long* param1, unsigned long long* param2) {
+    unsigned long long align, unsigned long long* alignment, unsigned long long* actualSize) {
     m_totalSize += size;
-    return m_allocator->Alloc(size, align, param1, param2);
+    return m_allocator->Alloc(size, align, alignment, actualSize);
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_AllocSysDirect_HeapPT_Root_2
 
@@ -400,10 +400,10 @@ bool Scaleform::HeapPT::SysAllocWrapper::Free(void* ptr, uint64_t size, uint64_t
 namespace ns_Scaleform_HeapPT_SysAllocGranulator_FreeSysDirect {
 typedef void (*Callback0V)(void);
 
-void Scaleform_HeapPT_SysAllocGranulator_FreeSysDirect(int64_t argument1,uint64_t argument2,int64_t argument3)
+void Scaleform_HeapPT_SysAllocGranulator_FreeSysDirect(int64_t self,uint64_t ptr,int64_t size)
 {
-  *(int64_t *)(argument1 + 0x30) = *(int64_t *)(argument1 + 0x30) - argument3;
-                     ((Callback0V)(*(uint64_t *)(*(int64_t *)**(uint64_t **)(argument1 + 8) + 0x28)))();
+  *(int64_t *)(self + 0x30) = *(int64_t *)(self + 0x30) - size;
+                     ((Callback0V)(*(uint64_t *)(*(int64_t *)**(uint64_t **)(self + 8) + 0x28)))();
   return;
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_FreeSysDirect
@@ -412,15 +412,15 @@ void Scaleform_HeapPT_SysAllocGranulator_FreeSysDirect(int64_t argument1,uint64_
 namespace ns_Scaleform_HeapPT_SysAllocWrapper_FreeSysDirect_HeapPT_Root {
 typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void Scaleform_HeapPT_SysAllocWrapper_FreeSysDirect(int64_t argument1,uint64_t argument2,int64_t argument3)
+void Scaleform_HeapPT_SysAllocWrapper_FreeSysDirect(int64_t self,uint64_t ptr,int64_t size)
 {
   uint64_t value1;
   int64_t value2;
 
-  value1 = *(uint64_t *)(argument1 + 0x150);
-  value2 = ((argument3 + -1 + value1) / value1) * value1;
-  *(int64_t *)(argument1 + 0x160) = *(int64_t *)(argument1 + 0x160) - value2;
-                     ((Callback4V)(*(uint64_t *)(**(int64_t **)(argument1 + 0x140) + 0x28)))((uint64_t)(*(int64_t **)(argument1 + 0x140)), (uint64_t)(argument2), (uint64_t)(value2), (uint64_t)(*(uint64_t *)(argument1 + 0x158)));
+  value1 = *(uint64_t *)(self + 0x150);
+  value2 = ((size + -1 + value1) / value1) * value1;
+  *(int64_t *)(self + 0x160) = *(int64_t *)(self + 0x160) - value2;
+                     ((Callback4V)(*(uint64_t *)(**(int64_t **)(self + 0x140) + 0x28)))((uint64_t)(*(int64_t **)(self + 0x140)), (uint64_t)(ptr), (uint64_t)(value2), (uint64_t)(*(uint64_t *)(self + 0x158)));
   return;
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_FreeSysDirect_HeapPT_Root
@@ -829,14 +829,14 @@ namespace ns_Scaleform_HeapPT_HeapRoot_GetSysAlloc {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(uint8_t *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(uint8_t *);
 
-uint8_t * Scaleform_HeapPT_HeapRoot_GetSysAlloc(uint8_t *self,uint64_t a1)
+uint8_t * Scaleform_HeapPT_HeapRoot_GetSysAlloc(uint8_t *self,uint64_t arena)
 {
     struct { uint8_t * v; } w_lpCriticalSection;
 
     w_lpCriticalSection.v = (uint8_t *)(self + 0x888);
     EnterCriticalSection(w_lpCriticalSection.v);
-    if (a1 != 0) {
-        self = *(uint8_t **)(*(int64_t *)(self + 0x8b0) + -8 + a1 * 8);
+    if (arena != 0) {
+        self = *(uint8_t **)(*(int64_t *)(self + 0x8b0) + -8 + arena * 8);
     }
     LeaveCriticalSection(w_lpCriticalSection.v);
     return (uint8_t *)self;

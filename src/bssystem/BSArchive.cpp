@@ -3080,15 +3080,15 @@ uint64_t BSsprintf_char_uint64(uint64_t, uint32_t, uint64_t, uint32_t, uint32_t,
 
 extern unsigned char str_c_02X_c_c_08X[];
 
-void BSHash_MakeHashString(uint64_t arg1, uint64_t arg2)
+void BSHash_MakeHashString(uint64_t self, uint64_t apString)
 {
-    if (!(arg2 == 0)) {
-        const uint8_t value101 = *reinterpret_cast<const uint8_t*>(arg1);
-        const uint32_t value141 = *reinterpret_cast<const uint32_t*>(arg1 + 0x4);
-        const uint8_t value171 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1);
-        const uint8_t value221 = *reinterpret_cast<const uint8_t*>(arg1 + 0x2);
-        const uint8_t value271 = *reinterpret_cast<const uint8_t*>(arg1 + 0x3);
-        BSsprintf_char_uint64(arg2, 0x20, reinterpret_cast<uintptr_t>(str_c_02X_c_c_08X), static_cast<uint32_t>(value271), static_cast<uint32_t>(value221), static_cast<uint32_t>(value171), static_cast<uint32_t>(value101), value141);
+    if (!(apString == 0)) {
+        const uint8_t value101 = *reinterpret_cast<const uint8_t*>(self);
+        const uint32_t value141 = *reinterpret_cast<const uint32_t*>(self + 0x4);
+        const uint8_t value171 = *reinterpret_cast<const uint8_t*>(self + 0x1);
+        const uint8_t value221 = *reinterpret_cast<const uint8_t*>(self + 0x2);
+        const uint8_t value271 = *reinterpret_cast<const uint8_t*>(self + 0x3);
+        BSsprintf_char_uint64(apString, 0x20, reinterpret_cast<uintptr_t>(str_c_02X_c_c_08X), static_cast<uint32_t>(value271), static_cast<uint32_t>(value221), static_cast<uint32_t>(value171), static_cast<uint32_t>(value101), value141);
     }
 }
 }   // namespace ns_BSHash_MakeHashString

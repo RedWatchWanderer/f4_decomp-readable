@@ -274,8 +274,8 @@ public:
     static unsigned int iBufferSize;
     static bool bOptimizingESM;
 
-    uint64_t unk08;
-    uint32_t unk10;
+    uint64_t SourceFiles_pArray;
+    uint32_t iFormFlags;
     unsigned int iFormID;
     uint64_t unk18;
 };

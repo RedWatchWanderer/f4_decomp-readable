@@ -351,24 +351,24 @@ public:
     virtual uint64_t Invoke(uint64_t) = 0;
 };
 
-void NiPSysMeshUpdateModifier_ProcessClone(uint64_t arg1, uint64_t arg2)
+void NiPSysMeshUpdateModifier_ProcessClone(uint64_t self, uint64_t kCloning)
 {
     const uint64_t callResult211 = NiPSysModifier_ProcessClone();
-    const uint16_t value281 = *reinterpret_cast<const uint16_t*>(arg1 + 0x42);
+    const uint16_t value281 = *reinterpret_cast<const uint16_t*>(self + 0x42);
     uint64_t loopValue1 = callResult211;
     uint32_t loopValue2 = 0;
     if (!(static_cast<uint16_t>(0) >= value281)) {
         for (;;) {
-            const uint64_t value341 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
+            const uint64_t value341 = *reinterpret_cast<const uint64_t*>(self + 0x38);
             loopValue1 = value341;
             const uint64_t value381 = *reinterpret_cast<const uint64_t*>(loopValue1 + (static_cast<uint64_t>(loopValue2) * 8));
             if (!(value381 == 0)) {
                 const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value381);
                 loopValue1 = value471;
-                const uint64_t callResult531 = reinterpret_cast<DispatchInterface_35*>(value381)->Invoke(arg2);
+                const uint64_t callResult531 = reinterpret_cast<DispatchInterface_35*>(value381)->Invoke(kCloning);
                 loopValue1 = callResult531;
             }
-            const uint16_t value591 = *reinterpret_cast<const uint16_t*>(arg1 + 0x42);
+            const uint16_t value591 = *reinterpret_cast<const uint16_t*>(self + 0x42);
             loopValue1 = static_cast<uint64_t>(static_cast<uint32_t>(value591));
             loopValue2 = (loopValue2 + 1);
             if (!(loopValue2 < static_cast<uint32_t>(loopValue1))) {

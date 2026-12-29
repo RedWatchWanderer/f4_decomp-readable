@@ -256,7 +256,7 @@ struct Cls_arg2 {
     void* unk08;
 };
 
-extern "C" void* Scaleform_Render_DICommand_Compare_ExecuteHWCopyAction(Cls* self, Cls_arg2* arg2, void** out, void* r9)
+extern "C" void* Scaleform_Render_DICommand_Compare_ExecuteHWCopyAction(Cls* self, Cls_arg2* context, void** out, void* r9)
 {
     void* v1 = self->unk10;
     void** vtbl1 = *reinterpret_cast<void***>(v1);
@@ -272,7 +272,7 @@ extern "C" void* Scaleform_Render_DICommand_Compare_ExecuteHWCopyAction(Cls* sel
     void* res2 = reinterpret_cast<void*(*)(void*)>(vtbl4[3])(r2);
     out[1] = res2;
 
-    void* v3 = arg2->unk08;
+    void* v3 = context->unk08;
     void** vtbl5 = *reinterpret_cast<void***>(v3);
     return reinterpret_cast<void*(*)(void*, void**, void*)>(vtbl5[0x35])(v3, out, r9);
 }
@@ -561,9 +561,9 @@ Arg1* Scaleform_Render_Rect_long_GetSize(Object* apThis, Arg1* apArg1)
 namespace ns_Scaleform_Render_Size_float_SetHeight {
 // movss dword ptr [rcx + 4], xmm1. // src: reasoned name
 
-void Scaleform_Render_Size_float_SetHeight(void* self, float a1)
+void Scaleform_Render_Size_float_SetHeight(void* self, float h)
 {
-    *(float*)((char*)self + 4) = a1;
+    *(float*)((char*)self + 4) = h;
 }
 }   // namespace ns_Scaleform_Render_Size_float_SetHeight
 

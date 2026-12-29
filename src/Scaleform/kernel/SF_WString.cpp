@@ -9,21 +9,21 @@
 namespace ns_Scaleform_WStringBuffer_ctor {
 extern uint64_t Scaleform_WStringBuffer_Resize(uint64_t, uint64_t);
 
-uint64_t * Scaleform_WStringBuffer_ctor(uint64_t *argument1,int64_t *argument2)
+uint64_t * Scaleform_WStringBuffer_ctor(uint64_t *self,int64_t *other)
 {
-  char value1;
+  char resize;
 
-  *argument1 = 0;
-  argument1[1] = 0;
-  argument1[2] = 0;
-  argument1[3] = 0;
-  if (*argument2 != 0) {
-    value1 = (char)Scaleform_WStringBuffer_Resize((uint64_t)(argument1), (uint64_t)(argument2[1] + 1));
-    if (value1 != '\0') {
-      memcpy((void *)(*argument1), (const void *)(*argument2), (size_t)(argument2[1] * 2 + 2));
+  *self = 0;
+  self[1] = 0;
+  self[2] = 0;
+  self[3] = 0;
+  if (*other != 0) {
+    resize = (char)Scaleform_WStringBuffer_Resize((uint64_t)(self), (uint64_t)(other[1] + 1));
+    if (resize != '\0') {
+      memcpy((void *)(*self), (const void *)(*other), (size_t)(other[1] * 2 + 2));
     }
   }
-  return argument1;
+  return self;
 }
 }   // namespace ns_Scaleform_WStringBuffer_ctor
 
@@ -62,7 +62,7 @@ extern uint64_t Scaleform_WStringBuffer_Resize(uint64_t, uint64_t);
 uint64_t * Scaleform_WStringBuffer_operator_assign_SF_WString(uint64_t *argument1,uint64_t *argument2)
 {
   uint64_t value1;
-  char value2;
+  char resize;
   int64_t value3;
 
   value3 = argument2[1];
@@ -70,8 +70,8 @@ uint64_t * Scaleform_WStringBuffer_operator_assign_SF_WString(uint64_t *argument
   if (value3 == -1) {
     value3 = Scaleform_SFwcslen((uint64_t)(value1));
   }
-  value2 = (char)Scaleform_WStringBuffer_Resize((uint64_t)(argument1), (uint64_t)(value3));
-  if ((value2 != '\0') && (value3 != 0)) {
+  resize = (char)Scaleform_WStringBuffer_Resize((uint64_t)(argument1), (uint64_t)(value3));
+  if ((resize != '\0') && (value3 != 0)) {
     memcpy((void *)(*argument1), (const void *)(value1), (size_t)(value3 * 2 + 2));
   }
   return argument1;
@@ -86,12 +86,12 @@ extern uint64_t Scaleform_WStringBuffer_Resize(uint64_t, uint64_t);
 
 uint64_t * Scaleform_WStringBuffer_operator_assign_String(uint64_t *argument1,uint64_t *argument2)
 {
-  char value1;
-  int64_t value2;
+  char resize;
+  int64_t length;
 
-  value2 = Scaleform_String_GetLength((uint64_t)(argument2));
-  value1 = (char)Scaleform_WStringBuffer_Resize((uint64_t)(argument1), (uint64_t)(value2));
-  if ((value1 != '\0') && (value2 != 0)) {
+  length = Scaleform_String_GetLength((uint64_t)(argument2));
+  resize = (char)Scaleform_WStringBuffer_Resize((uint64_t)(argument1), (uint64_t)(length));
+  if ((resize != '\0') && (length != 0)) {
     Scaleform_UTF8Util_DecodeString((uint64_t)(*argument1), (uint64_t)((int64_t)(*argument2 & 0xfffffffffffffffc) + 0xc), (uint64_t)(*(uint64_t *)(*argument2 & 0xfffffffffffffffc) & 0x7fffffffffffffff));
   }
   return argument1;
@@ -213,21 +213,21 @@ extern void Scaleform_UTF8Util_DecodeString(uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_UTF8Util_GetLength(uint64_t, uint64_t);
 extern uint64_t Scaleform_WStringBuffer_Resize(uint64_t, uint64_t);
 
-void Scaleform_WStringBuffer_SetString_char(uint64_t *argument1,int64_t argument2,int64_t argument3)
+void Scaleform_WStringBuffer_SetString_char(uint64_t *self,int64_t putf8str,int64_t utf8Sz)
 {
-  uint64_t value1;
-  char value2;
+  uint64_t length;
+  char resize;
 
-  if (argument3 == -1) {
-    argument3 = -1;
+  if (utf8Sz == -1) {
+    utf8Sz = -1;
     do {
-      argument3 = argument3 + 1;
-    } while (*(char *)(argument2 + argument3) != '\0');
+      utf8Sz = utf8Sz + 1;
+    } while (*(char *)(putf8str + utf8Sz) != '\0');
   }
-  value1 = Scaleform_UTF8Util_GetLength((uint64_t)(argument2), (uint64_t)(argument3));
-  value2 = (char)Scaleform_WStringBuffer_Resize((uint64_t)(argument1), (uint64_t)(value1));
-  if ((value2 != '\0') && (argument3 != 0)) {
-    Scaleform_UTF8Util_DecodeString((uint64_t)(*argument1), (uint64_t)(argument2), (uint64_t)(argument3));
+  length = Scaleform_UTF8Util_GetLength((uint64_t)(putf8str), (uint64_t)(utf8Sz));
+  resize = (char)Scaleform_WStringBuffer_Resize((uint64_t)(self), (uint64_t)(length));
+  if ((resize != '\0') && (utf8Sz != 0)) {
+    Scaleform_UTF8Util_DecodeString((uint64_t)(*self), (uint64_t)(putf8str), (uint64_t)(utf8Sz));
   }
   return;
 }
@@ -238,16 +238,16 @@ namespace ns_Scaleform_WStringBuffer_SetString_wchar_t {
 extern uint64_t Scaleform_SFwcslen(uint64_t);
 extern uint64_t Scaleform_WStringBuffer_Resize(uint64_t, uint64_t);
 
-void Scaleform_WStringBuffer_SetString_wchar_t(uint64_t *argument1,uint64_t argument2,int64_t argument3)
+void Scaleform_WStringBuffer_SetString_wchar_t(uint64_t *self,uint64_t pstr,int64_t length)
 {
-  char value1;
+  char resize;
 
-  if (argument3 == -1) {
-    argument3 = Scaleform_SFwcslen((uint64_t)(argument2));
+  if (length == -1) {
+    length = Scaleform_SFwcslen((uint64_t)(pstr));
   }
-  value1 = (char)Scaleform_WStringBuffer_Resize((uint64_t)(argument1), (uint64_t)(argument3));
-  if ((value1 != '\0') && (argument3 != 0)) {
-    memcpy((void *)(*argument1), (const void *)(argument2), (size_t)(argument3 * 2 + 2));
+  resize = (char)Scaleform_WStringBuffer_Resize((uint64_t)(self), (uint64_t)(length));
+  if ((resize != '\0') && (length != 0)) {
+    memcpy((void *)(*self), (const void *)(pstr), (size_t)(length * 2 + 2));
   }
   return;
 }

@@ -57,11 +57,11 @@ public:
     virtual uint64_t Invoke(uint64_t) = 0;
 };
 
-uint64_t BSPathingSearchAreaRestrictions_Read(uint64_t arg1, uint64_t arg2)
+uint64_t BSPathingSearchAreaRestrictions_Read(uint64_t self, uint64_t arStream)
 {
-    reinterpret_cast<DispatchInterface_19*>(arg2)->Invoke(arg1);
-    reinterpret_cast<DispatchInterface_26*>(arg2)->Invoke(arg1 + 0x4);
-    reinterpret_cast<DispatchInterface_33*>(arg2)->Invoke(arg1 + 0x8);
-    return reinterpret_cast<DispatchInterface_4a*>(arg2)->Invoke(arg1 + 0xc);
+    reinterpret_cast<DispatchInterface_19*>(arStream)->Invoke(self);
+    reinterpret_cast<DispatchInterface_26*>(arStream)->Invoke(self + 0x4);
+    reinterpret_cast<DispatchInterface_33*>(arStream)->Invoke(self + 0x8);
+    return reinterpret_cast<DispatchInterface_4a*>(arStream)->Invoke(self + 0xc);
 }
 }   // namespace ns_BSPathingSearchAreaRestrictions_Read

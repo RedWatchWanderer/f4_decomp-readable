@@ -131,9 +131,9 @@ extern "C" {
     void NiQuaternion_SaveBinary(void* param1, void* param2);
 }
 
-void NiBlendQuaternionInterpolator_SaveBinary(void* param_rcx, void* param_rdx) {
-    void* rbx = param_rcx;
-    void* rdi = param_rdx;
+void NiBlendQuaternionInterpolator_SaveBinary(void* self, void* kStream) {
+    void* rbx = self;
+    void* rdi = kStream;
 
     NiBlendInterpolator_SaveBinary(rbx, rdi);
 

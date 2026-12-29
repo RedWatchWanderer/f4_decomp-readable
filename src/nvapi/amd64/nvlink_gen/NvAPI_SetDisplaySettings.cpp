@@ -21,7 +21,7 @@ extern DisplaySettingsFn nvapi_vtbl_5;
 
 _NvAPI_Status ValidateModuleHandle(_NVAPI_MODULE_ID);
 
-_NvAPI_Status NvAPI_SetDisplaySettings(uint64_t a1, uint64_t a2, uint32_t a3)
+_NvAPI_Status NvAPI_SetDisplaySettings(uint64_t hNvDisplay, uint64_t paths, uint32_t pathCount)
 {
     DisplaySettingsFn cast;
     uint64_t callStart;
@@ -51,7 +51,7 @@ _NvAPI_Status NvAPI_SetDisplaySettings(uint64_t a1, uint64_t a2, uint32_t a3)
     if (g_nvapi_callStart != 0)
         g_nvapi_callStart(0xe04f3d86u, &callStart);
 
-    retCode = cast(a1, a2, a3);
+    retCode = cast(hNvDisplay, paths, pathCount);
     if (g_nvapi_callReturn != 0)
         g_nvapi_callReturn(0xe04f3d86u, callStart, retCode);
 

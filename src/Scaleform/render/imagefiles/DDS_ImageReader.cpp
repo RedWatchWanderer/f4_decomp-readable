@@ -67,9 +67,9 @@ struct State {
 
 void Scaleform_Render_FileImageSource_ctor(State* object, void* arg1, void* arg2, uint32_t arg3);
 
-State* Scaleform_Render_DDS_DDSFileImageSource_ctor(State* object, void* arg1, void* arg2)
+State* Scaleform_Render_DDS_DDSFileImageSource_ctor(State* object, void* file, void* format)
 {
-    Scaleform_Render_FileImageSource_ctor(object, arg1, arg2, 0);
+    Scaleform_Render_FileImageSource_ctor(object, file, format, 0);
     object->flag38 = 0;
     object->vtable = &Scaleform_Render_DDS_DDSFileImageSource_vftable;
     object->field4c = 1;

@@ -7,7 +7,7 @@ uint8_t BSSystemFile_ctor_char(uint8_t *, char *, uint32_t, uint32_t, bool, uint
 void BSSystemFile_dtor(uint8_t *);
 uint32_t BSSystemFile_DoGetSize(uint8_t *, uint64_t *);
 
-int64_t CalculateFileSize(uint8_t *a1)
+int64_t CalculateFileSize(uint8_t *aFile)
 {
     uint32_t v1;
     char *v2;
@@ -16,10 +16,10 @@ int64_t CalculateFileSize(uint8_t *a1)
     uint64_t home_8;
     uint32_t s18 [4];
 
-    v1 = ((::BSFixedString *)(a1 + 8))->QLength();
+    v1 = ((::BSFixedString *)(aFile + 8))->QLength();
     v4 = (uint64_t)v1 + 10;
     home_8 = 0;
-    v2 = ((char *)(((::BSFixedString *)(a1))->QString()));
+    v2 = ((char *)(((::BSFixedString *)(aFile))->QString()));
     BSSystemFile_ctor_char((uint8_t *)s18,v2,0,0,false,0,false);
     EVar3 = s18[0] & 0x3fffffff;
     if (EVar3 == 0) {

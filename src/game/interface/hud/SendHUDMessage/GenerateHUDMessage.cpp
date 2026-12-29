@@ -29,7 +29,7 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-void GenerateHUDMessage_uint(uint8_t *a1,uint8_t a2,char *a3,uint32_t a4)
+void GenerateHUDMessage_uint(uint8_t *arType,uint8_t abFlag,char *apString,uint32_t auiValue)
 {
     uint8_t *self;
     uint8_t *this_00;
@@ -52,10 +52,10 @@ void GenerateHUDMessage_uint(uint8_t *a1,uint8_t a2,char *a3,uint32_t a4)
             v2 = (uint64_t *)0x0;
         }
         s28[0] = v2;
-        BSFixedString_operator_assign((uint8_t *)(v2 + 3),a1);
-        *(uint8_t *)((int64_t)v2 + 0x3c) = a2;
-        ::AssignStringHandle((void **)((uint8_t **)(v2 + 5)), (char const *)(a3));
-        *(uint32_t *)(v2 + 8) = a4;
+        BSFixedString_operator_assign((uint8_t *)(v2 + 3),arType);
+        *(uint8_t *)((int64_t)v2 + 0x3c) = abFlag;
+        ::AssignStringHandle((void **)((uint8_t **)(v2 + 5)), (char const *)(apString));
+        *(uint32_t *)(v2 + 8) = auiValue;
         self = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         v3 = ((uint8_t *)&(::InterfaceStrings::QHUDMenu()));
         UIMessageQueue_AddMessage_HUDData(self,v3,0,(uint8_t *)s28) ;

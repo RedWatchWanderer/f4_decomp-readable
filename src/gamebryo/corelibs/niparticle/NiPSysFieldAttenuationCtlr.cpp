@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysFieldAttenuationCtlr in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "shared/DispatchObject.h"
+#include "fields/NiPSysFieldModifier.h"
 
 // @f4 0x141c71c40
 namespace ns_NiPSysFieldAttenuationCtlr_CreateClone {
@@ -192,11 +193,11 @@ struct Host {
 
 extern "C" bool NiPSysModifierCtlr_InterpTargetIsCorrectType(Host* self, Arg2* arg2);
 
-bool NiPSysFieldAttenuationCtlr_InterpTargetIsCorrectType(Host* self, Arg2* arg2) {
-    if (!NiPSysModifierCtlr_InterpTargetIsCorrectType(self, arg2)) {
+bool NiPSysFieldAttenuationCtlr_InterpTargetIsCorrectType(Host* self, Arg2* pkTarget) {
+    if (!NiPSysModifierCtlr_InterpTargetIsCorrectType(self, pkTarget)) {
         return false;
     }
-    for (Node* n = arg2->head; n; ) {
+    for (Node* n = pkTarget->head; n; ) {
         Item** pItem = &n->item;
         n = n->next;
         Item* item = *pItem;
@@ -342,9 +343,9 @@ const NiRTTI* NiPSysFieldAttenuationCtlr::GetRTTI() const
 namespace ns_NiPSysFieldModifier_SetAttenuation {
 // movss dword ptr [rcx + 0x3c], xmm1. // src: reasoned name
 
-void NiPSysFieldModifier_SetAttenuation(void* self, float a1)
+void NiPSysFieldModifier_SetAttenuation(void* self, float fAttenuation)
 {
-    *(float*)((char*)self + 0x3c) = a1;
+    ((fields::NiPSysFieldModifier *)self)->m_fAttenuation = fAttenuation;
 }
 }   // namespace ns_NiPSysFieldModifier_SetAttenuation
 

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "shared/DispatchObject.h"
+#include "fields/NiPSysEmitter.h"
 
 // @f4 0x141c709e0
 namespace ns_NiPSysEmitterInitialRadiusCtlr_CreateClone {
@@ -170,11 +171,11 @@ struct Host {
 
 extern "C" bool NiPSysModifierCtlr_InterpTargetIsCorrectType(Host* self, Arg2* arg2);
 
-bool NiPSysEmitterInitialRadiusCtlr_InterpTargetIsCorrectType(Host* self, Arg2* arg2) {
-    if (!NiPSysModifierCtlr_InterpTargetIsCorrectType(self, arg2)) {
+bool NiPSysEmitterInitialRadiusCtlr_InterpTargetIsCorrectType(Host* self, Arg2* pkTarget) {
+    if (!NiPSysModifierCtlr_InterpTargetIsCorrectType(self, pkTarget)) {
         return false;
     }
-    for (Node* n = arg2->head; n; ) {
+    for (Node* n = pkTarget->head; n; ) {
         Item** pItem = &n->item;
         n = n->next;
         Item* item = *pItem;
@@ -323,9 +324,9 @@ const NiRTTI* NiPSysEmitterInitialRadiusCtlr::GetRTTI() const
 namespace ns_NiPSysEmitter_SetInitialRadius {
 // movss dword ptr [rcx + 0x5c], xmm1. // src: reasoned name
 
-void NiPSysEmitter_SetInitialRadius(void* self, float a1)
+void NiPSysEmitter_SetInitialRadius(void* self, float fInitialRadius)
 {
-    *(float*)((char*)self + 0x5c) = a1;
+    ((fields::NiPSysEmitter *)self)->m_fInitialRadius = fInitialRadius;
 }
 }   // namespace ns_NiPSysEmitter_SetInitialRadius
 

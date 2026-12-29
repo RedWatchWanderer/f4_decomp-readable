@@ -43,14 +43,14 @@ void CombatManager::ClearData()
     int64_t v1;
     uint8_t *v2;
     uint8_t *this_01;
-    uint16_t v4;
+    uint16_t index2;
     int v5;
-    uint32_t v6;
+    uint32_t index;
     uint32_t *v7;
     uint32_t home_8 [2];
 
-    for (v6 = 0; v6 < *(uint16_t *)(self + 0x1a); v6++) {
-        this_00 = (*(uint8_t ***)(self + 0x10))[v6];
+    for (index = 0; index < *(uint16_t *)(self + 0x1a); index++) {
+        this_00 = (*(uint8_t ***)(self + 0x10))[index];
         if (this_00 != (uint8_t *)0x0) {
             CombatGroup_dtor(this_00);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -59,8 +59,8 @@ void CombatManager::ClearData()
             ((::MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_00), false);
         }
     }
-    for (v4 = 0; v4 < *(uint16_t *)(self + 0x1a); v4++) {
-        (*(uint64_t **)(self + 0x10))[v4] = 0;
+    for (index2 = 0; index2 < *(uint16_t *)(self + 0x1a); index2++) {
+        (*(uint64_t **)(self + 0x10))[index2] = 0;
     }
     *(uint32_t *)(self + 0x1a) = 0;
     if (BSTSingletonSDMBase_pinstanceS_CombatCoverMap != (uint8_t *)0x0) {

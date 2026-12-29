@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <math.h>
 #include <string.h>
+#include "fields/CXAPOBase.h"
 
 // @f4 0x141b00e8c
 namespace ns_CXAPOBase_ProcessThru {
@@ -780,11 +781,11 @@ namespace ns_XAPOBaseWaveHlpNameSpace_CompareMemoryOffset {
 uint64_t memcmp_2(uint64_t, uint64_t, uint64_t);
 
 namespace XAPOBaseWaveHlpNameSpace {
-uint32_t CompareMemoryOffset(uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3)
+uint32_t CompareMemoryOffset(uint64_t pv1, uint64_t pv2, uint64_t nSize, uint64_t nOffset)
 {
-    uint64_t r0;
-    r0 = memcmp_2((a0 + a3), (a1 + a3), (a2 - a3));
-    return (uint32_t)((uint32_t)r0 == 0);
+    uint64_t memcmp;
+    memcmp = memcmp_2((pv1 + nOffset), (pv2 + nOffset), (nSize - nOffset));
+    return (uint32_t)((uint32_t)memcmp == 0);
 }
 }
 }   // namespace ns_XAPOBaseWaveHlpNameSpace_CompareMemoryOffset
@@ -829,16 +830,16 @@ namespace ns_CXAPOBase_ctor {
 // src: PC_PDB_2019 0x141b016c4 CXAPOBase::CXAPOBase (library brief, PDB facts drop edec9b8); written as a free function over
 // byte offsets of the object (Q4/Q9 debt). DirectX SDK XAPO code, Visual C++ 2005 SP1 /O1 /MD (kit route).
 
-uint64_t CXAPOBase_ctor(uint8_t* a0, uint64_t a1)
+uint64_t CXAPOBase_ctor(uint8_t* self, uint64_t pRegistrationProperties)
 {
-    *(uint64_t*)(a0 + 0x8) = a1;
-    *(uint32_t*)(a0 + 0x20) = 7;
-    *(uint64_t*)(a0 + 0x10) = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x18) = (uint64_t)0;
-    *(uint32_t*)(a0 + 0x24) = 1;
-    *(uint32_t*)(a0 + 0x2c) = 1;
-    *(uint32_t*)(a0 + 0x28) = 0;
-    return (uint64_t)a0;
+    *(uint64_t *)&((fields::CXAPOBase *)self)->m_pRegistrationProperties = pRegistrationProperties;
+    ((fields::CXAPOBase *)self)->m_nSrcFormatType = 7;
+    *(uint64_t *)&((fields::CXAPOBase *)self)->m_pfnMatrixMixFunction = (uint64_t)0;
+    *(uint64_t *)&((fields::CXAPOBase *)self)->m_pfl32MatrixCoefficients = (uint64_t)0;
+    *(uint32_t *)&((fields::CXAPOBase *)self)->m_fIsScalarMatrix = 1;
+    *(uint32_t *)&((fields::CXAPOBase *)self)->m_lReferenceCount = 1;
+    *(uint32_t *)&((fields::CXAPOBase *)self)->m_fIsLocked = 0;
+    return (uint64_t)self;
 }
 }   // namespace ns_CXAPOBase_ctor
 

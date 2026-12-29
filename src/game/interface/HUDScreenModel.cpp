@@ -4,6 +4,7 @@
 #include <new>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "fields/HUDScreenModel.h"
 
 // @f4 0x140a02f50
 namespace ns_HUDScreenModel_dtor {
@@ -33,7 +34,7 @@ void HUDScreenModel_dtor(void* self)
     if (renderer)
         Interface3D_Renderer_Release(renderer);
 
-    void* entry = *(void**)((char*)self + 0x18);
+    void* entry = *(void* *)&((fields::HUDScreenModel *)self)->hModel_pEntry;
     if (entry) {
         void* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry)) {

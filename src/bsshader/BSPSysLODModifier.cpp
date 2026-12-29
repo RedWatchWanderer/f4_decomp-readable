@@ -36,8 +36,8 @@ void BSPSysLODModifier_CopyMembers(Object* apThis, Arg1* apArg1)
 	apArg1->u30 = apThis->u30;
 	apArg1->u34 = apThis->u34;
 	apArg1->u38 = apThis->u38;
-	unsigned int v0 = apThis->u3c;
-	apArg1->u3c = v0;
+	unsigned int u3c2 = apThis->u3c;
+	apArg1->u3c = u3c2;
 }
 }   // namespace ns_BSPSysLODModifier_CopyMembers
 

@@ -409,7 +409,7 @@ public:
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t InfoToIndexMap_pTable;
 };
 
 class NavMeshInfoMap : public TESForm, public BSNavmeshInfoMap, public PrecomputedNavmeshInfoPathMap

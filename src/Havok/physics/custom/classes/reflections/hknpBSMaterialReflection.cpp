@@ -10,23 +10,23 @@
 namespace ns_hknpBSMaterialProperties_postFinish {
 extern uint8_t hknpBSMaterial_vftable[];
 
-void hknpBSMaterialProperties_postFinish(int64_t argument1)
+void hknpBSMaterialProperties_postFinish(int64_t data)
 {
-  int value1;
+  int index;
   uint64_t *value2;
-  int64_t value3;
+  int64_t index2;
 
-  value1 = 0;
-  if (0 < *(int *)(argument1 + 0x18)) {
-    value3 = 0;
+  index = 0;
+  if (0 < *(int *)(data + 0x18)) {
+    index2 = 0;
     do {
-      value2 = (uint64_t *)(*(int64_t *)(argument1 + 0x10) + value3);
+      value2 = (uint64_t *)(*(int64_t *)(data + 0x10) + index2);
       if (value2 != (uint64_t *)0x0) {
         *value2 = reinterpret_cast<uint64_t>(hknpBSMaterial_vftable);
       }
-      value1 = value1 + 1;
-      value3 = value3 + 0x18;
-    } while (value1 < *(int *)(argument1 + 0x18));
+      index = index + 1;
+      index2 = index2 + 0x18;
+    } while (index < *(int *)(data + 0x18));
   }
   return;
 }

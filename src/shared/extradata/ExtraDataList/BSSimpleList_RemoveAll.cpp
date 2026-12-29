@@ -14,7 +14,7 @@ protected:
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-void BSSimpleList_RemoveAll(uint8_t *self, vfunc_t *a1,uint8_t *a2)
+void BSSimpleList_RemoveAll(uint8_t *self, vfunc_t *apDeallocateFn,uint8_t *apArg)
 {
     int64_t v1;
     uint8_t *this_00;
@@ -23,8 +23,8 @@ void BSSimpleList_RemoveAll(uint8_t *self, vfunc_t *a1,uint8_t *a2)
         do {
             v1 = *(int64_t *)(*(int64_t *)(self + 8) + 8);
             *(uint64_t *)(*(int64_t *)(self + 8) + 8) = 0;
-            if (a1 != (vfunc_t *)0x0) {
-                (*(vfunc_t *)(a1))(*(uint8_t **)(self + 8),a2);
+            if (apDeallocateFn != (vfunc_t *)0x0) {
+                (*(vfunc_t *)(apDeallocateFn))(*(uint8_t **)(self + 8),apArg);
             }
             else {
                 this_00 = *(uint8_t **)(self + 8);

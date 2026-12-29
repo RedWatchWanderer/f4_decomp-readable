@@ -35,7 +35,7 @@ Object* hkContentPredicate_ctor(Object* apArg1, unsigned short apArg2, void* apA
 namespace ns_hkContentPredicate_findPredicate {
 extern uint64_t hkContentPredicate_m_head;
 
-short * hkContentPredicate_findPredicate(short argument1)
+short * hkContentPredicate_findPredicate(short id)
 {
   short *value1;
 
@@ -44,7 +44,7 @@ short * hkContentPredicate_findPredicate(short argument1)
     if (value1 == (short *)0x0) {
       return (short *)0x0;
     }
-    if (*value1 == argument1) break;
+    if (*value1 == id) break;
     value1 = *(short **)(value1 + 0xc);
   }
   return value1;

@@ -66,7 +66,7 @@ inline void operator delete(void*, void*) {}
 
 
 // src: PC_PDB_2019 0x140e37ec0
-void AIProcess_SetActorsDetectionEvent(Self* self, void* unused, Arg3* arg3, uint32_t arg4, Extra* arg5)
+void AIProcess_SetActorsDetectionEvent(Self* self, void* unused, Arg3* arLocation, uint32_t aiSoundLevel, Extra* apRef)
 {
     Holder* holder = self->holder;
     if (holder == 0)
@@ -82,20 +82,20 @@ void AIProcess_SetActorsDetectionEvent(Self* self, void* unused, Arg3* arg3, uin
         result = mem ? new (mem) LocalResult() : 0;
     }
 
-    result->unk00 = arg4;
-    result->unk04 = arg3->unk00;
-    result->unk08 = arg3->unk04;
-    result->unk0c = arg3->unk08;
+    result->unk00 = aiSoundLevel;
+    result->unk04 = arLocation->unk00;
+    result->unk08 = arLocation->unk04;
+    result->unk0c = arLocation->unk08;
 
     unsigned int value;
     *(float*)&value = AITimer_fTimer;
     result->unk10 = value;
 
-    if (arg5 != 0 && (arg5->unk28 & 0x3ff) == 0)
+    if (apRef != 0 && (apRef->unk28 & 0x3ff) == 0)
         result->unk14 = BSUntypedPointerHandle_21_5_hNull;
     else
     {
-        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle((unsigned int*)&value, arg5);
+        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle((unsigned int*)&value, apRef);
         result->unk14 = value;
     }
 

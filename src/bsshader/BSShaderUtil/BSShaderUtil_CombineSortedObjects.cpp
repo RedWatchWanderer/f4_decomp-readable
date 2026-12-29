@@ -202,7 +202,7 @@ public:
     uint32_t unkb0;
     uint32_t uiParamB4;
     uint32_t uiParamB8;
-    uint32_t unkbc;
+    uint32_t LoadTextureSetLock_uiLock;
 };
 
 class BSLightingShaderMaterial : public BSLightingShaderMaterialBase
@@ -287,12 +287,12 @@ public:
     uint64_t unk90;
     uint64_t unk98;
     uint64_t unka0;
-    uint64_t unka8;
+    uint64_t pDepthRenderPass;
     uint64_t unkb0;
     NiColor* pEmitColor;       // 0xb8
-    uint64_t unkc0;
+    uint64_t rootName_pData;
     float fEmitColorScale;     // 0xc8
-    uint32_t unkcc;
+    uint32_t fForcedDarkness;
     uint64_t unkd0;
     uint64_t unkd8;
     uint64_t unke0;
@@ -360,9 +360,9 @@ public:
     NiTransform m_kPreviousWorld;  // 0xb0
     uint64_t unkf0;
     uint64_t unkf8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
+    uint64_t m_spCollisionObject_m_pObject;
+    uint64_t m_uFlags_Flags;
+    uint64_t uiUserData;
     uint64_t unk118;
 };
 
@@ -389,9 +389,9 @@ public:
     NiBound kModelBound;                           // 0x120
     NiPointer<NiAlphaProperty> spAlphaProperty;    // 0x130
     NiPointer<BSShaderProperty> spShaderProperty;  // 0x138
-    uint64_t unk140;
+    uint64_t spSkinInstance_m_pObject;
     BSGraphics::TriShape* pRendererData;           // 0x148
-    uint64_t unk150;
+    uint64_t uiVertexDesc;
     uint64_t VertexDesc;                           // 0x158
 };
 
@@ -480,7 +480,7 @@ struct CombinedGeomData
 struct CombinedSubGeomData
 {
     uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
-    uint64_t unk80, unk88, unk90, unk98, unka0, unka8, unkb0, unkb8, unkc0, unkc8;
+    uint64_t unk80, unk88, unk90, unk98, unka0, pDepthRenderPass, unkb0, unkb8, rootName_pData, unkc8;
     NiBound kBound;      // 0xd0
     NiNode* pParent;     // 0xe0
     uint64_t unke8;

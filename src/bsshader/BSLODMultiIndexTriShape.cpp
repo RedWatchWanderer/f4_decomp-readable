@@ -52,18 +52,18 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-uint8_t * BSLODMultiIndexTriShape_ctor_BSMeshLODTriShape(uint8_t *self,uint8_t *a1,uint32_t *a2)
+uint8_t * BSLODMultiIndexTriShape_ctor_BSMeshLODTriShape(uint8_t *self,uint8_t *apTriShape,uint32_t *apNumIndices)
 {
 
-    BSMultiIndexTriShape_ctor_BSTriShape((uint8_t *)self,(uint8_t *)a1);
+    BSMultiIndexTriShape_ctor_BSTriShape((uint8_t *)self,(uint8_t *)apTriShape);
     *(uint8_t ***)self = (uint8_t **)(&BSLODMultiIndexTriShape_vftable);
     MemoryContextScope ctx0(0x24);
-    *(uint32_t *)(self + 0x1f0) = *(uint32_t *)(a1 + 0x170);
-    *(uint32_t *)(self + 500) = *a2;
-    *(uint32_t *)(self + 0x1f8) = *(uint32_t *)(a1 + 0x174);
-    *(uint32_t *)(self + 0x1fc) = a2[1];
-    *(uint32_t *)(self + 0x200) = *(uint32_t *)(a1 + 0x178);
-    *(uint32_t *)(self + 0x204) = a2[2];
+    *(uint32_t *)(self + 0x1f0) = *(uint32_t *)(apTriShape + 0x170);
+    *(uint32_t *)(self + 500) = *apNumIndices;
+    *(uint32_t *)(self + 0x1f8) = *(uint32_t *)(apTriShape + 0x174);
+    *(uint32_t *)(self + 0x1fc) = apNumIndices[1];
+    *(uint32_t *)(self + 0x200) = *(uint32_t *)(apTriShape + 0x178);
+    *(uint32_t *)(self + 0x204) = apNumIndices[2];
     self[0x158] = (uint8_t)0x6;
     return self;
 }

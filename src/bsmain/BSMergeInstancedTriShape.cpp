@@ -7,6 +7,7 @@
 #include <stddef.h>
 #include "NiObject.h"
 #include "NiPoint3.h"
+#include "fields/BSFadeNode.h"
 
 // @f4 0x141cd7c60
 namespace ns_BSMergeInstancedTriShape_CopyMembers {
@@ -16,30 +17,30 @@ uint64_t BSGraphics_Renderer_IncRef_StructuredBuffer(uint64_t, uint64_t);
 
 extern unsigned char BSGraphics_gRenderer[];
 
-uint64_t BSMergeInstancedTriShape_CopyMembers(uint64_t arg1, uint64_t arg2)
+uint64_t BSMergeInstancedTriShape_CopyMembers(uint64_t self, uint64_t pkDest)
 {
     const uint64_t callResult1 = BSTriShape_CopyMembers();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x170);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x170);
     if (value2 == 0) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x178);
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x178);
         if (value3 == 0) {
             return callResult1;
         }
         const uint64_t callResult2 = BSGraphics_Renderer_IncRef_ByteBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), value3);
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x178);
-        *reinterpret_cast<uint64_t*>(arg2 + 0x178) = value5;
+        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x178);
+        *reinterpret_cast<uint64_t*>(pkDest + 0x178) = value5;
         return value5;
     }
     const uint64_t callResult2 = BSGraphics_Renderer_IncRef_StructuredBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), value2);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x170);
-    *reinterpret_cast<uint64_t*>(arg2 + 0x170) = value4;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x178);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x170);
+    *reinterpret_cast<uint64_t*>(pkDest + 0x170) = value4;
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x178);
     if (value6 == 0) {
         return value4;
     }
     BSGraphics_Renderer_IncRef_ByteBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), value6);
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg1 + 0x178);
-    *reinterpret_cast<uint64_t*>(arg2 + 0x178) = value8;
+    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x178);
+    *reinterpret_cast<uint64_t*>(pkDest + 0x178) = value8;
     return value8;
 }
 }   // namespace ns_BSMergeInstancedTriShape_CopyMembers
@@ -352,10 +353,10 @@ uint64_t BSGraphics_Renderer_CreateStructuredBuffer(uint64_t, uint32_t, uint64_t
 
 extern unsigned char BSGraphics_gRenderer[];
 
-uint64_t BSMergeInstancedTriShape_SetupShapeDataBuffer(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BSMergeInstancedTriShape_SetupShapeDataBuffer(uint64_t self, uint64_t apShapeData, uint64_t aShapeCount)
 {
-    const uint64_t callResult1 = BSGraphics_Renderer_CreateStructuredBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x50), arg3, 0, 0, arg2, 0, 0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x170) = callResult1;
+    const uint64_t callResult1 = BSGraphics_Renderer_CreateStructuredBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x50), aShapeCount, 0, 0, apShapeData, 0, 0);
+    *reinterpret_cast<uint64_t*>(self + 0x170) = callResult1;
     return callResult1;
 }
 }   // namespace ns_BSMergeInstancedTriShape_SetupShapeDataBuffer
@@ -375,8 +376,8 @@ unsigned __int64 BSGraphics_Renderer_CreateByteBuffer(void*, unsigned int, unsig
 
 void BSMergeInstancedTriShape_SetupShapeIdLookupTable(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
 {
-	unsigned __int64 r0 = BSGraphics_Renderer_CreateByteBuffer(BSGraphics_gRenderer, (unsigned int)auiArg2, auiArg1);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 createByteBuffer = BSGraphics_Renderer_CreateByteBuffer(BSGraphics_gRenderer, (unsigned int)auiArg2, auiArg1);
+	unsigned __int64 v0 = createByteBuffer;
 	apThis->u178 = v0;
 }
 }   // namespace ns_BSMergeInstancedTriShape_SetupShapeIdLookupTable
@@ -536,7 +537,7 @@ namespace ns_BSFadeNode_QCurrentMeshLODLevel {
 
 unsigned char BSFadeNode_QCurrentMeshLODLevel(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0x11e);
+    return ((fields::BSFadeNode *)self)->ucCurrentMeshLODLevel;
 }
 }   // namespace ns_BSFadeNode_QCurrentMeshLODLevel
 

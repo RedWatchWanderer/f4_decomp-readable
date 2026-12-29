@@ -652,46 +652,46 @@ class BSEffectShaderProperty : public NiRefObject
 public:
     BSEffectShaderProperty();
 
-    virtual void Unk010();
+    virtual void GetRTTI();
     virtual void Unk018();
     virtual void Unk020();
-    virtual void Unk028();
-    virtual void Unk030();
-    virtual void Unk038();
-    virtual void Unk040();
-    virtual void Unk048();
-    virtual void Unk050();
-    virtual void Unk058();
-    virtual void Unk060();
-    virtual void Unk068();
-    virtual void Unk070();
-    virtual void Unk078();
-    virtual void Unk080();
-    virtual void Unk088();
-    virtual void Unk090();
-    virtual void Unk098();
-    virtual void Unk0a0();
-    virtual void Unk0a8();
-    virtual void Unk0b0();
-    virtual void Unk0b8();
-    virtual void Unk0c0();
-    virtual void Unk0c8();
-    virtual void Unk0d0();
-    virtual void Unk0d8();
-    virtual void Unk0e0();
-    virtual void Unk0e8();
-    virtual void Unk0f0();
-    virtual void Unk0f8();
-    virtual void Unk100();
-    virtual void Unk108();
-    virtual void Unk110();
-    virtual void Unk118();
-    virtual void Unk120();
-    virtual void Unk128();
-    virtual void Unk130();
-    virtual void Unk138();
-    virtual void Unk140();
-    virtual void Unk148();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void Type();
+    virtual void Update();
     virtual bool SetupGeometry(BSGeometry* apGeometry);   // slot +0x150
 
     static void* operator new(size_t auiSize)
@@ -803,7 +803,7 @@ class TESTexture
 {
 public:
     uint64_t unk00;   // +0x0 (vtable of the form component)
-    uint64_t unk08;   // +0x8 (texture name)
+    uint64_t TextureName_pData;   // +0x8 (texture name)
 };
 
 // src: PC_PDB_2019 (class layout: Data +0x20, rParticleTexture +0x38, MaterialName +0x48, size 0x50)

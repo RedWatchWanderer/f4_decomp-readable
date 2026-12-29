@@ -28,14 +28,14 @@ int hkClassMember_getSizeInBytes(void* value);
 void* hkClassMemberAccessor_asRaw(Range* range);
 void hkString_memCpy(void* second, void* first, int mode);
 
-void hkVersionUtil_renameMember(uint64_t a1, uint64_t a2, uint64_t a3, uint64_t a4)
+void hkVersionUtil_renameMember(uint64_t oldObj, uint64_t oldName, uint64_t newObj, uint64_t newName)
 {
     Range rangeA;
     Range rangeB;
     uint8_t flag;
 
-    hkClassMemberAccessor_ctor_hkVariant(&rangeA, a1, a2);
-    hkClassMemberAccessor_ctor_hkVariant(&rangeB, a3, a4);
+    hkClassMemberAccessor_ctor_hkVariant(&rangeA, oldObj, oldName);
+    hkClassMemberAccessor_ctor_hkVariant(&rangeB, newObj, newName);
 
     if (!*hkClassMemberAccessor_isOk(&rangeA, &flag))
         return;

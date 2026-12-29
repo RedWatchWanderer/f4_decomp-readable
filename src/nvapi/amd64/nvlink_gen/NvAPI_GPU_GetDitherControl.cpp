@@ -21,7 +21,7 @@ struct __declspec(align(16)) CallFrame
     int nvapiModuleId;
 };
 
-int NvAPI_GPU_GetDitherControl(int arg1, void* arg2)
+int NvAPI_GPU_GetDitherControl(int displayId, void* pDitherData)
 {
     CallFrame frame;
     frame.nvapiModuleId = 0;
@@ -53,7 +53,7 @@ int NvAPI_GPU_GetDitherControl(int arg1, void* arg2)
     if (g_nvapi_callStart != 0)
         g_nvapi_callStart(0x932ac8fb, &frame.callStart);
 
-    frame.retCode = frame.cast(arg1, arg2);
+    frame.retCode = frame.cast(displayId, pDitherData);
 
     if (g_nvapi_callReturn != 0)
         g_nvapi_callReturn(0x932ac8fb, frame.callStart, frame.retCode);

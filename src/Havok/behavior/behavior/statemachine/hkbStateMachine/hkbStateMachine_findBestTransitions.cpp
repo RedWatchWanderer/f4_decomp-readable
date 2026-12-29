@@ -54,7 +54,7 @@ public:
     virtual bool isValid(const hkbCharacter* character, hkStringPtr& errorString) const;
 
     void* unk30;
-    void* unk38;
+    void* m_name_m_stringAndFlag;
     void* unk40;
     void* unk48;
     void* unk50;
@@ -81,40 +81,40 @@ class hkbBehaviorGraph : public hkbGenerator
 {
 public:
     void* unk88;
-    void* unk90;
+    void* m_uniqueIdPool_m_data;
     void* unk98;
-    void* unka0;
-    void* unka8;
+    void* m_idToStateMachineTemplateMap;
+    void* m_mirroredExternalIdMap_m_data;
     void* unkb0;
-    void* unkb8;
-    void* unkc0;
-    void* unkc8;
-    void* unkd0;
-    void* unkd8;
-    void* unke0;
+    void* m_pseudoRandomGenerator;
+    void* m_rootGenerator_m_pntr;
+    void* m_data_m_pntr;
+    void* m_template_m_pntr;
+    void* m_rootGeneratorClone;
+    void* m_activeNodes;
     hkRefPtr<hkbBehaviorGraphGlobalTransitionData> m_globalTransitionData;
-    void* unkf0;
-    void* unkf8;
-    void* unk100;
-    void* unk108;
-    void* unk110;
-    void* unk118;
-    void* unk120;
-    void* unk128;
+    void* m_eventIdMap_m_pntr;
+    void* m_attributeIdMap_m_pntr;
+    void* m_variableIdMap_m_pntr;
+    void* m_characterPropertyIdMap_m_pntr;
+    void* m_variableValueSet;
+    void* m_nodeTemplateToCloneMap;
+    void* m_stateListenerTemplateToCloneMap;
+    void* m_recentlyCreatedClones_m_data;
     void* unk130;
-    void* unk138;
+    void* m_nodePartitionInfo;
     void* unk140;
-    void* unk148;
+    void* m_intermediateOutputSizes_m_data;
     void* unk150;
-    void* unk158;
+    void* m_jobs_m_data;
     void* unk160;
-    void* unk168;
+    void* m_allPartitionMemory_m_data;
     void* unk170;
-    void* unk178;
+    void* m_internalToRootVariableIdMap_m_data;
     void* unk180;
-    void* unk188;
+    void* m_internalToCharacterCharacterPropertyIdMap_m_data;
     void* unk190;
-    void* unk198;
+    void* m_internalToRootAttributeIdMap_m_data;
     void* unk1a0;
     int unk1a8;
     hkInt16 unk1ac;
@@ -125,12 +125,12 @@ public:
 class hkbCharacter : public hkReferencedObject
 {
 public:
-    void* unk10;
+    void* m_nearbyCharacters_m_data;
     void* unk18;
     void* unk20;
     void* unk28;
     void* unk30;
-    void* unk38;
+    void* m_name_m_stringAndFlag;
     void* unk40;
     void* unk48;
     void* unk50;

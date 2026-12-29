@@ -236,10 +236,10 @@ struct vc0 {
 };
 
 
-void FutBinaryFileC_write(__int64 a0)
+void FutBinaryFileC_write(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s5();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s5();
     return;
 }
 }   // namespace ns_FutBinaryFileC_write
@@ -257,10 +257,10 @@ struct vc0 {
 };
 
 
-void FutBinaryFileC_read(__int64 a0)
+void FutBinaryFileC_read(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s6();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s6();
     return;
 }
 }   // namespace ns_FutBinaryFileC_read

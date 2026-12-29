@@ -324,10 +324,10 @@ public:
     uint64_t unk0C8;
     uint64_t unk0D0;
     uint64_t unk0D8;
-    uint64_t unk0E0;
+    uint64_t data_pObjectReference;
     uint64_t unk0E8;
-    uint64_t unk0F0;
-    uint64_t unk0F8;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
     ExtraDataList* pExtraList;
 };
 
@@ -378,7 +378,7 @@ public:
     uint64_t unk0A0;
     uint64_t unk0A8;
     uint64_t unk0B0;
-    uint64_t unk0B8;
+    uint64_t WaterSet_pTable;
     uint64_t unk0C0;
     TESWorldSpace* pWorldSpace;
 };
@@ -413,9 +413,9 @@ public:
             delete this;
     }
 
-    uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
+    uint64_t iKey;
+    uint64_t pLeft;
+    uint64_t pRight;
     uint64_t unk020;
     uint64_t unk028;
     long iRefCount;

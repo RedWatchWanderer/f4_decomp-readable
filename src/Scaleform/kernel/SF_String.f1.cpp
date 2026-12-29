@@ -170,7 +170,7 @@ extern uint64_t security_cookie;
 extern void Scaleform_UTF8Util_EncodeChar(uint64_t, uint64_t, uint64_t);
 extern void Scaleform_StringBuffer_Resize(uint64_t, uint64_t);
 
-void Scaleform_StringBuffer_AppendChar(int64_t *argument1,uint32_t argument2)
+void Scaleform_StringBuffer_AppendChar(int64_t *self,uint32_t ch)
 {
   int64_t value1;
   uint8_t buffer48 [32];
@@ -179,11 +179,11 @@ void Scaleform_StringBuffer_AppendChar(int64_t *argument1,uint32_t argument2)
   uint64_t frame18;
 
   frame18 = security_cookie ^ (uint64_t)buffer48;
-  value1 = argument1[1];
+  value1 = self[1];
   frame28 = 0;
-  Scaleform_UTF8Util_EncodeChar((uint64_t)(buffer20), (uint64_t)(&frame28), (uint64_t)(argument2));
-  Scaleform_StringBuffer_Resize((uint64_t)(argument1), (uint64_t)(frame28 + value1));
-  memcpy((void *)(*argument1 + value1), (const void *)(buffer20), (size_t)(frame28));
+  Scaleform_UTF8Util_EncodeChar((uint64_t)(buffer20), (uint64_t)(&frame28), (uint64_t)(ch));
+  Scaleform_StringBuffer_Resize((uint64_t)(self), (uint64_t)(frame28 + value1));
+  memcpy((void *)(*self + value1), (const void *)(buffer20), (size_t)(frame28));
   return;
 }
 }   // namespace ns_Scaleform_StringBuffer_AppendChar

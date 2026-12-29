@@ -76,7 +76,6 @@ struct BSTSmartPointerIntrusiveRefCount
     }
 };
 
-#ifdef __clang__
 namespace BSScript { class PropertyGroupInfo; }
 template <>
 struct BSTSmartPointerIntrusiveRefCount<BSScript::PropertyGroupInfo>
@@ -84,7 +83,6 @@ struct BSTSmartPointerIntrusiveRefCount<BSScript::PropertyGroupInfo>
     static void Acquire(BSScript::PropertyGroupInfo* apPtr);
     static void Release(BSScript::PropertyGroupInfo* apPtr);
 };
-#endif
 
 template <class T, template <class> class RefCount = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer

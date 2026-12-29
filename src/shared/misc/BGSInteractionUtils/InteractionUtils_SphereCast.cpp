@@ -41,13 +41,13 @@ public:
 
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
     uint64_t unkb0;
@@ -73,11 +73,11 @@ public:
     virtual ~bhkWorld();
 
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t spTaskQueue_m_pntr;
+    uint64_t StepListenerA_pBuffer;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t spBehaviorInterface_m_pntr;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;

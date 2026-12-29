@@ -44,39 +44,39 @@ extern uint64_t hkMapBase_getWithDefault_uint64(uint64_t, uint64_t, uint64_t);
 extern void hkMapBase_insert_uint64(uint64_t, uint64_t, uint64_t, uint64_t);
 extern uint64_t hkClassMember_getClass(uint64_t);
 
-void walkMembers(uint64_t argument1,uint64_t argument2,uint32_t argument3,Callback1V argument4)
+void walkMembers(uint64_t klass,uint64_t updateFlagFromClass,uint32_t walkingFlag,Callback1V memberCallback)
 {
-  uint32_t value1;
-  int value2;
-  uint64_t value3;
+  uint32_t uint;
+  int numDeclaredMembers;
+  uint64_t declaredMember;
   int64_t value4;
-  int value5;
+  int index;
 
-  value1 = (uint32_t)hkMapBase_getWithDefault_uint64((uint64_t)(argument2), (uint64_t)(argument1), (uint64_t)(0));
-  if ((argument3 & value1) == 0) {
+  uint = (uint32_t)hkMapBase_getWithDefault_uint64((uint64_t)(updateFlagFromClass), (uint64_t)(klass), (uint64_t)(0));
+  if ((walkingFlag & uint) == 0) {
     do {
-      hkMapBase_insert_uint64((uint64_t)(argument2), (uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(argument1), (uint64_t)((int64_t)(int)(value1 | argument3)));
-      value5 = 0;
-      value2 = (int)hkClass_getNumDeclaredMembers((uint64_t)(argument1));
-      if (0 < value2) {
+      hkMapBase_insert_uint64((uint64_t)(updateFlagFromClass), (uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(klass), (uint64_t)((int64_t)(int)(uint | walkingFlag)));
+      index = 0;
+      numDeclaredMembers = (int)hkClass_getNumDeclaredMembers((uint64_t)(klass));
+      if (0 < numDeclaredMembers) {
         do {
-          value3 = hkClass_getDeclaredMember((uint64_t)(argument1), (uint32_t)(value5));
-          value4 = hkClassMember_getClass((uint64_t)(value3));
+          declaredMember = hkClass_getDeclaredMember((uint64_t)(klass), (uint32_t)(index));
+          value4 = hkClassMember_getClass((uint64_t)(declaredMember));
           if (value4 != 0) {
-            walkMembers(value4,argument2,argument3,argument4);
+            walkMembers(value4,updateFlagFromClass,walkingFlag,memberCallback);
           }
-          (*argument4)((uint64_t)(value3));
-          value5 = value5 + 1;
-          value2 = (int)hkClass_getNumDeclaredMembers((uint64_t)(argument1));
-        } while (value5 < value2);
+          (*memberCallback)((uint64_t)(declaredMember));
+          index = index + 1;
+          numDeclaredMembers = (int)hkClass_getNumDeclaredMembers((uint64_t)(klass));
+        } while (index < numDeclaredMembers);
       }
-      value4 = hkClass_getParent_2((uint64_t)(argument1));
+      value4 = hkClass_getParent_2((uint64_t)(klass));
       if (value4 == 0) {
         return;
       }
-      argument1 = hkClass_getParent_2((uint64_t)(argument1));
-      value1 = (uint32_t)hkMapBase_getWithDefault_uint64((uint64_t)(argument2), (uint64_t)(argument1), (uint64_t)(0));
-    } while ((argument3 & value1) == 0);
+      klass = hkClass_getParent_2((uint64_t)(klass));
+      uint = (uint32_t)hkMapBase_getWithDefault_uint64((uint64_t)(updateFlagFromClass), (uint64_t)(klass), (uint64_t)(0));
+    } while ((walkingFlag & uint) == 0);
   }
   return;
 }
@@ -170,23 +170,23 @@ extern uint64_t hkString_strCmp(uint64_t, uint64_t);
 extern uint64_t hkMapBase_getWithDefault_uint64(uint64_t, uint64_t, uint64_t);
 extern void hkMapBase_insert_uint64(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void updateConstraintInstance300(uint64_t argument1,uint64_t argument2)
+void updateConstraintInstance300(uint64_t classInOut,uint64_t updateFlagFromClass)
 {
-  uint64_t value1;
-  int64_t value2;
-  int64_t value3;
-  uint32_t value4;
-  int value5;
+  uint64_t name;
+  int64_t declaredMember;
+  int64_t member;
+  uint32_t uint;
+  int strCmp;
 
-  value4 = (uint32_t)hkMapBase_getWithDefault_uint64((uint64_t)(argument2), (uint64_t)(argument1), (uint64_t)(0));
-  if ((value4 & 4) == 0) {
-    hkMapBase_insert_uint64((uint64_t)(argument2), (uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(argument1), (uint64_t)((int64_t)(int)value4 | 4));
-    value1 = hkClass_getName((uint64_t)(argument1));
-    value5 = (int)hkString_strCmp((uint64_t)(value1), (uint64_t)("hkpConstraintInstance"));
-    if (value5 == 0) {
-      value2 = hkClass_getDeclaredMember((uint64_t)(argument1), (uint64_t)(2));
-      value3 = hkClass_getMember((uint64_t)(hkClassMemberClass_2), (uint64_t)(4));
-      *(uint8_t *)((uint64_t)*(uint16_t *)(value3 + 0x1e) + value2) = 0x19;
+  uint = (uint32_t)hkMapBase_getWithDefault_uint64((uint64_t)(updateFlagFromClass), (uint64_t)(classInOut), (uint64_t)(0));
+  if ((uint & 4) == 0) {
+    hkMapBase_insert_uint64((uint64_t)(updateFlagFromClass), (uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(classInOut), (uint64_t)((int64_t)(int)uint | 4));
+    name = hkClass_getName((uint64_t)(classInOut));
+    strCmp = (int)hkString_strCmp((uint64_t)(name), (uint64_t)("hkpConstraintInstance"));
+    if (strCmp == 0) {
+      declaredMember = hkClass_getDeclaredMember((uint64_t)(classInOut), (uint64_t)(2));
+      member = hkClass_getMember((uint64_t)(hkClassMemberClass_2), (uint64_t)(4));
+      *(uint8_t *)((uint64_t)*(uint16_t *)(member + 0x1e) + declaredMember) = 0x19;
     }
   }
   return;

@@ -17,12 +17,12 @@ struct Obj
 
 extern "C" void BSFixedString_operator_assign(void* a1, void* a2);
 
-void BSTHashMapBase_GetAt_BSTTuple_bool(void* self, Obj** a2, void* a3, Sub* a4)
+void BSTHashMapBase_GetAt_BSTTuple_bool(void* self, Obj** aWhere, void* aKey, Sub* aValue)
 {
-    if (*a2 == NULL)
+    if (*aWhere == NULL)
         return;
-    BSFixedString_operator_assign(a3, *a2);
-    if (&(*a2)->m_sub == a4)
+    BSFixedString_operator_assign(aKey, *aWhere);
+    if (&(*aWhere)->m_sub == aValue)
         return;
-    *a4 = (*a2)->m_sub;
+    *aValue = (*aWhere)->m_sub;
 }

@@ -6,6 +6,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include <intrin.h>
+#include "fields/BSSocketServer.h"
 
 // @f4 0x1429718a0
 namespace ns_BSSocketServer_ctor {
@@ -39,7 +40,7 @@ extern "C" __declspec(dllimport) void __stdcall _itow_s(uint32_t, uint8_t*, uint
 extern "C" __declspec(dllimport) void __stdcall bind(uint64_t, uint64_t, uint32_t);
 extern "C" __declspec(dllimport) void __stdcall listen(uint64_t, uint32_t);
 
-void BSSocketServer_Connect(uint8_t* self, uint32_t a1)
+void BSSocketServer_Connect(uint8_t* self, uint32_t auiPort)
 {
     uint64_t l58[3];
     uint64_t l40[7];
@@ -48,7 +49,7 @@ void BSSocketServer_Connect(uint8_t* self, uint32_t a1)
     uint64_t t1;
     uint64_t r2;
     r0 = socket(0x17, 1, 6);
-    *(uint64_t*)(self + 0x10) = r0;
+    *(uint64_t *)&((fields::BSSocketServer *)self)->ServerSocket = r0;
     *(uint64_t*)((uint8_t*)l40) = (uint64_t)0;
     *(uint64_t*)((uint8_t*)l40 + 0x8) = (uint64_t)0;
     *(uint32_t*)((uint8_t*)l40 + 0x4) = 0x17;
@@ -59,14 +60,14 @@ void BSSocketServer_Connect(uint8_t* self, uint32_t a1)
     *(uint64_t*)((uint8_t*)l40 + 0x18) = (uint64_t)0;
     *(uint64_t*)((uint8_t*)l40 + 0x20) = (uint64_t)0;
     *(uint64_t*)((uint8_t*)l40 + 0x28) = (uint64_t)0;
-    _itow_s(a1, ((uint8_t*)l58), 0xa, 0xa);
+    _itow_s(auiPort, ((uint8_t*)l58), 0xa, 0xa);
     GetAddrInfoW(0, ((uint8_t*)l58), ((uint8_t*)l40), (uint8_t*)&h8);
-    bind(*(uint64_t*)(self + 0x10), *(uint64_t*)((uint8_t*)(uint8_t*)h8 + 0x20), *(uint32_t*)((uint8_t*)(uint8_t*)h8 + 0x10));
+    bind(*(uint64_t *)&((fields::BSSocketServer *)self)->ServerSocket, *(uint64_t*)((uint8_t*)(uint8_t*)h8 + 0x20), *(uint32_t*)((uint8_t*)(uint8_t*)h8 + 0x10));
     FreeAddrInfoW(h8);
-    listen(*(uint64_t*)(self + 0x10), 1);
-    t1 = *(uint64_t*)(self + 0x10);
+    listen(*(uint64_t *)&((fields::BSSocketServer *)self)->ServerSocket, 1);
+    t1 = *(uint64_t *)&((fields::BSSocketServer *)self)->ServerSocket;
     r2 = accept(t1, 0, 0);
-    *(uint64_t*)(self + 0x8) = r2;
+    *(uint64_t *)&((fields::BSSocketServer *)self)->Socket = r2;
 }
 }   // namespace ns_BSSocketServer_Connect
 

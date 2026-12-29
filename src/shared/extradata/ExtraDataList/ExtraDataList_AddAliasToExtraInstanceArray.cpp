@@ -30,7 +30,7 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-void ExtraDataList_AddAliasToExtraInstanceArray(uint8_t *self,uint8_t *a1,uint8_t *a2, uint8_t *a3)
+void ExtraDataList_AddAliasToExtraInstanceArray(uint8_t *self,uint8_t *apQuest,uint8_t *apAlias, uint8_t *apPackageArrayA)
 {
     uint8_t *this_00;
     uint8_t *this_01;
@@ -50,6 +50,6 @@ void ExtraDataList_AddAliasToExtraInstanceArray(uint8_t *self,uint8_t *a1,uint8_
         }
         ((::ExtraDataList *)(self))->AddExtra((::BSExtraData *)(this_00));
     }
-    ExtraAliasInstanceArray_AddAlias((uint8_t *)this_00,a1,a2,a3);
+    ExtraAliasInstanceArray_AddAlias((uint8_t *)this_00,apQuest,apAlias,apPackageArrayA);
     return;
 }

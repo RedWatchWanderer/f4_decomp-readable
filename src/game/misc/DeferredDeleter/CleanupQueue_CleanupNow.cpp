@@ -18,14 +18,14 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-void CleanupQueue_CleanupNow_BaseObjectQueuePolicy(uint64_t a1,uint64_t *a2)
+void CleanupQueue_CleanupNow_BaseObjectQueuePolicy(uint64_t a1,uint64_t *aItem)
 {
     uint8_t *v2;
     uint8_t *self;
 
     self = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     MemoryContextScope ctx0(0x56);
-    v2 = (uint8_t *)*a2;
+    v2 = (uint8_t *)*aItem;
     ((::TESDataHandler *)(self))->ReleaseForm((::TESForm *)(v2));
     if (v2 != (uint8_t *)0x0) {
         (*(vfunc_t *)**(uint64_t **)v2)(v2,1);

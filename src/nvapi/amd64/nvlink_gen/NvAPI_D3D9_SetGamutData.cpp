@@ -10,7 +10,7 @@ extern void (*g_nvapi_callReturn)(int, uint64_t, int);
 
 int ValidateModuleHandle(int);
 
-int NvAPI_D3D9_SetGamutData(uint64_t a1, uint32_t a2, uint32_t a3, uint64_t a4)
+int NvAPI_D3D9_SetGamutData(uint64_t pDev, uint32_t outputId, uint32_t format, uint64_t pGamutData)
 {
     int s14 = 0;
     g_module_numApiInUse[s14] = g_module_numApiInUse[s14] + 1;
@@ -31,7 +31,7 @@ int NvAPI_D3D9_SetGamutData(uint64_t a1, uint32_t a2, uint32_t a3, uint64_t a4)
     if (g_nvapi_callStart != 0) {
         g_nvapi_callStart(0x2bbda32e, &s20);
     }
-    s18 = pc1(a1, a2, a3, a4);
+    s18 = pc1(pDev, outputId, format, pGamutData);
     if (g_nvapi_callReturn != 0) {
         g_nvapi_callReturn(0x2bbda32e, s20, s18);
     }

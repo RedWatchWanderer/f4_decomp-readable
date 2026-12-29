@@ -40,11 +40,11 @@ class DialogueResponse
 {
 public:
     BSFixedStringCS cText;
-    uint64_t unk08;
+    uint64_t pAnimFaceArchType;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strVoice_pData;
+    uint64_t pSpeakerIdle;
+    uint64_t pListenIdle;
     VoiceSound* pVoiceSound;
 };
 

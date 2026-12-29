@@ -327,7 +327,7 @@ public:
     uint64_t unk290, unk298, unk2a0, unk2a8, unk2b0, unk2b8;
     uint64_t unk2c0, unk2c8, unk2d0, unk2d8, unk2e0, unk2e8;
     uint64_t unk2f0, unk2f8, unk300, unk308, unk310, unk318;
-    uint64_t unk320;
+    uint64_t pInitialPackage;
     CombatController* pCombatController;  // 328
 
 };

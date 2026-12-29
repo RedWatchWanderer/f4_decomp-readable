@@ -234,13 +234,13 @@ void ValueModifierEffect_ctor_ActorValueInfo(char*, char*, char*, char*, char*);
 extern char DamageEffect_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* DamageEffect_ctor(char* arg0, char* arg1, char* arg2, char* arg3)
+char* DamageEffect_ctor(char* self, char* apCaster, char* apSpell, char* apEffect)
 {
     char* result1 = BSTSingletonImplicit_ActorValue_QInstance();
     char* value2 = *reinterpret_cast<char**>((result1 + 0xD8));
-    ValueModifierEffect_ctor_ActorValueInfo(arg0, arg1, arg2, arg3, value2);
-    *reinterpret_cast<char**>(arg0) = DamageEffect_vftable;
-    return arg0;
+    ValueModifierEffect_ctor_ActorValueInfo(self, apCaster, apSpell, apEffect, value2);
+    *reinterpret_cast<char**>(self) = DamageEffect_vftable;
+    return self;
 }
 }   // namespace ns_DamageEffect_ctor
 

@@ -26,13 +26,13 @@ struct NavMeshSearchHide
 
 extern char NavMeshSearchHide_vftable;
 
-NavMeshSearchHide* NavMeshSearchHide_ctor(NavMeshSearchHide* self, void* arg1, void* arg2, void* arg3, void* arg4)
+NavMeshSearchHide* NavMeshSearchHide_ctor(NavMeshSearchHide* self, void* arRequest, void* arHighLevelSolution, void* arBadNodeArray, void* arg4)
 {
     BSNavmeshSearch_ctor(self);
     self->vtable = &NavMeshSearchHide_vftable;
-    self->unk1b8 = arg1;
-    self->unk1e0 = arg3;
-    self->unk1e8 = arg2;
+    self->unk1b8 = arRequest;
+    self->unk1e0 = arBadNodeArray;
+    self->unk1e8 = arHighLevelSolution;
     return self;
 }
 }   // namespace ns_NavMeshSearchHide_ctor
@@ -195,10 +195,10 @@ extern bool BSNavmeshSearchFilters_CanCrossEdge(void* self, void* arg1, void* ar
 // Second-stage test performed on the nested filter state at offset 0x1c0.
 extern bool NavmeshSearchHideFilter_CanCrossEdge(void* state, void* arg1, void* arg2);
 
-bool BSNavmeshSearchHideFilter_CanCrossEdge(void* self, void* arg1, void* arg2)
+bool BSNavmeshSearchHideFilter_CanCrossEdge(void* self, void* arTraversalData, void* arfInOutCost)
 {
-    if (BSNavmeshSearchFilters_CanCrossEdge(self, arg1, arg2))
-        if (NavmeshSearchHideFilter_CanCrossEdge((char*)self + 0x1c0, arg1, arg2))
+    if (BSNavmeshSearchFilters_CanCrossEdge(self, arTraversalData, arfInOutCost))
+        if (NavmeshSearchHideFilter_CanCrossEdge((char*)self + 0x1c0, arTraversalData, arfInOutCost))
             return true;
     return false;
 }

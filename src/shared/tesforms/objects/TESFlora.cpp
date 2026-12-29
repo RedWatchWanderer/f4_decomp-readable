@@ -120,25 +120,25 @@ extern unsigned char TESFlora_vftable_BGSForcedLocRefType[];
 extern unsigned char TESFlora_vftable_BGSNativeTerminalForm[];
 extern unsigned char TESFlora_vftable[];
 
-uint64_t TESFlora_ctor(uint64_t arg1)
+uint64_t TESFlora_ctor(uint64_t self)
 {
     TESObjectACTI_ctor();
-    TESProduceForm_ctor(arg1 + 0x148);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(TESFlora_vftable_TESBoundAnimObject);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(TESFlora_vftable_TESFullName);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1a) = 0x29;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x78) = reinterpret_cast<uintptr_t>(TESFlora_vftable_BGSModelMaterialSwap);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xb8) = reinterpret_cast<uintptr_t>(TESFlora_vftable_BGSDestructibleObjectForm);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xc8) = reinterpret_cast<uintptr_t>(TESFlora_vftable_BGSOpenCloseForm);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xd0) = reinterpret_cast<uintptr_t>(TESFlora_vftable_BaseFormComponent);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xd8) = reinterpret_cast<uintptr_t>(TESFlora_vftable_IKeywordFormBase);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xf0) = reinterpret_cast<uintptr_t>(TESFlora_vftable_BGSPropertySheet);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x100) = reinterpret_cast<uintptr_t>(TESFlora_vftable_BGSForcedLocRefType);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x110) = reinterpret_cast<uintptr_t>(TESFlora_vftable_BGSNativeTerminalForm);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x148) = reinterpret_cast<uintptr_t>(TESFlora_vftable);
-    TESForm_SetInitialized(arg1, 1);
-    TESObjectACTI_InitializeData(arg1);
-    return arg1;
+    TESProduceForm_ctor(self + 0x148);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESFlora_vftable_TESBoundAnimObject);
+    *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(TESFlora_vftable_TESFullName);
+    *reinterpret_cast<uint8_t*>(self + 0x1a) = 0x29;
+    *reinterpret_cast<uint64_t*>(self + 0x78) = reinterpret_cast<uintptr_t>(TESFlora_vftable_BGSModelMaterialSwap);
+    *reinterpret_cast<uint64_t*>(self + 0xb8) = reinterpret_cast<uintptr_t>(TESFlora_vftable_BGSDestructibleObjectForm);
+    *reinterpret_cast<uint64_t*>(self + 0xc8) = reinterpret_cast<uintptr_t>(TESFlora_vftable_BGSOpenCloseForm);
+    *reinterpret_cast<uint64_t*>(self + 0xd0) = reinterpret_cast<uintptr_t>(TESFlora_vftable_BaseFormComponent);
+    *reinterpret_cast<uint64_t*>(self + 0xd8) = reinterpret_cast<uintptr_t>(TESFlora_vftable_IKeywordFormBase);
+    *reinterpret_cast<uint64_t*>(self + 0xf0) = reinterpret_cast<uintptr_t>(TESFlora_vftable_BGSPropertySheet);
+    *reinterpret_cast<uint64_t*>(self + 0x100) = reinterpret_cast<uintptr_t>(TESFlora_vftable_BGSForcedLocRefType);
+    *reinterpret_cast<uint64_t*>(self + 0x110) = reinterpret_cast<uintptr_t>(TESFlora_vftable_BGSNativeTerminalForm);
+    *reinterpret_cast<uint64_t*>(self + 0x148) = reinterpret_cast<uintptr_t>(TESFlora_vftable);
+    TESForm_SetInitialized(self, 1);
+    TESObjectACTI_InitializeData(self);
+    return self;
 }
 }   // namespace ns_TESFlora_ctor
 

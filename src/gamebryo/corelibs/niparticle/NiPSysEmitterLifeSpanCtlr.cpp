@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "shared/DispatchObject.h"
+#include "fields/NiPSysEmitter.h"
 
 // @f4 0x141c70d90
 namespace ns_NiPSysEmitterLifeSpanCtlr_CreateClone {
@@ -179,11 +180,11 @@ struct Host {
 
 extern "C" bool NiPSysModifierCtlr_InterpTargetIsCorrectType(Host* self, Arg2* arg2);
 
-bool NiPSysEmitterLifeSpanCtlr_InterpTargetIsCorrectType(Host* self, Arg2* arg2) {
-    if (!NiPSysModifierCtlr_InterpTargetIsCorrectType(self, arg2)) {
+bool NiPSysEmitterLifeSpanCtlr_InterpTargetIsCorrectType(Host* self, Arg2* pkTarget) {
+    if (!NiPSysModifierCtlr_InterpTargetIsCorrectType(self, pkTarget)) {
         return false;
     }
-    for (Node* n = arg2->head; n; ) {
+    for (Node* n = pkTarget->head; n; ) {
         Item** pItem = &n->item;
         n = n->next;
         Item* item = *pItem;
@@ -333,9 +334,9 @@ const NiRTTI* NiPSysEmitterLifeSpanCtlr::GetRTTI() const
 namespace ns_NiPSysEmitter_SetLifeSpan {
 // movss dword ptr [rcx + 0x64], xmm1. // src: reasoned name
 
-void NiPSysEmitter_SetLifeSpan(void* self, float a1)
+void NiPSysEmitter_SetLifeSpan(void* self, float fLifeSpan)
 {
-    *(float*)((char*)self + 0x64) = a1;
+    ((fields::NiPSysEmitter *)self)->m_fLifeSpan = fLifeSpan;
 }
 }   // namespace ns_NiPSysEmitter_SetLifeSpan
 

@@ -10,7 +10,7 @@ extern void (*g_nvapi_callReturn)(int, uint64_t, int);
 
 int ValidateModuleHandle(int);
 
-int NvAPI_Mosaic_ChooseGpuTopologies(uint64_t a1, uint32_t a2, uint32_t a3, uint64_t a4)
+int NvAPI_Mosaic_ChooseGpuTopologies(uint64_t pGridTopologies, uint32_t gridCount, uint32_t setTopoFlags, uint64_t pGpuTopologies)
 {
     int s14 = 0;
     g_module_numApiInUse[s14] = g_module_numApiInUse[s14] + 1;
@@ -31,7 +31,7 @@ int NvAPI_Mosaic_ChooseGpuTopologies(uint64_t a1, uint32_t a2, uint32_t a3, uint
     if (g_nvapi_callStart != 0) {
         g_nvapi_callStart(0xb033b140, &s20);
     }
-    s18 = pc1(a1, a2, a3, a4);
+    s18 = pc1(pGridTopologies, gridCount, setTopoFlags, pGpuTopologies);
     if (g_nvapi_callReturn != 0) {
         g_nvapi_callReturn(0xb033b140, s20, s18);
     }

@@ -122,7 +122,7 @@ public:
 class IPackageData {
 public:
     virtual ~IPackageData();
-    virtual void Unk008();
+    virtual void InitItem();
     virtual void LoadData(TESFile* apFile);
 };
 

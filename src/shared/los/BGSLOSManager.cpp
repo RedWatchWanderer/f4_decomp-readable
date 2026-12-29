@@ -19,10 +19,10 @@ public:
 extern uint64_t BGSLOSManager_pInstance;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSLOSManager;
 
-void BGSLOSManager_dtor(uint64_t arg1)
+void BGSLOSManager_dtor(uint64_t self)
 {
     BGSLOSManager_pInstance = static_cast<uint64_t>(0);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (value2 == 0) {
         BSTSingletonSDMBase_pinstanceS_BGSLOSManager = static_cast<uint64_t>(0);
         return;

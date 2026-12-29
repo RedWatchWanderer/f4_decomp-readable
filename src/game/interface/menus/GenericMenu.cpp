@@ -64,16 +64,16 @@ extern char GenericMenu_vftable_BSInputEventUser[];
 extern uint8_t GenericMenu_bSkipPipboyDefaultClose_S;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void GenericMenu_dtor(char* arg0)
+void GenericMenu_dtor(char* self)
 {
-    *reinterpret_cast<char**>(arg0) = GenericMenu_vftable_SWFToCodeFunctionHandler;
-    *reinterpret_cast<char**>((arg0 + 0x10)) = GenericMenu_vftable_BSInputEventUser;
+    *reinterpret_cast<char**>(self) = GenericMenu_vftable_SWFToCodeFunctionHandler;
+    *reinterpret_cast<char**>((self + 0x10)) = GenericMenu_vftable_BSInputEventUser;
     uint8_t value1 = GenericMenu_bSkipPipboyDefaultClose_S;
     if (value1 == 0) {
         char* result2 = HUDMode_QPipboy();
         SendHUDMessage_PopHudMode(result2);
     }
-    char* value5 = *reinterpret_cast<char**>((arg0 + 0xE0));
+    char* value5 = *reinterpret_cast<char**>((self + 0xE0));
     if (value5 != 0) {
         ScriptCompiler_dtor(value5);
         int value7 = MemoryManager_Instance_uiinitFence;
@@ -82,7 +82,7 @@ void GenericMenu_dtor(char* arg0)
         }
         MemoryManager_Instance_cbuffer.Deallocate(value5, false);
     }
-    GameMenuBase_dtor(arg0);
+    GameMenuBase_dtor(self);
 }
 }   // namespace ns_GenericMenu_dtor
 
@@ -103,13 +103,13 @@ namespace ns_GenericMenu_PreDisplay {
 extern uint8_t GenericMenu_bRendersOnGeometry;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void GenericMenu_PreDisplay(char* arg0)
+void GenericMenu_PreDisplay(char* self)
 {
     uint8_t value1 = GenericMenu_bRendersOnGeometry;
     if (value1 != 0) {
-        uint8_t value2 = *reinterpret_cast<uint8_t*>((arg0 + 0xE8));
+        uint8_t value2 = *reinterpret_cast<uint8_t*>((self + 0xE8));
         if (value2 == 0) {
-            *reinterpret_cast<uint8_t*>((arg0 + 0xE8)) = 1;
+            *reinterpret_cast<uint8_t*>((self + 0xE8)) = 1;
         }
     }
 }
@@ -188,9 +188,9 @@ uint64_t GenericMenu_ShowGenericMenu_uint(uint64_t, uint64_t, uint64_t, uint32_t
 
 extern unsigned char str_empty[];
 
-uint64_t GenericMenu_ShowGenericMenu(uint64_t arg1, uint64_t arg2)
+uint64_t GenericMenu_ShowGenericMenu(uint64_t apFileName, uint64_t apAnimName)
 {
-    const uint64_t callResult1 = GenericMenu_ShowGenericMenu_uint(arg1, arg2, reinterpret_cast<uintptr_t>(str_empty), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1), 0, static_cast<uint64_t>(0), static_cast<uint64_t>(0), 0, 0);
+    const uint64_t callResult1 = GenericMenu_ShowGenericMenu_uint(apFileName, apAnimName, reinterpret_cast<uintptr_t>(str_empty), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1), 0, static_cast<uint64_t>(0), static_cast<uint64_t>(0), 0, 0);
     return callResult1;
 }
 }   // namespace ns_GenericMenu_ShowGenericMenu

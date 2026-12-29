@@ -3,6 +3,7 @@
 #include <new>
 #include <windows.h>
 #include "shared/Matrix3x4.h"
+#include "stddef.h"
 
 // @f4 0x142457370
 namespace ns_Scaleform_Render_TreeCacheText_ctor {
@@ -256,8 +257,8 @@ struct Arg1
 void Scaleform_Render_TreeCacheText_UpdateCache(Object* apThis, Arg1* apArg1, unsigned short auiArg2)
 {
 	apThis->u48 = (unsigned short)auiArg2;
-	unsigned __int64 v0 = apArg1->u18;
-	apThis->u18 = v0;
+	unsigned __int64 u182 = apArg1->u18;
+	apThis->u18 = u182;
 }
 }   // namespace ns_Scaleform_Render_TreeCacheText_UpdateCache
 
@@ -797,13 +798,9 @@ class CacheEffectChain
 };
 }}
 namespace Scaleform { namespace Render {
-#ifdef __clang__
 // Keep the list links immediately after the vptr, as in TreeCacheContainer.
 struct CacheNodeVptr { virtual ~CacheNodeVptr(); };
 class TreeCacheNode : public CacheNodeVptr, public ListNode<TreeCacheNode>,
-#else
-class TreeCacheNode : public ListNode<TreeCacheNode>,
-#endif
                       public NewOverrideBase<StatRender_TreeCache_Mem>
 {
 public:
@@ -839,10 +836,8 @@ public:
     inline TreeNode*       GetNode() const     { return pNode; }
     inline const NodeData* GetNodeData() const { return GetNode()->GetDisplayData(); }
 };
-#ifdef __clang__
 static_assert(offsetof(TreeCacheNode, pNode) == 0x20, "node offset");
 static_assert(sizeof(TreeCacheNode) == 0x70, "tree cache base size");
-#endif
 class TreeCacheMeshBase : public TreeCacheNode
 {
 public:

@@ -17,6 +17,7 @@
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "hknpCollisionTypes.h"
+#include "stddef.h"
 
 // @f4 0x141d96830
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -226,11 +227,9 @@ public:
     bool GetShrinkConvex() const { return bShrinkConvex; }
     void Init();
 };
-#ifdef __clang__
-static_assert(__builtin_offsetof(bhkCharacterControllerCinfo, pObject) == 8, "Scene object");
-static_assert(__builtin_offsetof(bhkCharacterControllerCinfo, uiFlags) == 0x64, "Controller flags");
-static_assert(__builtin_offsetof(bhkCharacterControllerCinfo, RotCenter) == 0x70, "Rotation center");
-#endif
+static_assert(offsetof(bhkCharacterControllerCinfo, pObject) == 8, "Scene object");
+static_assert(offsetof(bhkCharacterControllerCinfo, uiFlags) == 0x64, "Controller flags");
+static_assert(offsetof(bhkCharacterControllerCinfo, RotCenter) == 0x70, "Rotation center");
 
 // Q14: our Instance getter keeps the argument evaluation order.
 inline bhkCharacterControllerShapeManager* Instance() { return BSTSingletonSDMBase_pinstanceS_bhkCharacterControllerShapeManager; }

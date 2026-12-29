@@ -54,7 +54,7 @@ void DialogueMenu::UpdateInputContext()
 {
     uint8_t *self = (uint8_t *)this;
     bool v1;
-    char v2;
+    char usingGamepad;
     uint32_t IVar3;
 
     if (self[0x164] == (uint8_t)0x0) {
@@ -79,8 +79,8 @@ LAB:
         }
     }
     if (self[0x165] != (uint8_t)0x0) {
-        v2 = BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager);
-        if ((v2 == '\0') && (bUseDialogueCursor_uValue_str != '\0')) {
+        usingGamepad = BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager);
+        if ((usingGamepad == '\0') && (bUseDialogueCursor_uValue_str != '\0')) {
             *(uint32_t *)(self + 0x58) = *(uint32_t *)(self + 0x58) | 4;
             goto LocalLAB;
         }

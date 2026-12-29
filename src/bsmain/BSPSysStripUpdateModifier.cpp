@@ -69,12 +69,12 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t BSPSysStripUpdateModifier_LoadBinary(uint64_t arg1, uint64_t arg2)
+uint64_t BSPSysStripUpdateModifier_LoadBinary(uint64_t self, uint64_t kStream)
 {
     NiPSysModifier_LoadBinary();
-    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = 0x1f40;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_33*>(value3)->Invoke(arg1 + 0x30, 4);
+    *reinterpret_cast<uint32_t*>(self + 0x18) = 0x1f40;
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_33*>(value3)->Invoke(self + 0x30, 4);
     *reinterpret_cast<uint64_t*>(value3 + 0x8) = (*reinterpret_cast<const uint64_t*>(value3 + 0x8) + callResult2);
     return callResult2;
 }

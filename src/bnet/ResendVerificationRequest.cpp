@@ -71,16 +71,16 @@ public:
 Result_bnet_ResendVerificationRequest_ApplyResponse Handler_bnet_ResendVerificationRequest_ApplyResponse::bnet_ResendVerificationRequest_ApplyResponse(int64_t a3, uint64_t a4)
 {
     uint32_t v1;
-    uint32_t v3;
-    uint64_t v5;
+    uint32_t code2;
+    uint64_t statusCodeToUslError;
     bool resent;
 
     bnet_HttpRequest_SetResponseInfo_bnet_std(a3,a3,a4,0);
     v1 = *(uint32_t *)(a3 + 4);
-    v3 = bnet_HttpResponse_GetCode(a3);
-    v5 = bnet_StatusCodeToUslError(v1,v3);
+    code2 = bnet_HttpResponse_GetCode(a3);
+    statusCodeToUslError = bnet_StatusCodeToUslError(v1,code2);
     if (bnet_HttpResponse_HasError(a3) != '\0') {
-        return Finish(v5);
+        return Finish(statusCodeToUslError);
     }
     if (bnet_ElementNode_GetBool(bnet_HttpResponse_GetData(a3),"resent",&resent) != 0) {
         ReportError("\"resent\" not found in JSON");
@@ -90,7 +90,7 @@ Result_bnet_ResendVerificationRequest_ApplyResponse Handler_bnet_ResendVerificat
         return Finish(0x4000000000030);
     }
     Result_bnet_ResendVerificationRequest_ApplyResponse *pending = (Result_bnet_ResendVerificationRequest_ApplyResponse *)((uint8_t *)this + 0x22648);
-    *(uint64_t *)(pending->data + 0x18) = v5;
+    *(uint64_t *)(pending->data + 0x18) = statusCodeToUslError;
     return *pending;
 }
 }   // namespace ns_bnet_ResendVerificationRequest_ApplyResponse

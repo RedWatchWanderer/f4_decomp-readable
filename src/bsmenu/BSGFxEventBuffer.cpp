@@ -104,16 +104,16 @@ struct Owner
     Entry* BSGFxEventBuffer_GetMouseEvent(int32_t a1, uint32_t a2, int32_t a3, int32_t a4, float a5, uint32_t a6);
 };
 
-Entry* Owner::BSGFxEventBuffer_GetMouseEvent(int32_t a1, uint32_t a2, int32_t a3, int32_t a4, float a5, uint32_t a6)
+Entry* Owner::BSGFxEventBuffer_GetMouseEvent(int32_t self, uint32_t aeEventType, int32_t auiButton, int32_t aiXPos, float aiYPos, uint32_t afScrollVal)
 {
     Entry* result = 0;
     if (count < 16) {
-        entries[count].a = a1;
-        entries[count].b = a2;
-        entries[count].x = (float)a3;
-        entries[count].y = (float)a4;
-        entries[count].z = a5;
-        entries[count].c = a6;
+        entries[count].a = self;
+        entries[count].b = aeEventType;
+        entries[count].x = (float)auiButton;
+        entries[count].y = (float)aiXPos;
+        entries[count].z = aiYPos;
+        entries[count].c = afScrollVal;
         result = &entries[count++];
     }
     return result;
@@ -144,13 +144,13 @@ struct Owner
     Entry* BSGFxEventBuffer_GetGamePadAnalogEvent(int32_t a1, float a2, float a3);
 };
 
-Entry* Owner::BSGFxEventBuffer_GetGamePadAnalogEvent(int32_t a1, float a2, float a3)
+Entry* Owner::BSGFxEventBuffer_GetGamePadAnalogEvent(int32_t self, float aeCode, float afXValue)
 {
     Entry* result = 0;
     if (count < 4) {
-        entries[count].a = a1;
-        entries[count].x = a2;
-        entries[count].y = a3;
+        entries[count].a = self;
+        entries[count].x = aeCode;
+        entries[count].y = afXValue;
         result = &entries[count++];
     }
     return result;

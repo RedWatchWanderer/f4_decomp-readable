@@ -98,19 +98,19 @@ void BGSMessageBox_ctor(uint32_t, char*, const char*);
 extern uint8_t bBlockMessageBoxes_uValue_str;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BGSGameWarningsHandler_GameWarningsSink_ProcessEvent(char* arg0, char* arg1)
+uint32_t BGSGameWarningsHandler_GameWarningsSink_ProcessEvent(char* self, char* arEvent)
 {
     uint8_t value1 = bBlockMessageBoxes_uValue_str;
     if (value1 == 0) {
-        uint32_t value2 = *reinterpret_cast<uint32_t*>(arg1);
+        uint32_t value2 = *reinterpret_cast<uint32_t*>(arEvent);
         if (value2 != 0) {
             if (value2 == 8) {
-                char* value3 = *reinterpret_cast<char**>((arg1 + 0x8));
+                char* value3 = *reinterpret_cast<char**>((arEvent + 0x8));
                 BGSMessageBox_ctor(4, value3, "ERROR");
             }
             return 0;
         }
-        char* value6 = *reinterpret_cast<char**>((arg1 + 0x8));
+        char* value6 = *reinterpret_cast<char**>((arEvent + 0x8));
         BGSMessageBox_ctor(4, value6, "ASSERT");
     }
     return 0;

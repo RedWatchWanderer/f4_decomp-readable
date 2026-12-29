@@ -82,9 +82,9 @@ void NiTriShapeData::LoadBinary(NiStream& stream)
             r->position += r->Read(&value, 2);
             if (value)
             {
-                NiReader* r2 = stream.reader;
+                NiReader* reader2 = stream.reader;
                 uint64_t size = (uint64_t)value * 2;
-                r2->Advance(size);
+                reader2->Advance(size);
             }
         }
     }

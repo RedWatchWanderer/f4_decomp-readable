@@ -236,8 +236,8 @@ unsigned char PathingSpace_GetFlightMaximumHeightAtPosition(Object* apThis, void
 	apArg3->u0 = 0xff7fffff;
 	if (apThis->u18 == 1)
 	{
-	unsigned char r0 = TESWorldSpace_GetFlightMaxHeightAtPoint(apThis->u10);
-	unsigned __int64 v0 = r0;
+	unsigned char u102 = TESWorldSpace_GetFlightMaxHeightAtPoint(apThis->u10);
+	unsigned __int64 v0 = u102;
 	if ((unsigned char)v0)
 	{
 	return 1;

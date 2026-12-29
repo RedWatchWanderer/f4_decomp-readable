@@ -1,5 +1,6 @@
 // Functions of Scaleform/render/Render_TreeCacheNode in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "stddef.h"
 
 // @f4 0x142360ae0
 namespace ns_Scaleform_Render_TreeCacheMeshBase_ComputeFinalMatrix {
@@ -644,7 +645,6 @@ public:
             *m = Mat;
     }
 };
-#ifdef __clang__
 // Keep the list links at +8 and avoid padding from empty base classes.
 struct CacheNodeVptr { virtual void HandleChanges(unsigned) = 0; };
 class TreeCacheNode : public CacheNodeVptr
@@ -652,12 +652,6 @@ class TreeCacheNode : public CacheNodeVptr
 public:
     TreeCacheNode* pPrev;
     TreeCacheNode* pNext;
-#else
-class TreeCacheNode : public ListNode<TreeCacheNode>,
-                      public NewOverrideBase<StatRender_TreeCache_Mem>
-{
-public:
-#endif
     TreeCacheRoot*          pRoot;
     TreeNode*               pNode;
     Renderer2DImpl*         pRenderer2D;
@@ -674,10 +668,8 @@ public:
     MatrixPool&           GetMatrixPool() const;
     virtual void    HandleChanges(unsigned changeBits) = 0;
 };
-#ifdef __clang__
 static_assert(offsetof(TreeCacheNode, pNode) == 0x20, "node offset");
 static_assert(offsetof(TreeCacheNode, pNextUpdate) == 0x50, "update link offset");
-#endif
 class TreeCacheMeshBase : public TreeCacheNode
 {
 protected:

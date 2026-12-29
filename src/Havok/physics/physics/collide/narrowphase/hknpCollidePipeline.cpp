@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "shared/Vector4.h"
+#include "fields/hknpManifold.h"
 
 // @f4 0x1418f2370
 namespace ns_hkMath_quadReciprocalSquareRoot_hknpCollidePipeline {
@@ -39,22 +40,22 @@ namespace ns_hknpCvxCvxCdDetector_buildJacobians {
 typedef void (*Callback6V)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 typedef void (*Callback9V)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hknpCvxCvxCdDetector_buildJacobians(int64_t argument1,int64_t argument2,uint64_t *argument3,uint64_t *argument4, int64_t argument5,int argument6,uint64_t argument7,uint64_t argument8)
+void hknpCvxCvxCdDetector_buildJacobians(int64_t tl,int64_t sharedData,uint64_t *cdBodyA,uint64_t *cdBodyB, int64_t manifolds,int numManifoldCreated,uint64_t manifoldCdCache,uint64_t jacInjector)
 {
   int64_t *value1;
   int64_t value2;
-  int64_t value3;
+  int64_t index;
 
-  value1 = *(int64_t **)(*(int64_t *)(argument1 + 0x30) + 0x568);
-  ((Callback6V)(*(uint64_t *)(*value1 + 0x58)))((uint64_t)(value1), (uint64_t)(argument8), (uint64_t)(argument3[2]), (uint64_t)(*argument3), (uint64_t)(argument4[2]), (uint64_t)(*argument4));
-  value3 = 0;
+  value1 = *(int64_t **)(*(int64_t *)(tl + 0x30) + 0x568);
+  ((Callback6V)(*(uint64_t *)(*value1 + 0x58)))((uint64_t)(value1), (uint64_t)(jacInjector), (uint64_t)(cdBodyA[2]), (uint64_t)(*cdBodyA), (uint64_t)(cdBodyB[2]), (uint64_t)(*cdBodyB));
+  index = 0;
   do {
     value2 = *value1;
-    argument4[4] = *(uint64_t *)(argument5 + 0x98);
-    ((Callback9V)(*(uint64_t *)(value2 + 0x68)))((uint64_t)(value1), (uint64_t)(argument8), (uint64_t)(0), (uint64_t)(argument1), (uint64_t)(*(uint64_t *)(argument2 + 0x18)), (uint64_t)(argument7), (uint64_t)(argument5), (uint64_t)(argument3), (uint64_t)(argument4));
-    value3 = value3 + 1;
-    argument5 = argument5 + 0x100;
-  } while (value3 < argument6);
+    cdBodyB[4] = *(uint64_t *)&((fields::hknpManifold *)manifolds)->m_materialB;
+    ((Callback9V)(*(uint64_t *)(value2 + 0x68)))((uint64_t)(value1), (uint64_t)(jacInjector), (uint64_t)(0), (uint64_t)(tl), (uint64_t)(*(uint64_t *)(sharedData + 0x18)), (uint64_t)(manifoldCdCache), (uint64_t)(manifolds), (uint64_t)(cdBodyA), (uint64_t)(cdBodyB));
+    index = index + 1;
+    manifolds = manifolds + 0x100;
+  } while (index < numManifoldCreated);
   return;
 }
 }   // namespace ns_hknpCvxCvxCdDetector_buildJacobians
@@ -110,27 +111,27 @@ namespace ns_hknpCollidePipeline_exportActivePair {
 
 uint8_t* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(uint8_t*);
 
-void hknpCollidePipeline_exportActivePair(uint64_t a0, uint64_t a1, uint8_t* a2)
+void hknpCollidePipeline_exportActivePair(uint64_t motionA, uint64_t motionB, uint8_t* activePairWriter)
 {
     uint8_t* v0;
     uint8_t t0;
     uint8_t t1;
-    uint8_t* r2;
+    uint8_t* allocateAndAccessNewBlock;
     uint32_t t3;
-    t0 = *(uint8_t*)((uint8_t*)(uint8_t*)a0 + 0x3e);
-    t1 = *(uint8_t*)((uint8_t*)(uint8_t*)a1 + 0x3e);
-    if (((int32_t)((uint32_t)*(int32_t*)(a2 + 0x10) + 0xc) <= 0xfe0)) {
-        v0 = (uint8_t*)((*(uint64_t*)(a2 + 0x8) + (uint64_t)0x20) + (uint64_t)(int64_t)*(int32_t*)(a2 + 0x10));
+    t0 = *(uint8_t*)((uint8_t*)(uint8_t*)motionA + 0x3e);
+    t1 = *(uint8_t*)((uint8_t*)(uint8_t*)motionB + 0x3e);
+    if (((int32_t)((uint32_t)*(int32_t*)(activePairWriter + 0x10) + 0xc) <= 0xfe0)) {
+        v0 = (uint8_t*)((*(uint64_t*)(activePairWriter + 0x8) + (uint64_t)0x20) + (uint64_t)(int64_t)*(int32_t*)(activePairWriter + 0x10));
     } else {
-        r2 = hkBlockStreamBase_Writer_allocateAndAccessNewBlock(a2);
-        v0 = r2;
+        allocateAndAccessNewBlock = hkBlockStreamBase_Writer_allocateAndAccessNewBlock(activePairWriter);
+        v0 = allocateAndAccessNewBlock;
     }
-    t3 = *(uint32_t*)((uint8_t*)(uint8_t*)a0 + 0x2c);
-    *(uint32_t*)(a2 + 0x10) = (*(uint32_t*)(a2 + 0x10) + 0xc);
-    *(uint32_t*)(a2 + 0x14) = (*(uint32_t*)(a2 + 0x14) + 1);
+    t3 = *(uint32_t*)((uint8_t*)(uint8_t*)motionA + 0x2c);
+    *(uint32_t*)(activePairWriter + 0x10) = (*(uint32_t*)(activePairWriter + 0x10) + 0xc);
+    *(uint32_t*)(activePairWriter + 0x14) = (*(uint32_t*)(activePairWriter + 0x14) + 1);
     *(uint8_t*)(v0 + 0x8) = (uint8_t)t0;
     *(uint8_t*)(v0 + 0x9) = (uint8_t)t1;
     ((uint32_t*)(v0))[0] = t3;
-    *(uint32_t*)(v0 + 0x4) = *(uint32_t*)((uint8_t*)(uint8_t*)a1 + 0x2c);
+    *(uint32_t*)(v0 + 0x4) = *(uint32_t*)((uint8_t*)(uint8_t*)motionB + 0x2c);
 }
 }   // namespace ns_hknpCollidePipeline_exportActivePair

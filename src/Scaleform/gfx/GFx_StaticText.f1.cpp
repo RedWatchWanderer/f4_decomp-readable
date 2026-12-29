@@ -122,17 +122,17 @@ void Scaleform_RefCountNTSImplCore_dtor(uint8_t*);
 void Scaleform_Render_Text_TextFilter_LoadFilterDesc(uint8_t*, uint8_t*);
 void Scaleform_Render_Text_TextFilter_SetDefaultShadow(uint8_t*);
 
-void Scaleform_GFx_StaticTextCharacter_SetFilters(uint8_t* self, uint8_t* a1)
+void Scaleform_GFx_StaticTextCharacter_SetFilters(uint8_t* self, uint8_t* filters)
 {
     uint8_t l68[80];
     uint32_t v0;
     uint32_t v1;
     uint64_t v2;
     float t0;
-    uint64_t r1;
-    uint8_t* r2;
-    uint64_t r3;
-    if (((uint64_t)a1 != (uint64_t)0)) {
+    uint64_t filterCount;
+    uint8_t* filter;
+    uint64_t filterCount2;
+    if (((uint64_t)filters != (uint64_t)0)) {
         t0 = real_3f800000;
         *(uint32_t*)((uint8_t*)l68 + 0x8) = 1;
         *(uint64_t*)((uint8_t*)l68) = (uint64_t)Scaleform_Render_Text_TextFilter_vftable;
@@ -147,17 +147,17 @@ void Scaleform_GFx_StaticTextCharacter_SetFilters(uint8_t* self, uint8_t* a1)
         *(uint16_t*)((uint8_t*)l68 + 0x3d) = (uint16_t)0x0;
         *(uint8_t*)((uint8_t*)l68 + 0x3f) = (uint8_t)0x0;
         Scaleform_Render_Text_TextFilter_SetDefaultShadow(((uint8_t*)l68));
-        r1 = Scaleform_Render_FilterSet_GetFilterCount(a1);
-        if (((uint32_t)r1 != 0)) {
+        filterCount = Scaleform_Render_FilterSet_GetFilterCount(filters);
+        if (((uint32_t)filterCount != 0)) {
             v0 = 0;
             do {
-                r2 = Scaleform_Render_FilterSet_GetFilter(a1, (uint64_t)v0);
-                Scaleform_Render_Text_TextFilter_LoadFilterDesc(((uint8_t*)l68), r2);
-                r3 = Scaleform_Render_FilterSet_GetFilterCount(a1);
+                filter = Scaleform_Render_FilterSet_GetFilter(filters, (uint64_t)v0);
+                Scaleform_Render_Text_TextFilter_LoadFilterDesc(((uint8_t*)l68), filter);
+                filterCount2 = Scaleform_Render_FilterSet_GetFilterCount(filters);
                 v0 = (v0 + 1);
-            } while ((v0 < (uint32_t)r3));
+            } while ((v0 < (uint32_t)filterCount2));
             v1 = v0;
-            v2 = r3;
+            v2 = filterCount2;
         } else {
             v1 = 0;
             v2 = (uint64_t)0;

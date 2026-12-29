@@ -17,7 +17,7 @@ public:
   unsigned short formVersion, formVersionFlags;
   unsigned currentChunk;
   unsigned uiChunkSize;
-  unsigned unk2bc;
+  unsigned m_filesize;
   unsigned uiFileOffset;
 };
 class TESForm;

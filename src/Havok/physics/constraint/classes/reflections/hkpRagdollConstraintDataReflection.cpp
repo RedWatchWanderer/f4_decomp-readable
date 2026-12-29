@@ -28,14 +28,14 @@ extern void hkpRagdollConstraintData_Atoms_ctor(uint64_t, uint32_t);
 extern void hkpRagdollConstraintData_setConeLimitStabilization(uint64_t, uint8_t);
 extern void hkpConstraintData_ctor(void);
 
-void finishLoadedObjecthkpRagdollConstraintData(uint64_t *argument1,int argument2)
+void finishLoadedObjecthkpRagdollConstraintData(uint64_t *p,int finishing)
 {
-  if (argument1 != (uint64_t *)0x0) {
+  if (p != (uint64_t *)0x0) {
     hkpConstraintData_ctor();
-    *argument1 = reinterpret_cast<uint64_t>(hkpRagdollConstraintData_vftable);
-    hkpRagdollConstraintData_Atoms_ctor((uint64_t)(argument1 + 4), (uint32_t)(argument2));
-    if ((argument2 != 0) && (*(char *)((int64_t)argument1 + 0x156) != '\0')) {
-      hkpRagdollConstraintData_setConeLimitStabilization((uint64_t)(argument1), (uint8_t)(1));
+    *p = reinterpret_cast<uint64_t>(hkpRagdollConstraintData_vftable);
+    hkpRagdollConstraintData_Atoms_ctor((uint64_t)(p + 4), (uint32_t)(finishing));
+    if ((finishing != 0) && (*(char *)((int64_t)p + 0x156) != '\0')) {
+      hkpRagdollConstraintData_setConeLimitStabilization((uint64_t)(p), (uint8_t)(1));
     }
   }
   return;

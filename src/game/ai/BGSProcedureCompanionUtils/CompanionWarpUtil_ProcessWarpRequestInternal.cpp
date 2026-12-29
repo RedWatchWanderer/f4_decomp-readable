@@ -185,7 +185,7 @@ public:
 
     uint64_t unk008, unk010, unk018, unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058, unk060, unk068;
     uint64_t unk070, unk078, unk080, unk088, unk090, unk098, unk0A0, unk0A8, unk0B0, unk0B8, unk0C0, unk0C8, unk0D0;
-    uint64_t unk0D8, unk0E0, unk0E8, unk0F0, unk0F8, unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138;
+    uint64_t unk0D8, unk0E0, unk0E8, unk0F0, unk0F8, spExtraList_pPtr, unk108, unk110, pPostUpdateDispelList, unk120, unk128, unk130, unk138;
     uint64_t unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178, unk180, unk188, unk190, unk198, unk1A0;
     uint64_t unk1A8;
 };
@@ -202,21 +202,21 @@ public:
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
     TESObjectCELL* pParentCell;
     OBJ_REFR data;
-    uint64_t unkF0;
-    uint64_t unkF8;
-    uint64_t unk100;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
+    uint64_t spExtraList_pPtr;
     uint64_t unk108;
 };
 
@@ -280,7 +280,7 @@ public:
     ActorMover* GetCurrentActorMover() const;
 
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t pPostUpdateDispelList;
     uint64_t unk120;
     ActorState MovementState;
 };

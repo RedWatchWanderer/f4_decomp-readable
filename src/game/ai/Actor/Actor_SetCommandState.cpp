@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "fields/Actor.h"
 typedef uint64_t vfunc_t(...);
 
 class AIProcess;
@@ -49,7 +50,7 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-void Actor_SetCommandState(uint8_t *self,bool a1,bool a2)
+void Actor_SetCommandState(uint8_t *self,bool abFlag,bool abWorkShopCommandMode)
 {
     uint8_t *this_00;
     bool v3;
@@ -58,14 +59,14 @@ void Actor_SetCommandState(uint8_t *self,bool a1,bool a2)
     uint8_t *v6;
 
     MemoryContextScope ctx0(0x6d);
-    if (*(uint8_t ***)(self + 0x300) == (uint8_t **)0x0) {
+    if (*(uint8_t ** *)&((fields::Actor *)self)->pCurrentProcess == (uint8_t **)0x0) {
         return;
     }
-    v3 = ::HasOptionalByteAt10Offset576((unsigned char const *const *)(*(uint8_t ***)(self + 0x300)));
-    ((::AIProcess *)(*(uint8_t **)(self + 0x300)))->SetCommandState(a1, a2, (::Actor *)(self));
-    if (a1) {
-        ((::AIProcess *)(*(uint8_t **)(self + 0x300)))->StopCurrentIdle(*(::Actor *)(self), false, true);
-        ((::AIProcess *)(*(uint8_t **)(self + 0x300)))->SetPickNewIdle(true);
+    v3 = ::HasOptionalByteAt10Offset576((unsigned char const *const *)(*(uint8_t ** *)&((fields::Actor *)self)->pCurrentProcess));
+    ((::AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->SetCommandState(abFlag, abWorkShopCommandMode, (::Actor *)(self));
+    if (abFlag) {
+        ((::AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->StopCurrentIdle(*(::Actor *)(self), false, true);
+        ((::AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->SetPickNewIdle(true);
         *(float *)(pPlayer_2 + 0xcd8) = fFavorRequestWaitTimer_uValue_str;
         v5 = ((uint8_t *)(((::PlayerCharacter *)(pPlayer_2))->GetActorDoingPlayerCommand()));
         if ((v5 != (uint8_t *)0x0) && (v5 != self)) {
@@ -80,13 +81,13 @@ void Actor_SetCommandState(uint8_t *self,bool a1,bool a2)
             ((::PlayerCharacter *)(pPlayer_2))->SayCommand();
             pPlayer_2[0xe02] = (uint8_t)((uint8_t)pPlayer_2[0xe02] | 8);
         }
-        ((::AIProcess *)(*(uint8_t **)(self + 0x300)))->SetScriptHeadTrackTarget((::Actor *)(self), (::TESObjectREFR *)((uint8_t *)pPlayer_2));
+        ((::AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->SetScriptHeadTrackTarget((::Actor *)(self), (::TESObjectREFR *)((uint8_t *)pPlayer_2));
         ((::Actor *)(self))->StopMoving(1.0f);
         return;
     }
     v5 = ((uint8_t *)(((::PlayerCharacter *)(pPlayer_2))->GetActorDoingPlayerCommand()));
     if (v5 == self) {
-        ((::AIProcess *)(*(uint8_t **)(self + 0x300)))->ClearScriptHeadTrackTarget((::Actor *)(self));
+        ((::AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->ClearScriptHeadTrackTarget((::Actor *)(self));
         ((::PlayerCharacter *)(pPlayer_2))->ClearCommandType();
         if (!v3) {
             v4 = (char)((*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)pPlayer_2 + 0x270)))(pPlayer_2));
@@ -97,7 +98,7 @@ void Actor_SetCommandState(uint8_t *self,bool a1,bool a2)
         }
         v4 = (char)((*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)self + 0x7f0)))(self));
         if (v4 == '\0') {
-            ((::AIProcess *)(*(uint8_t **)(self + 0x300)))->ProcessGreet((::Actor *)(self), (::DIALOGUE_TYPE)(4), (::DIALOGUE_SUBTYPE)(0x15), (::TESObjectREFR *)((uint8_t *)pPlayer_2), (::BGSDialogueBranch *)((uint8_t *)0x0), false, false, true, false);
+            ((::AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->ProcessGreet((::Actor *)(self), (::DIALOGUE_TYPE)(4), (::DIALOGUE_SUBTYPE)(0x15), (::TESObjectREFR *)((uint8_t *)pPlayer_2), (::BGSDialogueBranch *)((uint8_t *)0x0), false, false, true, false);
         }
         ((::PlayerCharacter *)(pPlayer_2))->SetActorDoingPlayerCommand((::Actor *)((uint8_t *)0x0));
         return;

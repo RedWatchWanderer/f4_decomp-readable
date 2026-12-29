@@ -17,6 +17,7 @@
 #include "BSHandleRefObject.h"
 #include "Setting.h"
 #include "TESForm.h"
+#include "stddef.h"
 
 class Actor;
 class ActorValueInfo;
@@ -688,9 +689,9 @@ public:
     virtual ~ActionInput();
 protected:
     ActionInput(ACTIONPRIORITY, TESObjectREFR*, BGSAction*, TESObjectREFR*, Data);
-    uint64_t unk08;   // 0x8
-    uint64_t unk10;   // 0x10
-    uint64_t unk18;   // 0x18
+    uint64_t spRef_m_pObject;   // 0x8
+    uint64_t spTargetRef_m_pObject;   // 0x10
+    uint64_t pAction;   // 0x18
     uint64_t unk20;   // 0x20
 };
 // The action's results: the animation events it sent and their outcome.

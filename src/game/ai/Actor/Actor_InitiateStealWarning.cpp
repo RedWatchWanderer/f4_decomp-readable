@@ -80,7 +80,7 @@ void Actor::InitiateStealWarning(::TESForm * apOwner)
     uint32_t CVar4;
     uint8_t *v5;
     uint8_t *this_00;
-    int64_t v6;
+    int64_t packageThatIsRunning;
     uint8_t *v7;
     uint8_t s158[32];
     uint8_t s138[32];
@@ -107,8 +107,8 @@ void Actor::InitiateStealWarning(::TESForm * apOwner)
         ((::AIProcess *)(*(uint8_t **)(self + 0x300)))->ClearRunOncePackage(*(::Actor *)(self));
         ((::AIProcess *)(*(uint8_t **)(self + 0x300)))->ClearActionHeadTrackTarget((::Actor *)(self), true);
         if (*(uint8_t **)(self + 0x300) != 0) {
-            v6 = AIProcess_GetPackageThatIsRunning_2(*(uint8_t **)(self + 0x300));
-            if (v6 != 0) {
+            packageThatIsRunning = AIProcess_GetPackageThatIsRunning_2(*(uint8_t **)(self + 0x300));
+            if (packageThatIsRunning != 0) {
                 v7 = (uint8_t *)0x0;
                 if (*(uint8_t **)(self + 0x300) != 0) {
                     v7 = (uint8_t *)AIProcess_GetPackageThatIsRunning_2(*(uint8_t **)(self + 0x300));

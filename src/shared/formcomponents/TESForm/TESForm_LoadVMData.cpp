@@ -275,9 +275,9 @@ public:
     virtual void Unk05();
     virtual void Unk06();
     virtual void Unk07();
-    virtual void Unk08();
+    virtual void GetFormComponentType();
     virtual void Unk09();
-    virtual void Unk10();
+    virtual void InitializeDataComponent();
     virtual void Unk11();
     virtual void Unk12();
     virtual void Unk13();
@@ -285,9 +285,9 @@ public:
     virtual void Unk15();
     virtual void Unk16();
     virtual void Unk17();
-    virtual void Unk18();
+    virtual void ClearDataComponent();
     virtual void Unk19();
-    virtual void Unk20();
+    virtual void InitComponent();
     virtual void Unk21();
     virtual void Unk22();
     virtual void Unk23();
@@ -305,9 +305,9 @@ public:
     virtual void Unk35();
     virtual void Unk36();
     virtual void Unk37();
-    virtual void Unk38();
+    virtual void InitializeData();
     virtual void Unk39();
-    virtual void Unk40();
+    virtual void ClearData();
     virtual void Unk41();
     virtual void Unk42();
     virtual void Unk43();
@@ -315,9 +315,9 @@ public:
     virtual void Unk45();
     virtual void Unk46();
     virtual void Unk47();
-    virtual void Unk48();
+    virtual void Load();
     virtual void Unk49();
-    virtual void* Unk50() const;
+    virtual void* LoadPartial() const;
 
     void LoadVMData(TESFile* apFile) const;
 
@@ -349,7 +349,7 @@ void TESForm::LoadVMData(TESFile* apFile) const
                 apFile->GetChunkData(pbuffer, uiSize);
                 if (bBackgroundLoadVMData_uValue_str && BSTSingletonSDMBase_pinstanceS_TESDataHandler->bBackgroundLoadVMData)
                 {
-                    BSVMLoadTask* ptask = new BSVMLoadTask(pbuffer, uiSize, uiHandle, apFile, Unk50() != 0);
+                    BSVMLoadTask* ptask = new BSVMLoadTask(pbuffer, uiSize, uiHandle, apFile, LoadPartial() != 0);
                     pIOManager_2->AddTask(ptask);
                 }
                 else

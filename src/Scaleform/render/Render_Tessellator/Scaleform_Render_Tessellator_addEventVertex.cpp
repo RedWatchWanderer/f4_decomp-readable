@@ -263,13 +263,13 @@ __forceinline CoordType Tessellator::calcX(const EdgeType* edge, CoordType y) co
 }
 
 //-----------------------------------------------------------------------
-__forceinline unsigned Tessellator::addEventVertex(const SrcVertexType& v1)
+__forceinline unsigned Tessellator::addEventVertex(const SrcVertexType& self)
 {
-    if(v1.x > LastX)
+    if(self.x > LastX)
     {
         TessVertex v2;
-        v2.x = LastX = v1.x;
-        v2.y = v1.y;
+        v2.x = LastX = self.x;
+        v2.y = self.y;
         v2.Idx = ~0U;
         v2.Styles[0] = v2.Styles[1] = 0xFFFFU;
         v2.Flags = TessStyleOpaque;

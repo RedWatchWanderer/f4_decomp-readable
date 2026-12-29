@@ -222,7 +222,7 @@ public:
     virtual void Unk05();
     virtual void Unk06();
     virtual void Unk07();
-    virtual void Unk08();
+    virtual void GetFormComponentType();
     virtual void Unk09();
     virtual void Unk0A();
     virtual void Unk0B();
@@ -230,7 +230,7 @@ public:
     virtual void Unk0D();
     virtual void Unk0E();
     virtual void Unk0F();
-    virtual void Unk10();
+    virtual void InitializeDataComponent();
     virtual void Unk11();
     virtual void Unk12();
     virtual void Unk13();
@@ -238,7 +238,7 @@ public:
     virtual void Unk15();
     virtual void Unk16();
     virtual void Unk17();
-    virtual void Unk18();
+    virtual void ClearDataComponent();
     virtual void Unk19();
     virtual void Unk1A();
     virtual void Unk1B();
@@ -246,7 +246,7 @@ public:
     virtual void Unk1D();
     virtual void Unk1E();
     virtual void Unk1F();
-    virtual void Unk20();
+    virtual void InitComponent();
     virtual void Unk21();
     virtual void Unk22();
     virtual void Unk23();
@@ -270,7 +270,7 @@ public:
     virtual void Unk35();
     virtual void Unk36();
     virtual void Unk37();
-    virtual void Unk38();
+    virtual void InitializeData();
     virtual void Unk39();
     virtual void Unk3A();
     virtual void Unk3B();
@@ -278,7 +278,7 @@ public:
     virtual void Unk3D();
     virtual void Unk3E();
     virtual void Unk3F();
-    virtual void Unk40();
+    virtual void ClearData();
     virtual void Unk41();
     virtual void Unk42();
     virtual void Unk43();
@@ -286,7 +286,7 @@ public:
     virtual void Unk45();
     virtual void Unk46();
     virtual void Unk47();
-    virtual void Unk48();
+    virtual void Load();
     virtual void Unk49();
     virtual void Unk4A();
     virtual void Unk4B();
@@ -294,7 +294,7 @@ public:
     virtual void Unk4D();
     virtual void Unk4E();
     virtual void Unk4F();
-    virtual void Unk50();
+    virtual void LoadPartial();
     virtual void Unk51();
     virtual void Unk52();
     virtual void Unk53();
@@ -302,7 +302,7 @@ public:
     virtual void Unk55();
     virtual void Unk56();
     virtual void Unk57();
-    virtual void Unk58();
+    virtual void LoadEdit();
     virtual void Unk59();
     virtual void Unk5A();
     virtual void Unk5B();
@@ -310,7 +310,7 @@ public:
     virtual void Unk5D();
     virtual void Unk5E();
     virtual void Unk5F();
-    virtual void Unk60();
+    virtual void CreateDuplicateForm();
     virtual void Unk61();
     virtual void Unk62();
     virtual void Unk63();
@@ -318,7 +318,7 @@ public:
     virtual void Unk65();
     virtual void Unk66();
     virtual void Unk67();
-    virtual void Unk68();
+    virtual void AddChange();
     virtual void Unk69();
     virtual void Unk6A();
     virtual void Unk6B();
@@ -326,7 +326,7 @@ public:
     virtual void Unk6D();
     virtual void Unk6E();
     virtual void Unk6F();
-    virtual void Unk70();
+    virtual void RemoveChange();
     virtual void Unk71();
     virtual void Unk72();
     virtual void Unk73();
@@ -334,7 +334,7 @@ public:
     virtual void Unk75();
     virtual void Unk76();
     virtual void Unk77();
-    virtual void Unk78();
+    virtual void FindInFileFast();
     virtual void Unk79();
     virtual void Unk7A();
     virtual void Unk7B();
@@ -342,7 +342,7 @@ public:
     virtual void Unk7D();
     virtual void Unk7E();
     virtual void Unk7F();
-    virtual void Unk80();
+    virtual void CheckSaveGame();
     virtual void Unk81();
     virtual void Unk82();
     virtual void Unk83();
@@ -350,7 +350,7 @@ public:
     virtual void Unk85();
     virtual void Unk86();
     virtual void Unk87();
-    virtual void Unk88();
+    virtual void SaveGame();
     virtual void Unk89();
     virtual void Unk8A();
     virtual void Unk8B();
@@ -358,7 +358,7 @@ public:
     virtual void Unk8D();
     virtual void Unk8E();
     virtual void Unk8F();
-    virtual void Unk90();
+    virtual void LoadGame();
     virtual void Unk91();
     virtual void Unk92();
     virtual void Unk93();
@@ -366,7 +366,7 @@ public:
     virtual void Unk95();
     virtual void Unk96();
     virtual void Unk97();
-    virtual void Unk98();
+    virtual void InitLoadGame();
     virtual void Unk99();
     virtual void Unk9A();
     virtual void Unk9B();
@@ -374,7 +374,7 @@ public:
     virtual void Unk9D();
     virtual void Unk9E();
     virtual void Unk9F();
-    virtual void UnkA0();
+    virtual void FinishLoadGame();
     virtual void UnkA1();
     virtual void UnkA2();
     virtual void UnkA3();
@@ -382,7 +382,7 @@ public:
     virtual void UnkA5();
     virtual void UnkA6();
     virtual void UnkA7();
-    virtual void UnkA8();
+    virtual void Revert();
     virtual void UnkA9();
     virtual void UnkAA();
     virtual void UnkAB();
@@ -390,7 +390,7 @@ public:
     virtual void UnkAD();
     virtual void UnkAE();
     virtual void UnkAF();
-    virtual void UnkB0();
+    virtual void InitItemImpl();
     virtual void UnkB1();
     virtual void UnkB2();
     virtual void UnkB3();
@@ -398,7 +398,7 @@ public:
     virtual void UnkB5();
     virtual void UnkB6();
     virtual void UnkB7();
-    virtual void UnkB8();
+    virtual void GetRevertFile();
     virtual void UnkB9();
     virtual void UnkBA();
     virtual void UnkBB();

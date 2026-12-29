@@ -297,7 +297,7 @@ public:
     uint64_t uiFlags;          // 0x30
     uint64_t unk38;            // 0x38
     uint64_t unk40;            // 0x40
-    uint64_t unk48;            // 0x48
+    uint64_t pFadeNode;            // 0x48
     uint64_t unk50;            // 0x50
     BSShaderMaterial* pMaterial;   // 0x58
     uint64_t unk60;            // 0x60
@@ -334,7 +334,7 @@ public:
     uint64_t unk118;           // 0x118
     uint64_t unk120;           // 0x120
     uint64_t unk128;           // 0x128
-    uint64_t unk130;           // 0x130
+    uint64_t kDepthRenderPassList_pPassList;           // 0x130
 };
 
 class BSGeometry : public NiAVObject
@@ -386,19 +386,19 @@ public:
 
     BSMultiStreamInstanceTriShape(BSTriShape* apSource, unsigned int auiFlags);
 
-    uint64_t unk140;           // 0x140
-    uint64_t unk148;           // 0x148
-    uint64_t unk150;           // 0x150
+    uint64_t spSkinInstance_m_pObject;           // 0x140
+    uint64_t pRendererData;           // 0x148
+    uint64_t uiVertexDesc;           // 0x150
     uint64_t unk158;           // 0x158
     uint64_t unk160;           // 0x160
     uint64_t unk168;           // 0x168
-    uint64_t unk170;           // 0x170
+    uint64_t GroupsA_pBuffer;           // 0x170
     uint64_t unk178;           // 0x178
     uint64_t unk180;           // 0x180
     uint64_t unk188;           // 0x188
     float fGrassRadius;        // 0x190
     unsigned int unk194;       // 0x194
-    uint64_t unk198;           // 0x198
+    uint64_t pfInstanceDataBuffer;           // 0x198
     uint64_t unk1a0;           // 0x1a0
     uint64_t unk1a8;           // 0x1a8
 };

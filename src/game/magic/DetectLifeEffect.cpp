@@ -186,12 +186,12 @@ uint64_t MagicTarget_GetTargetAsActor(uint64_t, uint64_t, uint64_t, uint64_t);
 
 extern uint64_t TESObjectREFR_pPlayerRefr;
 
-bool DetectLifeEffect_CheckCustomSkillUseConditions(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+bool DetectLifeEffect_CheckCustomSkillUseConditions(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x58);
-    const uint64_t value2 = MagicTarget_GetTargetAsActor(value1, arg2, arg3, arg4);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    const uint64_t targetAsActor = MagicTarget_GetTargetAsActor(value1, arg2, arg3, arg4);
     const uint64_t value3 = TESObjectREFR_pPlayerRefr;
-    return value2 != value3;
+    return targetAsActor != value3;
 }
 }   // namespace ns_DetectLifeEffect_CheckCustomSkillUseConditions
 
@@ -218,8 +218,8 @@ unsigned char DetectLifeEffect_CheckTarget(Object* apThis)
 	unsigned __int64 v1 = apThis->u0;
 	if (v1)
 	{
-	unsigned __int64 r0 = MagicTarget_GetTargetAsActor(v1);
-	if (r0)
+	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(v1);
+	if (targetAsActor)
 	{
 	return 1;
 	}

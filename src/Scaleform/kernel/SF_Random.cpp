@@ -10,13 +10,13 @@ namespace ns_Scaleform_Alg_Random_Generator_ctor {
 uint64_t Scaleform_Timer_GetTicksMs();
 uint64_t Scaleform_Alg_Random_Generator_SeedRandom(uint64_t, uint32_t);
 
-uint64_t Scaleform_Alg_Random_Generator_ctor(uint64_t arg1)
+uint64_t Scaleform_Alg_Random_Generator_ctor(uint64_t self)
 {
-    *reinterpret_cast<uint32_t*>(arg1 + 0x20) = 0x587c4;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x24) = 7;
+    *reinterpret_cast<uint32_t*>(self + 0x20) = 0x587c4;
+    *reinterpret_cast<uint32_t*>(self + 0x24) = 7;
     const uint64_t callResult1 = Scaleform_Timer_GetTicksMs();
-    Scaleform_Alg_Random_Generator_SeedRandom(arg1, static_cast<uint32_t>(callResult1));
-    return arg1;
+    Scaleform_Alg_Random_Generator_SeedRandom(self, static_cast<uint32_t>(callResult1));
+    return self;
 }
 }   // namespace ns_Scaleform_Alg_Random_Generator_ctor
 

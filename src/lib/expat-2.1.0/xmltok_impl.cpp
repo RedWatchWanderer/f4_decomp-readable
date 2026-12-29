@@ -105,7 +105,7 @@ int normal_scanCharRef(void* self, const char* p, const char* end, const char** 
     const Scanner* scanner = static_cast<const Scanner*>(self);
 
     if (p == end)
-        goto no_more_input;
+        return -1;
 
     unsigned char c = static_cast<unsigned char>(*p);
     if (c == 'x')
@@ -133,7 +133,6 @@ int normal_scanCharRef(void* self, const char* p, const char* end, const char** 
     }
     return -1;
 
-no_more_input:
     return -1;
 }
 }   // namespace ns_normal_scanCharRef

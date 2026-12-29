@@ -24,15 +24,15 @@ void AIProcess::SetProcedureIndexRunning(int ainumb)
     int v1;
     int v2;
     int64_t v3;
-    int64_t v4;
+    int64_t middleHigh;
 
     while(true) {
         v3 = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self);
         if (v3 == 0) {
             v3 = *(int64_t *)(self + 0x20);
         }
-        v4 = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self);
-        if (v4 != 0) {
+        middleHigh = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self);
+        if (middleHigh != 0) {
             AIProcess_SetRunOnceProcedureIndex(self,ainumb);
         }
         else {

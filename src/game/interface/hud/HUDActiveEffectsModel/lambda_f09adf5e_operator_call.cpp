@@ -24,20 +24,20 @@ public:
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    uint64_t unk50;
+    uint64_t pKeywordsA;
     uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t pFilterValidationFunction;
+    uint64_t pFilterValidationItem;
     uint32_t flags;        // +0x70
-    uint32_t unk74;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
+    uint32_t data_fBaseCost;
+    uint64_t data_pAssociatedForm;
+    uint64_t data_pAssociatedSkill;
+    uint64_t data_pResistVariable;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t data_pLight;
     uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
+    uint64_t data_pEffectShader;
+    uint64_t data_pEnchantEffect;
     uint64_t unkB8;
     uint64_t unkC0;
     float taperDuration;   // +0xC8

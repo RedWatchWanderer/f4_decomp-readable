@@ -601,10 +601,10 @@ class bhkICharOrientationController
 {
 public:
     virtual ~bhkICharOrientationController();
-    virtual void vf08(); virtual void vf10(); virtual void vf18(); virtual void vf20(); virtual void vf28();
-    virtual void vf30(); virtual void vf38(); virtual void vf40(); virtual void vf48(); virtual void vf50();
-    virtual void vf58(); virtual void vf60();
-    virtual void vf68();
+    virtual void SetSizeImpl(); virtual void UpdateSupportQueryLocationsImpl(); virtual void AddToClosestSupportImpl(); virtual void AdjustCastBasedOnSupportImpl(); virtual void AdjustMovingBumpedObjectImpl();
+    virtual void ApplyRotationForBumpedCharacterImpl(); virtual void IsContactPointTooHighImpl(); virtual void CalculatePitchAndRollImpl(); virtual void ResetSupportImpl(); virtual void IsReleasableImpl();
+    virtual void UpdateSupportedImpl(); virtual void SetWorldImpl();
+    virtual void UpdateNoSimImpl();
 };
 
 class hkStepInfo {
@@ -1211,7 +1211,7 @@ MOVE_RESULTS bhkCharacterController::Move(MoveData& arData)
         ApplyRotation(hkrot, true);
         // Q14: Pass the converted warp position as a temporary.
         SetPositionImpl(ConvertPosition(kNewPos), true, true);
-        pOrientationCtrl->vf68();
+        pOrientationCtrl->UpdateNoSimImpl();
         arData.bDeferMove = false;
         eResult = MOVE_RESULT_MOVED;
     }

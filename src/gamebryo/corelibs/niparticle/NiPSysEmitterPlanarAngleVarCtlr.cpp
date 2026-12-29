@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleVarCtlr in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "shared/DispatchObject.h"
+#include "fields/NiPSysEmitter.h"
 
 // @f4 0x141c714e0
 namespace ns_NiPSysEmitterPlanarAngleVarCtlr_CreateClone {
@@ -169,11 +170,11 @@ struct Host {
 
 extern "C" bool NiPSysModifierCtlr_InterpTargetIsCorrectType(Host* self, Arg2* arg2);
 
-bool NiPSysEmitterPlanarAngleVarCtlr_InterpTargetIsCorrectType(Host* self, Arg2* arg2) {
-    if (!NiPSysModifierCtlr_InterpTargetIsCorrectType(self, arg2)) {
+bool NiPSysEmitterPlanarAngleVarCtlr_InterpTargetIsCorrectType(Host* self, Arg2* pkTarget) {
+    if (!NiPSysModifierCtlr_InterpTargetIsCorrectType(self, pkTarget)) {
         return false;
     }
-    for (Node* n = arg2->head; n; ) {
+    for (Node* n = pkTarget->head; n; ) {
         Item** pItem = &n->item;
         n = n->next;
         Item* item = *pItem;
@@ -332,9 +333,9 @@ const NiRTTI* NiPSysEmitterPlanarAngleVarCtlr::GetRTTI() const
 namespace ns_NiPSysEmitter_SetPlanarAngleVar {
 // movss dword ptr [rcx + 0x48], xmm1. // src: reasoned name
 
-void NiPSysEmitter_SetPlanarAngleVar(void* self, float a1)
+void NiPSysEmitter_SetPlanarAngleVar(void* self, float fPlanarAngleVar)
 {
-    *(float*)((char*)self + 0x48) = a1;
+    ((fields::NiPSysEmitter *)self)->m_fPlanarAngleVar = fPlanarAngleVar;
 }
 }   // namespace ns_NiPSysEmitter_SetPlanarAngleVar
 

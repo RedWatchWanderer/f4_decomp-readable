@@ -30,7 +30,7 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-uint8_t * ExtraDataList_SetBipedPtr(uint8_t *self,uint8_t *a1)
+uint8_t * ExtraDataList_SetBipedPtr(uint8_t *self,uint8_t *aspBiped)
 {
     uint8_t *v2;
     uint8_t *this_00;
@@ -38,7 +38,7 @@ uint8_t * ExtraDataList_SetBipedPtr(uint8_t *self,uint8_t *a1)
     MemoryContextScope ctx0(0x5e);
     v2 = ((uint8_t *)(((::ExtraDataList *)(self))->GetExtraData('\x11')));
     if (v2 != (uint8_t *)0x0) {
-        BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList((uint8_t *)(v2 + 0x18), (uint8_t *)a1);
+        BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList((uint8_t *)(v2 + 0x18), (uint8_t *)aspBiped);
     }
     else {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -46,7 +46,7 @@ uint8_t * ExtraDataList_SetBipedPtr(uint8_t *self,uint8_t *a1)
         }
         this_00 = ((uint8_t *)(((::MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x20, 0, false)));
         if (this_00 != (uint8_t *)0x0) {
-            v2 = (uint8_t *)ExtraBiped_ctor(this_00,a1);
+            v2 = (uint8_t *)ExtraBiped_ctor(this_00,aspBiped);
         }
         else {
             v2 = (uint8_t *)0x0;

@@ -9,12 +9,12 @@ namespace ns_Scaleform_Render_StateData_Interface_ctor {
 extern uint8_t Scaleform_Render_StateData_Interface_vftable[];
 extern uint8_t StateType_Interfaces[];
 
-uint64_t * Scaleform_Render_StateData_Interface_ctor(uint64_t *argument1,int argument2)
+uint64_t * Scaleform_Render_StateData_Interface_ctor(uint64_t *self,int type)
 {
-  *(int *)(argument1 + 1) = argument2;
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_StateData_Interface_vftable);
-  *(uint64_t **)(StateType_Interfaces + (int64_t)argument2 * 8) = argument1;
-  return argument1;
+  *(int *)(self + 1) = type;
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_StateData_Interface_vftable);
+  *(uint64_t **)(StateType_Interfaces + (int64_t)type * 8) = self;
+  return self;
 }
 }   // namespace ns_Scaleform_Render_StateData_Interface_ctor
 
@@ -34,25 +34,25 @@ namespace ns_Scaleform_Render_StateBag_ctor {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_Render_StateBag_allocData(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t * Scaleform_Render_StateBag_ctor(uint64_t *argument1,uint64_t *argument2)
+uint64_t * Scaleform_Render_StateBag_ctor(uint64_t *self,uint64_t *src)
 {
   uint64_t value1;
 
-  *argument1 = 0;
-  argument1[1] = 0;
-  value1 = *argument2;
+  *self = 0;
+  self[1] = 0;
+  value1 = *src;
   if (value1 != 0) {
     if ((value1 & 1) != 0) {
-      ((Callback3V)(*(uint64_t *)(*(int64_t *)(value1 & 0xfffffffffffffffe) + 8)))((uint64_t)((int64_t *)(value1 & 0xfffffffffffffffe)), (uint64_t)(argument2[1]), (uint64_t)(1));
-      *argument1 = *argument2;
-      argument1[1] = argument2[1];
-      return argument1;
+      ((Callback3V)(*(uint64_t *)(*(int64_t *)(value1 & 0xfffffffffffffffe) + 8)))((uint64_t)((int64_t *)(value1 & 0xfffffffffffffffe)), (uint64_t)(src[1]), (uint64_t)(1));
+      *self = *src;
+      self[1] = src[1];
+      return self;
     }
-    value1 = Scaleform_Render_StateBag_allocData((uint64_t)(argument1), (uint64_t)(argument2[1] + 4), (uint64_t)(value1 >> 1), (uint64_t)(0));
-    argument1[1] = value1;
-    *argument1 = *argument2;
+    value1 = Scaleform_Render_StateBag_allocData((uint64_t)(self), (uint64_t)(src[1] + 4), (uint64_t)(value1 >> 1), (uint64_t)(0));
+    self[1] = value1;
+    *self = *src;
   }
-  return argument1;
+  return self;
 }
 }   // namespace ns_Scaleform_Render_StateBag_ctor
 

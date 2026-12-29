@@ -43,9 +43,9 @@ void Scaleform_HeapPT_Starter_Free(void)
 namespace ns_Scaleform_HeapPT_Starter_VisitMem {
 uint64_t Scaleform_HeapPT_Granulator_VisitMem(uint64_t, uint64_t, uint32_t, uint32_t);
 
-uint64_t Scaleform_HeapPT_Starter_VisitMem(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_HeapPT_Starter_VisitMem(uint64_t self, uint64_t visitor)
 {
-    return Scaleform_HeapPT_Granulator_VisitMem(arg1, arg2, static_cast<uint32_t>(static_cast<uint64_t>(3) - 0x1), 3);
+    return Scaleform_HeapPT_Granulator_VisitMem(self, visitor, static_cast<uint32_t>(static_cast<uint64_t>(3) - 0x1), 3);
 }
 }   // namespace ns_Scaleform_HeapPT_Starter_VisitMem
 

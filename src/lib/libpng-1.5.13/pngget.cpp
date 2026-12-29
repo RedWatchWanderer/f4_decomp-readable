@@ -284,18 +284,18 @@ unsigned int png_get_pixel_aspect_ratio_fixed(unsigned __int64 auiArg0, Arg1* ap
 	{
 	if ((apArg1->u8 & 0x80))
 	{
-	unsigned int v0 = apArg1->u88;
-	if (v0)
+	unsigned int u882 = apArg1->u88;
+	if (u882)
 	{
-	unsigned int v1 = apArg1->u8c;
-	if (v1)
+	unsigned int u8c2 = apArg1->u8c;
+	if (u8c2)
 	{
-	if (v0 <= 0x7fffffff)
+	if (u882 <= 0x7fffffff)
 	{
-	if (v1 <= 0x7fffffff)
+	if (u8c2 <= 0x7fffffff)
 	{
-	unsigned int r0 = png_muldiv(&kLocal8, v1, 0x186a0, v0);
-	if ((unsigned int)r0)
+	unsigned int muldiv = png_muldiv(&kLocal8, u8c2, 0x186a0, u882);
+	if ((unsigned int)muldiv)
 	{
 	return kLocal8.u0;
 	}

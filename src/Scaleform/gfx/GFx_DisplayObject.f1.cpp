@@ -2784,26 +2784,26 @@ namespace ns_Scaleform_Render_Matrix3x4_float_Prepend_Matrix2x4 {
 extern uint64_t security_cookie;
 extern void Scaleform_Render_Matrix3x4_float_MultiplyMatrix_Matrix2x4(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_Render_Matrix3x4_float_Prepend_Matrix2x4(uint32_t *argument1,uint64_t argument2)
+void Scaleform_Render_Matrix3x4_float_Prepend_Matrix2x4(uint32_t *self,uint64_t matrixA)
 {
   uint8_t buffer68 [32];
   uint32_t frame48[12];
   uint64_t frame18;
 
   frame18 = security_cookie ^ (uint64_t)buffer68;
-  frame48[0] = *argument1;
-  frame48[1] = argument1[1];
-  frame48[2] = argument1[2];
-  frame48[3] = argument1[3];
-  frame48[4] = argument1[4];
-  frame48[5] = argument1[5];
-  frame48[6] = argument1[6];
-  frame48[7] = argument1[7];
-  frame48[8] = argument1[8];
-  frame48[9] = argument1[9];
-  frame48[10] = argument1[10];
-  frame48[11] = argument1[0xb];
-  Scaleform_Render_Matrix3x4_float_MultiplyMatrix_Matrix2x4((uint64_t)(argument1), (uint64_t)(frame48), (uint64_t)(argument2));
+  frame48[0] = *self;
+  frame48[1] = self[1];
+  frame48[2] = self[2];
+  frame48[3] = self[3];
+  frame48[4] = self[4];
+  frame48[5] = self[5];
+  frame48[6] = self[6];
+  frame48[7] = self[7];
+  frame48[8] = self[8];
+  frame48[9] = self[9];
+  frame48[10] = self[10];
+  frame48[11] = self[0xb];
+  Scaleform_Render_Matrix3x4_float_MultiplyMatrix_Matrix2x4((uint64_t)(self), (uint64_t)(frame48), (uint64_t)(matrixA));
   return;
 }
 }   // namespace ns_Scaleform_Render_Matrix3x4_float_Prepend_Matrix2x4

@@ -16,13 +16,13 @@ uint64_t BSCompanionIListener_dtor(uint64_t);
 
 extern unsigned char BSCompanionDirectListener_vftable[];
 
-uint64_t BSCompanionDirectListener_dtor(uint64_t arg1)
+uint64_t BSCompanionDirectListener_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>((arg1 + 8) - 0x8) = reinterpret_cast<uintptr_t>(BSCompanionDirectListener_vftable);
-    BSSocket_Disconnect((arg1 + 8));
-    BSSocket_Close(arg1 + 0x8);
-    BSFixedString_dtor(arg1 + 0x18);
-    return BSCompanionIListener_dtor(arg1);
+    *reinterpret_cast<uint64_t*>((self + 8) - 0x8) = reinterpret_cast<uintptr_t>(BSCompanionDirectListener_vftable);
+    BSSocket_Disconnect((self + 8));
+    BSSocket_Close(self + 0x8);
+    BSFixedString_dtor(self + 0x18);
+    return BSCompanionIListener_dtor(self);
 }
 }   // namespace ns_BSCompanionDirectListener_dtor
 

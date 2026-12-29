@@ -25,11 +25,11 @@ int QuestMenuUtils_lambda_e73b3edf_operator_call(void* self, Owner6* obj)
 // @f4 0x140c4b7c0
 namespace ns_QuestMenuUtils_lambda_e73b3edf_helper_func_cdecl {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t QuestMenuUtils_lambda_e73b3edf_helper_func_cdecl(char* arg0)
+uint32_t QuestMenuUtils_lambda_e73b3edf_helper_func_cdecl(char* apAlias)
 {
-    if (arg0 != 0) {
-        char* value1 = *reinterpret_cast<char**>(arg0);
-        (*reinterpret_cast<void (***)(char*)>(arg0))[6](arg0);
+    if (apAlias != 0) {
+        char* value1 = *reinterpret_cast<char**>(apAlias);
+        (*reinterpret_cast<void (***)(char*)>(apAlias))[6](apAlias);
     }
     return 1;
 }

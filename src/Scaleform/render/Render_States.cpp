@@ -114,14 +114,14 @@ struct Scaleform_Render_State_ctor_Struct {
     void* unk08;
 };
 
-extern "C" Scaleform_Render_State_ctor_Struct* Scaleform_Render_State_ctor(Scaleform_Render_State_ctor_Struct* self, void* a2, void* a3)
+extern "C" Scaleform_Render_State_ctor_Struct* Scaleform_Render_State_ctor(Scaleform_Render_State_ctor_Struct* self, void* i, void* data)
 {
-    void* r10 = a3;
-    void* r9 = a2;
-    self->unk00 = a2;
-    self->unk08 = a3;
-    if (a2 != nullptr) {
-        void** vtable = *reinterpret_cast<void***>(a2);
+    void* r10 = data;
+    void* r9 = i;
+    self->unk00 = i;
+    self->unk08 = data;
+    if (i != nullptr) {
+        void** vtable = *reinterpret_cast<void***>(i);
         typedef void (*VFunc)(void*, void*, void*);
         VFunc func = reinterpret_cast<VFunc>(vtable[1]);
         func(r9, r10, nullptr);
@@ -188,20 +188,20 @@ void** Scaleform_Render_StateData_Interface_Value_scalar_deleting_dtor(void** ap
 
 // @f4 0x142326490
 namespace ns_Scaleform_Render_MaskNodeState_Interface_AddRef {
-void Scaleform_Render_MaskNodeState_Interface_AddRef(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void Scaleform_Render_MaskNodeState_Interface_AddRef(uint64_t self, uint64_t data, uint64_t b)
 {
-    if (!(static_cast<uint32_t>(arg3) == 1)) {
-        *reinterpret_cast<uint64_t*>(arg2 + 0x8) = (*reinterpret_cast<const uint64_t*>(arg2 + 0x8) + 1);
+    if (!(static_cast<uint32_t>(b) == 1)) {
+        *reinterpret_cast<uint64_t*>(data + 0x8) = (*reinterpret_cast<const uint64_t*>(data + 0x8) + 1);
     }
 }
 }   // namespace ns_Scaleform_Render_MaskNodeState_Interface_AddRef
 
 // @f4 0x1423264a0
 namespace ns_Scaleform_Render_OrigScale9ParentState_Interface_AddRef {
-void Scaleform_Render_OrigScale9ParentState_Interface_AddRef(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void Scaleform_Render_OrigScale9ParentState_Interface_AddRef(uint64_t self, uint64_t data, uint64_t b)
 {
-    if (!(static_cast<uint32_t>(arg3) == 1)) {
-        *reinterpret_cast<uint64_t*>(arg2 + 0x8) = (*reinterpret_cast<const uint64_t*>(arg2 + 0x8) + 1);
+    if (!(static_cast<uint32_t>(b) == 1)) {
+        *reinterpret_cast<uint64_t*>(data + 0x8) = (*reinterpret_cast<const uint64_t*>(data + 0x8) + 1);
     }
 }
 }   // namespace ns_Scaleform_Render_OrigScale9ParentState_Interface_AddRef

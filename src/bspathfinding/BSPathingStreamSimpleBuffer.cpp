@@ -404,10 +404,10 @@ struct vc0 {
 };
 
 
-void BSPathingStreamSimpleBufferRead_DoReadNumericID_bool(__int64 a0)
+void BSPathingStreamSimpleBufferRead_DoReadNumericID_bool(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s12();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s12();
     return;
 }
 }   // namespace ns_BSPathingStreamSimpleBufferRead_DoReadNumericID_bool

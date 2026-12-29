@@ -81,7 +81,7 @@ extern uint64_t security_cookie;
 bool Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_ColorTransform(uint8_t *, uint8_t *);
 uint64_t Scaleform_Render_DICommand_ColorTransform_ctor_DrawableImage(uint8_t *, uint8_t *, uint8_t *, uint8_t *);
 
-void Scaleform_Render_DrawableImage_ColorTransform(uint8_t *self,uint8_t *a1,uint8_t *a2)
+void Scaleform_Render_DrawableImage_ColorTransform(uint8_t *self,uint8_t *rect,uint8_t *cxform)
 {
     int64_t v1;
     bool v2;
@@ -92,7 +92,7 @@ void Scaleform_Render_DrawableImage_ColorTransform(uint8_t *self,uint8_t *a1,uin
     uint64_t s18;
 
     s18 = security_cookie ^ (uint64_t)buf_88;
-    this_00 = (uint8_t *) Scaleform_Render_DICommand_ColorTransform_ctor_DrawableImage((uint8_t *)&m_s68.f0,self,a1,a2);
+    this_00 = (uint8_t *) Scaleform_Render_DICommand_ColorTransform_ctor_DrawableImage((uint8_t *)&m_s68.f0,self,rect,cxform);
     if ((*(int64_t *)(self + 0xb0) != 0) && (v1 = *(int64_t *)(*(int64_t *)(self + 0xb0) + 0x148), v1 != 0)) {
         *(uint8_t *)(v1 + 0x93) = 1;
     }

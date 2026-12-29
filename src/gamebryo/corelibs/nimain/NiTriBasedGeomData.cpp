@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include "NiObject.h"
 #include "shared/DispatchObject.h"
+#include "fields/NiTriBasedGeomData.h"
 
 // @f4 0x141bdafe0
 namespace ns_NiTriBasedGeomData_LoadBinary {
@@ -108,15 +109,15 @@ void Record::NiTriBasedGeomData_SaveBinary(File* file)
 namespace ns_NiTriBasedGeomData_IsEqual {
 extern uint64_t NiGeometryData_IsEqual(void);
 
-uint8_t NiTriBasedGeomData_IsEqual(int64_t argument1,int64_t argument2)
+uint8_t NiTriBasedGeomData_IsEqual(int64_t self,int64_t pkObject)
 {
-  uint64_t value1;
+  uint64_t equal;
 
-  value1 = NiGeometryData_IsEqual();
-  if ((char)value1 == '\0') {
-    return (uint8_t)(value1);
+  equal = NiGeometryData_IsEqual();
+  if ((char)equal == '\0') {
+    return (uint8_t)(equal);
   }
-  return (*(short *)(argument1 + 0x70) == *(short *)(argument2 + 0x70));
+  return (*(short *)&((fields::NiTriBasedGeomData *)self)->m_usTriangles == *(short *)(pkObject + 0x70));
 }
 }   // namespace ns_NiTriBasedGeomData_IsEqual
 

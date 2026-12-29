@@ -92,21 +92,21 @@ float PackageSchedule_GetPackageStartTime(PackageSchedule_GetPackageStartTime_St
 
 // @f4 0x140728f30
 namespace ns_PackageSchedule_Copy {
-void PackageSchedule_Copy(uint64_t arg1, uint64_t arg2)
+void PackageSchedule_Copy(uint64_t self, uint64_t apCopy)
 {
-    if (!(arg2 == 0)) {
-        const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg2 + 0x1);
-        *reinterpret_cast<uint8_t*>(arg1 + 0x1) = static_cast<uint8_t>(static_cast<uint32_t>(value1));
-        const uint8_t value3 = *reinterpret_cast<const uint8_t*>(arg2);
-        *reinterpret_cast<uint8_t*>(arg1) = static_cast<uint8_t>(static_cast<uint32_t>(value3));
-        const uint8_t value5 = *reinterpret_cast<const uint8_t*>(arg2 + 0x2);
-        *reinterpret_cast<uint8_t*>(arg1 + 0x2) = static_cast<uint8_t>(static_cast<uint32_t>(value5));
-        const uint8_t value7 = *reinterpret_cast<const uint8_t*>(arg2 + 0x3);
-        *reinterpret_cast<uint8_t*>(arg1 + 0x3) = static_cast<uint8_t>(static_cast<uint32_t>(value7));
-        const uint8_t value9 = *reinterpret_cast<const uint8_t*>(arg2 + 0x4);
-        *reinterpret_cast<uint8_t*>(arg1 + 0x4) = static_cast<uint8_t>(static_cast<uint32_t>(value9));
-        const uint32_t value11 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
-        *reinterpret_cast<uint32_t*>(arg1 + 0x8) = value11;
+    if (!(apCopy == 0)) {
+        const uint8_t value1 = *reinterpret_cast<const uint8_t*>(apCopy + 0x1);
+        *reinterpret_cast<uint8_t*>(self + 0x1) = static_cast<uint8_t>(static_cast<uint32_t>(value1));
+        const uint8_t value3 = *reinterpret_cast<const uint8_t*>(apCopy);
+        *reinterpret_cast<uint8_t*>(self) = static_cast<uint8_t>(static_cast<uint32_t>(value3));
+        const uint8_t value5 = *reinterpret_cast<const uint8_t*>(apCopy + 0x2);
+        *reinterpret_cast<uint8_t*>(self + 0x2) = static_cast<uint8_t>(static_cast<uint32_t>(value5));
+        const uint8_t value7 = *reinterpret_cast<const uint8_t*>(apCopy + 0x3);
+        *reinterpret_cast<uint8_t*>(self + 0x3) = static_cast<uint8_t>(static_cast<uint32_t>(value7));
+        const uint8_t value9 = *reinterpret_cast<const uint8_t*>(apCopy + 0x4);
+        *reinterpret_cast<uint8_t*>(self + 0x4) = static_cast<uint8_t>(static_cast<uint32_t>(value9));
+        const uint32_t value11 = *reinterpret_cast<const uint32_t*>(apCopy + 0x8);
+        *reinterpret_cast<uint32_t*>(self + 0x8) = value11;
     }
 }
 }   // namespace ns_PackageSchedule_Copy
@@ -147,9 +147,9 @@ namespace ns_PackageSchedule_GetDayOfWeekName {
 extern unsigned char str_Any[];
 extern unsigned char DayOfWeekNames[];
 
-uint64_t PackageSchedule_GetDayOfWeekName(uint64_t arg1)
+uint64_t PackageSchedule_GetDayOfWeekName(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x1);
     if (!(static_cast<uint8_t>(static_cast<uint32_t>(value1)) > 10)) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(DayOfWeekNames) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int8_t>(static_cast<uint8_t>(static_cast<uint32_t>(value1))))) * 8));
         return value2;
@@ -163,9 +163,9 @@ namespace ns_PackageSchedule_GetMonthName {
 extern unsigned char str_Any[];
 extern unsigned char MonthNames[];
 
-uint64_t PackageSchedule_GetMonthName(uint64_t arg1)
+uint64_t PackageSchedule_GetMonthName(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self);
     if (!(static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint64_t>(static_cast<uint32_t>(value1)) - 0x1)) > 15)) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(MonthNames) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int8_t>(static_cast<uint8_t>(static_cast<uint32_t>(value1))))) * 8));
         return value2;

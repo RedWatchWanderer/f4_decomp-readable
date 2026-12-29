@@ -1,6 +1,7 @@
 // Functions of Scaleform/render/Render_TreeCacheNode in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <string.h>
+#include "stddef.h"
 
 // @f4 0x142360430
 namespace ns_Scaleform_Render_TreeCacheNode_CalcViewMatrix_Matrix3x4 {
@@ -744,12 +745,8 @@ public:
 
 class TreeNode {
 public:
-#ifdef __clang__
     struct NodeVptr { virtual ~NodeVptr(); };
     class NodeData : public NodeVptr {
-#else
-    class NodeData {
-#endif
     public:
         virtual ~NodeData();
 
@@ -774,10 +771,8 @@ public:
         }
     };
 
-#ifdef __clang__
     static_assert(offsetof(NodeData, Flags) == 0xa, "node flags");
     static_assert(offsetof(NodeData, States) == 0x40, "state bag");
-#endif
     const NodeData* GetDisplayData() const;
 
 private:
@@ -835,12 +830,8 @@ struct CacheNodeLink {
     TreeCacheNode* Next;
 };
 
-#ifdef __clang__
 struct CacheVptr { virtual ~CacheVptr(); };
 class TreeCacheNode : public CacheVptr, public CacheNodeLink {
-#else
-class TreeCacheNode : public CacheNodeLink {
-#endif
 public:
     virtual ~TreeCacheNode();
     virtual void HandleChanges(unsigned changes);
@@ -1718,7 +1709,6 @@ private:
     void CopyViewProj(const TransformArgs& copy)
     ;
 };
-#ifdef __clang__
 // Keep the list links at +8 and avoid padding from empty base classes.
 struct CacheNodeVptr { virtual ~CacheNodeVptr(); };
 class TreeCacheNode : public CacheNodeVptr
@@ -1726,12 +1716,6 @@ class TreeCacheNode : public CacheNodeVptr
 public:
     TreeCacheNode* pPrev;
     TreeCacheNode* pNext;
-#else
-class TreeCacheNode : public ListNode<TreeCacheNode>,
-                      public NewOverrideBase<StatRender_TreeCache_Mem>
-{
-public:
-#endif
     TreeCacheRoot*          pRoot;
     TreeNode*               pNode;
     Renderer2DImpl*         pRenderer2D;
@@ -1775,10 +1759,8 @@ public:
     virtual void    propagate3DFlag(unsigned parent3D);
     virtual void    UpdateBundlePattern(unsigned flags);
 };
-#ifdef __clang__
 static_assert(offsetof(TreeCacheNode, pNode) == 0x20, "node offset");
 static_assert(offsetof(TreeCacheNode, UpdateFlags) == 0x4c, "flags offset");
-#endif
 class TreeCacheContainer : public TreeCacheNode
 {
 public:

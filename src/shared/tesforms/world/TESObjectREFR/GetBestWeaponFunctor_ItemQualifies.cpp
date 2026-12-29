@@ -438,16 +438,16 @@ bool GetBestWeaponFunctor::ItemQualifies(const BGSObjectInstance& arObject) cons
     {
         if (!npc->pFormRace->QCanUseWeaponType(
                 static_cast<WEAPON_TYPE>(static_cast<const TESObjectWEAP*>(arObject.pObject)->WeaponData.eType)))
-            goto disqualified;
+            return false;
     }
 
     if (eCombatWeaponType != COMBAT_WEAPON_NONE &&
         static_cast<const TESObjectWEAP*>(arObject.pObject)->GetCombatWeaponType(
             static_cast<const TESObjectWEAP::InstanceData*>(arObject.spInstanceData.pPtr)) != eCombatWeaponType)
-        goto disqualified;
+        return false;
 
     if (eWeaponType != WEAPON_NONE && static_cast<const TESObjectWEAP*>(arObject.pObject)->WeaponData.eType != eWeaponType)
-        goto disqualified;
+        return false;
 
     if (ammo)
     {
@@ -459,19 +459,18 @@ bool GetBestWeaponFunctor::ItemQualifies(const BGSObjectInstance& arObject) cons
         else
         {
             if (!npc)
-                goto disqualified;
+                return false;
 
             hasAmmo = npc->HasObject(ammo);
         }
 
         if (!hasAmmo)
-            goto disqualified;
+            return false;
     }
 
     // Q14: Keep the actor qualification and the cast for the call as separate expressions.
     if (pUser && ActorFromForm(pUser) && Actor_CanUseWeapon(ActorFromForm(pUser), weapon, true))
         return true;
 
-disqualified:
     return false;
 }

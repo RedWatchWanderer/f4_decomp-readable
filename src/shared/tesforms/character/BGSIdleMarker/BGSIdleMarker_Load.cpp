@@ -80,7 +80,7 @@ public:
     virtual void vf00d();
     virtual void vf00e();
     virtual void vf00f();
-    virtual void vf010();
+    virtual void InitializeDataComponent();
     virtual void vf011();
     virtual void vf012();
     virtual void vf013();
@@ -88,7 +88,7 @@ public:
     virtual void vf015();
     virtual void vf016();
     virtual void vf017();
-    virtual void vf018();
+    virtual void ClearDataComponent();
     virtual void vf019();
     virtual void vf01a();
     virtual void vf01b();
@@ -96,7 +96,7 @@ public:
     virtual void vf01d();
     virtual void vf01e();
     virtual void vf01f();
-    virtual void vf020();
+    virtual void InitComponent();
     virtual void vf021();
     virtual void vf022();
     virtual void vf023();
@@ -120,7 +120,7 @@ public:
     virtual void vf035();
     virtual void vf036();
     virtual void vf037();
-    virtual void vf038();
+    virtual void InitializeData();
     virtual void vf039();
     virtual void vf03a();
     virtual bool SetFormEditorID(const char* editorID);

@@ -117,15 +117,15 @@ namespace Movement
 struct IMovementState
 {
     virtual ~IMovementState();
-    virtual void Unk08() const;
-    virtual void Unk10() const;
-    virtual void Unk18() const;
-    virtual void Unk20() const;
-    virtual void Unk28() const;
-    virtual void Unk30() const;
-    virtual void Unk38() const;
-    virtual void Unk40() const;
-    virtual void Unk48() const;
+    virtual void DoGetNumericID() const;
+    virtual void DoGetPathingLocation() const;
+    virtual void DoGetLocation() const;
+    virtual void DoGetEulerAngles() const;
+    virtual void DoGetMovementSpeed() const;
+    virtual void DoGetAnimationSpeed() const;
+    virtual void DoGetCurrentSpeed() const;
+    virtual void DoGetRotationSpeed() const;
+    virtual void DoGetMovementRotation() const;
     virtual void GetMaxSpeeds(Movement::MaxSpeeds& arSpeeds) const;
     float DenormalizeSpeed(float afSpeed) const;
     float GetMaxSpeed() const;
@@ -245,8 +245,8 @@ public:
     uint64_t unk2d8;
     uint64_t unk2e0;
     uint64_t unk2e8;
-    uint64_t unk2f0;
-    uint64_t unk2f8;
+    uint64_t pEditorLocForm;
+    uint64_t pEditorLocation;
     AIProcess* pCurrentProcess;   // 0x300
 };
 
@@ -258,8 +258,8 @@ public:
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pExtra;
+    uint64_t m_pkParent;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
@@ -354,7 +354,7 @@ class BSPathingNode
 public:
     BSPathingLocation Location;
     NiPoint3 Tangent;
-    float unk3c;
+    float Tangent_y;
     uint64_t unk40;
 };
 
@@ -467,7 +467,7 @@ public:
     }
 
     float fTargetAngle;
-    float unk04;
+    float TargetPoint_y;
     float unk08;
     float fTargetAngleTolerance;
     BSPathingLocation Location;
@@ -541,7 +541,7 @@ public:
     uint64_t unk108;
     uint64_t unk110;
     uint64_t unk118;
-    uint64_t unk120;
+    uint64_t OptionalStartArray_pBuffer;
     uint64_t unk128;
     uint64_t unk130;
     uint64_t unk138;

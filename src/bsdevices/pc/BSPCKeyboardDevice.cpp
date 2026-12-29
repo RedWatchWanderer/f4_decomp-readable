@@ -15,10 +15,10 @@ struct vc0 {
 };
 
 
-void BSPCKeyboardDevice_Initialize(__int64 a0)
+void BSPCKeyboardDevice_Initialize(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s5();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s5();
     return;
 }
 }   // namespace ns_BSPCKeyboardDevice_Initialize

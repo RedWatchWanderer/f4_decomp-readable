@@ -1,5 +1,6 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleCtlr in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "fields/NiPSysEmitter.h"
 
 // @f4 0x141c71130
 namespace ns_NiPSysEmitterPlanarAngleCtlr_CreateClone {
@@ -186,11 +187,11 @@ struct Host {
 
 extern "C" bool NiPSysModifierCtlr_InterpTargetIsCorrectType(Host* self, Arg2* arg2);
 
-bool NiPSysEmitterPlanarAngleCtlr_InterpTargetIsCorrectType(Host* self, Arg2* arg2) {
-    if (!NiPSysModifierCtlr_InterpTargetIsCorrectType(self, arg2)) {
+bool NiPSysEmitterPlanarAngleCtlr_InterpTargetIsCorrectType(Host* self, Arg2* pkTarget) {
+    if (!NiPSysModifierCtlr_InterpTargetIsCorrectType(self, pkTarget)) {
         return false;
     }
-    for (Node* n = arg2->head; n; ) {
+    for (Node* n = pkTarget->head; n; ) {
         Item** pItem = &n->item;
         n = n->next;
         Item* item = *pItem;
@@ -336,9 +337,9 @@ const NiRTTI* NiPSysEmitterPlanarAngleCtlr::GetRTTI() const
 namespace ns_NiPSysEmitter_SetPlanarAngle {
 // movss dword ptr [rcx + 0x44], xmm1. // src: reasoned name
 
-void NiPSysEmitter_SetPlanarAngle(void* self, float a1)
+void NiPSysEmitter_SetPlanarAngle(void* self, float fPlanarAngle)
 {
-    *(float*)((char*)self + 0x44) = a1;
+    ((fields::NiPSysEmitter *)self)->m_fPlanarAngle = fPlanarAngle;
 }
 }   // namespace ns_NiPSysEmitter_SetPlanarAngle
 

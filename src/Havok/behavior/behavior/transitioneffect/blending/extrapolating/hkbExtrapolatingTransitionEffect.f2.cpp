@@ -1,6 +1,7 @@
 // Functions of Havok/behavior/behavior/transitioneffect/blending/extrapolating/hkbExtrapolatingTransitionEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "fields/hkbExtrapolatingTransitionEffect.h"
 
 // @f4 0x141ed5770
 namespace ns_hkbExtrapolatingTransitionEffect_getChildren {
@@ -185,10 +186,10 @@ bool hkbExtrapolatingTransitionEffect::isSyncable(hkbBehaviorGraph& behaviorGrap
 
 // @f4 0x141ed6c60
 namespace ns_hkbExtrapolatingTransitionEffect_hasToGeneratorBeenActivatedInThisFrame {
-uint8_t hkbExtrapolatingTransitionEffect_hasToGeneratorBeenActivatedInThisFrame(int64_t argument1)
+uint8_t hkbExtrapolatingTransitionEffect_hasToGeneratorBeenActivatedInThisFrame(int64_t self)
 {
-  if (((*(float *)(argument1 + 0x134) == 0.0) || (*(int *)(argument1 + 0x288) == 0)) &&
-     (*(char *)(argument1 + 0x2a4) == '\0')) {
+  if (((((fields::hkbExtrapolatingTransitionEffect *)self)->m_timeInTransition == 0.0) || (((fields::hkbExtrapolatingTransitionEffect *)self)->m_additivePose_m_size == 0)) &&
+     (((fields::hkbExtrapolatingTransitionEffect *)self)->m_isFromGeneratorActive_m_bool == '\0')) {
     return 1;
   }
   return 0;
@@ -197,10 +198,10 @@ uint8_t hkbExtrapolatingTransitionEffect_hasToGeneratorBeenActivatedInThisFrame(
 
 // @f4 0x141ed6c90
 namespace ns_hkbExtrapolatingTransitionEffect_useFromGeneratorToSyncOnly {
-uint8_t hkbExtrapolatingTransitionEffect_useFromGeneratorToSyncOnly(int64_t argument1)
+uint8_t hkbExtrapolatingTransitionEffect_useFromGeneratorToSyncOnly(int64_t self)
 {
-  if (((*(char *)(argument1 + 0x2a4) == '\0') && (*(float *)(argument1 + 0x134) != 0.0)) &&
-     (*(int *)(argument1 + 0x288) != 0)) {
+  if (((((fields::hkbExtrapolatingTransitionEffect *)self)->m_isFromGeneratorActive_m_bool == '\0') && (((fields::hkbExtrapolatingTransitionEffect *)self)->m_timeInTransition != 0.0)) &&
+     (((fields::hkbExtrapolatingTransitionEffect *)self)->m_additivePose_m_size != 0)) {
     return 0;
   }
   return 1;

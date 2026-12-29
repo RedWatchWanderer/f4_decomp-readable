@@ -12,13 +12,9 @@ void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool a
 void ContainerObject_Copy(void* item, void* sourceItem);
 extern "C" void* RTDynamicCast(void* object, long unused, void* fromType, void* toType, long flags);
 
-#ifdef __clang__
 // Clang treats (size_t, void*) as standard placement new and writes
 // directly into the manager. Use a distinct allocator argument type.
 typedef uint64_t* HeapArg;
-#else
-typedef void* HeapArg;
-#endif
 inline void* operator new[](size_t size, HeapArg heap)
 {
     if (MemoryManager_Instance_uiinitFence != 2)

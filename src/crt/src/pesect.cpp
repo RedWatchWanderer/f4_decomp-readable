@@ -35,19 +35,19 @@ extern "C" uint64_t _FindPESection(void *, uint64_t);
 
 uint32_t IsNonwritableInCurrentImage(uint8_t *argument1)
 {
-  int value1;
-  uint64_t value2;
+  int validateImageBase;
+  uint64_t pESection;
 
   __try {
-    value1 = _ValidateImageBase((void *)(lambda_1472f570_operator_call_helper));
-    if (value1 == 0) {
+    validateImageBase = _ValidateImageBase((void *)(lambda_1472f570_operator_call_helper));
+    if (validateImageBase == 0) {
       return 0;
     }
-    value2 = _FindPESection((void *)(lambda_1472f570_operator_call_helper), (uint64_t)(argument1 - lambda_1472f570_operator_call_helper));
-    if (value2 == 0) {
+    pESection = _FindPESection((void *)(lambda_1472f570_operator_call_helper), (uint64_t)(argument1 - lambda_1472f570_operator_call_helper));
+    if (pESection == 0) {
       return 0;
     }
-    uint32_t flags = *(uint32_t *)(value2 + 0x24);
+    uint32_t flags = *(uint32_t *)(pESection + 0x24);
     return (flags & 0x80000000) == 0;
   } __except (GetExceptionCode() == STATUS_ACCESS_VIOLATION) {
     return 0;

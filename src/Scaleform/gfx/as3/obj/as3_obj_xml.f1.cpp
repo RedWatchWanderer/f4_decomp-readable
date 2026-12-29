@@ -18,34 +18,34 @@ void Scaleform_GFx_ASString_Append_char(uint8_t*, uint8_t*, uint64_t);
 void Scaleform_GFx_ASStringNode_ReleaseNode(uint8_t*);
 void Scaleform_Formatter_dtor(uint8_t*);
 
-void Scaleform_GFx_AS3_Instances_FunctionBase_toStringProto(uint8_t* a0, uint8_t* a1, uint8_t* a2, uint8_t* a3, uint32_t a4, uint8_t* a5)
+void Scaleform_GFx_AS3_Instances_FunctionBase_toStringProto(uint8_t* ti, uint8_t* vm, uint8_t* _this, uint8_t* result, uint32_t argc, uint8_t* argv)
 {
     uint64_t l88;
     uint8_t l78[96];
     uint64_t v0;
     uint64_t t0;
     uint64_t t1;
-    uint8_t* r2;
+    uint8_t* createConstStringNode;
     uint32_t t3;
     uint64_t t4;
     uint64_t t5;
     uint64_t t6;
-    uint8_t* r7;
+    uint8_t* createConstStringNode2;
     uint32_t t8;
     uint64_t t9;
     uint64_t t10;
     uint64_t t11;
-    uint8_t* r12;
+    uint8_t* createConstStringNode3;
     uint32_t t13;
     uint64_t t14;
-    if (((*(uint32_t*)(a2) & 0x1f) != 0xe)) {
-        if (((*(uint32_t*)(a2) & 0x1f) == 5)) {
-            Scaleform_LongFormatter_ctor_ulong(((uint8_t*)l78), *(uint32_t*)(a2 + 0x10));
-            t0 = *(uint64_t*)(a1 + 0x10);
+    if (((*(uint32_t*)(_this) & 0x1f) != 0xe)) {
+        if (((*(uint32_t*)(_this) & 0x1f) == 5)) {
+            Scaleform_LongFormatter_ctor_ulong(((uint8_t*)l78), *(uint32_t*)(_this + 0x10));
+            t0 = *(uint64_t*)(vm + 0x10);
             t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x208);
-            r2 = Scaleform_GFx_ASStringManager_CreateConstStringNode((uint8_t*)t1, str_object_Function, (uint64_t)0x11, 0);
-            l88 = (uint64_t)r2;
-            *(uint32_t*)(r2 + 0x18) = (*(uint32_t*)(r2 + 0x18) + 1);
+            createConstStringNode = Scaleform_GFx_ASStringManager_CreateConstStringNode((uint8_t*)t1, str_object_Function, (uint64_t)0x11, 0);
+            l88 = (uint64_t)createConstStringNode;
+            *(uint32_t*)(createConstStringNode + 0x18) = (*(uint32_t*)(createConstStringNode + 0x18) + 1);
             *(uint32_t*)((uint8_t*)l78 + 0x30) = ((*(uint32_t*)((uint8_t*)l78 + 0x30) & 0xfffffff0u) | 0x10);
             ((void (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)l78) + 0x18))(((uint8_t*)l78));
             v0 = 0xffffffffffffffffull;
@@ -54,7 +54,7 @@ void Scaleform_GFx_AS3_Instances_FunctionBase_toStringProto(uint8_t* a0, uint8_t
             } while ((*(uint8_t*)(((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)l78 + 0x28) + v0)) != (uint8_t)0x0));
             Scaleform_GFx_ASString_Append_char((uint8_t*)&l88, (uint8_t*)*(uint64_t*)((uint8_t*)l78 + 0x28), v0);
             Scaleform_GFx_ASString_Append_char((uint8_t*)&l88, str_empty_35, (uint64_t)1);
-            Scaleform_GFx_AS3_Value_Assign_ASString(a3, (uint8_t*)&l88);
+            Scaleform_GFx_AS3_Value_Assign_ASString(result, (uint8_t*)&l88);
             t3 = *(uint32_t*)((uint8_t*)(uint8_t*)l88 + 0x18);
             t4 = l88;
             *(uint32_t*)((uint8_t*)(uint8_t*)t4 + 0x18) = (t3 - 1);
@@ -64,12 +64,12 @@ void Scaleform_GFx_AS3_Instances_FunctionBase_toStringProto(uint8_t* a0, uint8_t
             *(uint64_t*)((uint8_t*)l78 + 0x18) = (uint64_t)Scaleform_String_InitStruct_vftable;
             Scaleform_Formatter_dtor(((uint8_t*)l78));
         } else {
-            t5 = *(uint64_t*)(a1 + 0x10);
+            t5 = *(uint64_t*)(vm + 0x10);
             t6 = *(uint64_t*)((uint8_t*)(uint8_t*)t5 + 0x208);
-            r7 = Scaleform_GFx_ASStringManager_CreateConstStringNode((uint8_t*)t6, str_function_Function, (uint64_t)0x16, 0);
-            l88 = (uint64_t)r7;
-            *(uint32_t*)(r7 + 0x18) = (*(uint32_t*)(r7 + 0x18) + 1);
-            Scaleform_GFx_AS3_Value_Assign_ASString(a3, (uint8_t*)&l88);
+            createConstStringNode2 = Scaleform_GFx_ASStringManager_CreateConstStringNode((uint8_t*)t6, str_function_Function, (uint64_t)0x16, 0);
+            l88 = (uint64_t)createConstStringNode2;
+            *(uint32_t*)(createConstStringNode2 + 0x18) = (*(uint32_t*)(createConstStringNode2 + 0x18) + 1);
+            Scaleform_GFx_AS3_Value_Assign_ASString(result, (uint8_t*)&l88);
             t8 = *(uint32_t*)((uint8_t*)(uint8_t*)l88 + 0x18);
             t9 = l88;
             *(uint32_t*)((uint8_t*)(uint8_t*)t9 + 0x18) = (t8 - 1);
@@ -78,12 +78,12 @@ void Scaleform_GFx_AS3_Instances_FunctionBase_toStringProto(uint8_t* a0, uint8_t
             }
         }
     } else {
-        t10 = *(uint64_t*)(a1 + 0x10);
+        t10 = *(uint64_t*)(vm + 0x10);
         t11 = *(uint64_t*)((uint8_t*)(uint8_t*)t10 + 0x208);
-        r12 = Scaleform_GFx_ASStringManager_CreateConstStringNode((uint8_t*)t11, str_function_Function, (uint64_t)0x16, 0);
-        l88 = (uint64_t)r12;
-        *(uint32_t*)(r12 + 0x18) = (*(uint32_t*)(r12 + 0x18) + 1);
-        Scaleform_GFx_AS3_Value_Assign_ASString(a3, (uint8_t*)&l88);
+        createConstStringNode3 = Scaleform_GFx_ASStringManager_CreateConstStringNode((uint8_t*)t11, str_function_Function, (uint64_t)0x16, 0);
+        l88 = (uint64_t)createConstStringNode3;
+        *(uint32_t*)(createConstStringNode3 + 0x18) = (*(uint32_t*)(createConstStringNode3 + 0x18) + 1);
+        Scaleform_GFx_AS3_Value_Assign_ASString(result, (uint8_t*)&l88);
         t13 = *(uint32_t*)((uint8_t*)(uint8_t*)l88 + 0x18);
         t14 = l88;
         *(uint32_t*)((uint8_t*)(uint8_t*)t14 + 0x18) = (t13 - 1);
@@ -1704,14 +1704,14 @@ uint8_t* Scaleform_GFx_AS3_InstanceTraits_Function_GetFunctionName(uint8_t* self
     uint64_t t0;
     uint64_t t1;
     uint64_t t2;
-    uint8_t* r3;
+    uint8_t* createConstStringNode;
     Scaleform_LongFormatter_ctor_ulong(((uint8_t*)l78), *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(a2 + 0x10) + 0x28) + 0xf0));
     t0 = *(uint64_t*)(self + 0x80);
     t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x10);
     t2 = *(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x208);
-    r3 = Scaleform_GFx_ASStringManager_CreateConstStringNode((uint8_t*)t2, str_Function, (uint64_t)9, 0);
-    *(uint64_t*)(a1) = (uint64_t)r3;
-    *(uint32_t*)(r3 + 0x18) = (*(uint32_t*)(r3 + 0x18) + 1);
+    createConstStringNode = Scaleform_GFx_ASStringManager_CreateConstStringNode((uint8_t*)t2, str_Function, (uint64_t)9, 0);
+    *(uint64_t*)(a1) = (uint64_t)createConstStringNode;
+    *(uint32_t*)(createConstStringNode + 0x18) = (*(uint32_t*)(createConstStringNode + 0x18) + 1);
     *(uint32_t*)((uint8_t*)l78 + 0x30) = ((*(uint32_t*)((uint8_t*)l78 + 0x30) & 0xfffffff0u) | 0x10);
     ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)l78) + 0x18))(((uint8_t*)l78));
     v0 = 0xffffffffffffffffull;
@@ -1911,14 +1911,14 @@ uint8_t* Scaleform_GFx_AS3_InstanceTraits_Thunk_GetThunkName(uint8_t* self, uint
     uint64_t t0;
     uint64_t t1;
     uint64_t t2;
-    uint8_t* r3;
+    uint8_t* createConstStringNode;
     Scaleform_LongFormatter_ctor_ulong(((uint8_t*)l78), *(uint32_t*)(a2 + 0x10));
     t0 = *(uint64_t*)(self + 0x80);
     t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x10);
     t2 = *(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x208);
-    r3 = Scaleform_GFx_ASStringManager_CreateConstStringNode((uint8_t*)t2, str_Function, (uint64_t)9, 0);
-    *(uint64_t*)(a1) = (uint64_t)r3;
-    *(uint32_t*)(r3 + 0x18) = (*(uint32_t*)(r3 + 0x18) + 1);
+    createConstStringNode = Scaleform_GFx_ASStringManager_CreateConstStringNode((uint8_t*)t2, str_Function, (uint64_t)9, 0);
+    *(uint64_t*)(a1) = (uint64_t)createConstStringNode;
+    *(uint32_t*)(createConstStringNode + 0x18) = (*(uint32_t*)(createConstStringNode + 0x18) + 1);
     *(uint32_t*)((uint8_t*)l78 + 0x30) = ((*(uint32_t*)((uint8_t*)l78 + 0x30) & 0xfffffff0u) | 0x10);
     ((void (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)l78) + 0x18))(((uint8_t*)l78));
     v0 = 0xffffffffffffffffull;
@@ -1950,14 +1950,14 @@ uint8_t* Scaleform_GFx_AS3_InstanceTraits_ThunkFunction_GetThunkName(uint8_t* se
     uint64_t t0;
     uint64_t t1;
     uint64_t t2;
-    uint8_t* r3;
+    uint8_t* createConstStringNode;
     Scaleform_LongFormatter_ctor_ulong(((uint8_t*)l78), *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(a2 + 0x10) + 0x48));
     t0 = *(uint64_t*)(self + 0x80);
     t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x10);
     t2 = *(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x208);
-    r3 = Scaleform_GFx_ASStringManager_CreateConstStringNode((uint8_t*)t2, str_Function, (uint64_t)9, 0);
-    *(uint64_t*)(a1) = (uint64_t)r3;
-    *(uint32_t*)(r3 + 0x18) = (*(uint32_t*)(r3 + 0x18) + 1);
+    createConstStringNode = Scaleform_GFx_ASStringManager_CreateConstStringNode((uint8_t*)t2, str_Function, (uint64_t)9, 0);
+    *(uint64_t*)(a1) = (uint64_t)createConstStringNode;
+    *(uint32_t*)(createConstStringNode + 0x18) = (*(uint32_t*)(createConstStringNode + 0x18) + 1);
     *(uint32_t*)((uint8_t*)l78 + 0x30) = ((*(uint32_t*)((uint8_t*)l78 + 0x30) & 0xfffffff0u) | 0x10);
     ((void (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)l78) + 0x18))(((uint8_t*)l78));
     v0 = 0xffffffffffffffffull;

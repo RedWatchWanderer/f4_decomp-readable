@@ -33,7 +33,7 @@ public:
     uint8_t v[64];
 };
 
-uint8_t * TESTopic_CreateDialogueItem(uint8_t *self,uint8_t *a1,uint8_t *a2, uint8_t *a3,uint8_t *a4, uint8_t *a5)
+uint8_t * TESTopic_CreateDialogueItem(uint8_t *self,uint8_t *apSpeaker,uint8_t *apTarget, uint8_t *apInfo,uint8_t *apPreviousTopic, uint8_t *apConversationList)
 {
     bool v2;
     uint8_t *this_00;
@@ -41,7 +41,7 @@ uint8_t * TESTopic_CreateDialogueItem(uint8_t *self,uint8_t *a1,uint8_t *a2, uin
 
     DialogueItem o_s48;
     v3 = (uint8_t *)0x0;
-    v2 = TESTopic_InitDialogueItem(self,o_s48.v,a1,a2,a3,a4,a5);
+    v2 = TESTopic_InitDialogueItem(self,o_s48.v,apSpeaker,apTarget,apInfo,apPreviousTopic,apConversationList);
     if (v2) {
         v2 = MemoryManager_Instance_uiinitFence != 2;
         MemoryContextScope ctx0(0x6c);

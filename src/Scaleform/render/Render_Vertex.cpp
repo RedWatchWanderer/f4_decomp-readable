@@ -370,18 +370,18 @@ namespace ns_Scaleform_Render_ConvertVertices_Buffered_uchar {
 // Scaleform_Render_ConvertVertices_Buffered_uchar: 125 bytes.
 extern "C" void Scaleform_Render_ConvertVertices(void* a, uint64_t b, void* c, void* d, uint32_t e, void* f);
 
-uint32_t Scaleform_Render_ConvertVertices_Buffered_uchar(uint32_t* p1, uint64_t* p2, uint32_t* p3, void* p4, uint64_t stack1, uint32_t* p6, void* p7)
+uint32_t Scaleform_Render_ConvertVertices_Buffered_uchar(uint32_t* sourceFormat, uint64_t* psource, uint32_t* destFormat, void* pdest, uint64_t stack1, uint32_t* count, void* pargumentData)
 {
-    uint32_t ebp = *p3;
+    uint32_t ebp = *destFormat;
     uint32_t quotient = (uint32_t)(stack1 / ebp);
     uint32_t esi = quotient;
-    if (esi > *p6)
-        esi = *p6;
-    Scaleform_Render_ConvertVertices((void*)p1, *p2, (void*)p3, p4, esi, p7);
-    uint32_t eax = *p1;
+    if (esi > *count)
+        esi = *count;
+    Scaleform_Render_ConvertVertices((void*)sourceFormat, *psource, (void*)destFormat, pdest, esi, pargumentData);
+    uint32_t eax = *sourceFormat;
     eax *= esi;
-    *p2 += eax;
-    *p6 -= esi;
+    *psource += eax;
+    *count -= esi;
     esi *= ebp;
     return esi;
 }

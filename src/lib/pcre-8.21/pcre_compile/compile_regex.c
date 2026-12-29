@@ -786,7 +786,7 @@ else {
 mcbuffer[0] = class_lastchar;
 mclength = 1;
 }
-goto ONE_CHAR;
+break;
 }
 if (firstbyte == REQ_UNSET) firstbyte = REQ_NONE;
 zerofirstbyte = firstbyte;
@@ -815,16 +815,15 @@ code += 32; break;
 case CHAR_LEFT_CURLY_BRACKET: if (!is_quantifier) goto NORMAL_CHAR;
 ptr = read_repeat_counts(ptr+1, &repeat_min, &repeat_max, errorcodeptr);
 if (*errorcodeptr != 0) goto FAILED;
-goto REPEAT;
+break;
 case CHAR_ASTERISK: repeat_min = 0;
 repeat_max = -1;
-goto REPEAT;
+break;
 case CHAR_PLUS: repeat_min = 1;
 repeat_max = -1;
-goto REPEAT;
+break;
 case CHAR_QUESTION_MARK: repeat_min = 0;
 repeat_max = 1;
-REPEAT:
 if (previous == NULL) {
 *errorcodeptr = ERR9;
 goto FAILED;
@@ -877,7 +876,7 @@ check_auto_possessive(previous, utf8, ptr + 1, options, cd)) {
 repeat_type = 0;
 possessive_quantifier = TRUE;
 }
-goto OUTPUT_SINGLE_REPEAT;
+break;
 } else if (*previous == OP_NOT || *previous == OP_NOTI) {
 op_type = ((*previous == OP_NOT)? OP_NOTSTAR : OP_NOTSTARI) - OP_STAR;
 c = previous[1];
@@ -887,7 +886,7 @@ check_auto_possessive(previous, utf8, ptr + 1, options, cd)) {
 repeat_type = 0;
 possessive_quantifier = TRUE;
 }
-goto OUTPUT_SINGLE_REPEAT;
+break;
 } else if (*previous < OP_EODN) {
 uschar *oldcode;
 int prop_type, prop_value;
@@ -899,14 +898,13 @@ check_auto_possessive(previous, utf8, ptr + 1, options, cd)) {
 repeat_type = 0;
 possessive_quantifier = TRUE;
 }
-OUTPUT_SINGLE_REPEAT:
 if (*previous == OP_PROP || *previous == OP_NOTPROP) {
 prop_type = previous[1];
 prop_value = previous[2];
 } else prop_type = prop_value = -1;
 oldcode = code;
 code = previous;
-if (repeat_max == 0) goto END_REPEAT;
+if (repeat_max == 0) break;
 repeat_type += op_type;
 if (repeat_min == 0) {
 if (repeat_max == -1) *code++ = OP_STAR + repeat_type;
@@ -920,7 +918,7 @@ if (repeat_max == -1)
 *code++ = OP_PLUS + repeat_type;
 else {
 code = oldcode;
-if (repeat_max == 1) goto END_REPEAT;
+if (repeat_max == 1) break;
 *code++ = OP_UPTO + repeat_type;
 PUT2INC(code, 0, repeat_max - 1);
 }
@@ -970,7 +968,7 @@ code += c & 7;
 *previous == OP_REFI) {
 if (repeat_max == 0) {
 code = previous;
-goto END_REPEAT;
+break;
 }
 if (repeat_min == 0 && repeat_max == -1)
 *code++ = OP_CRSTAR + repeat_type;
@@ -990,9 +988,9 @@ int len = (int)(code - previous);
 uschar *bralink = NULL;
 uschar *brazeroptr = NULL;
 if (*previous == OP_COND && previous[LINK_SIZE+1] == OP_DEF)
-goto END_REPEAT;
+break;
 if (*previous < OP_ONCE) {
-if (repeat_min > 0) goto END_REPEAT;
+if (repeat_min > 0) break;
 if (repeat_max < 0 || repeat_max > 1) repeat_max = 1;
 }
 if (repeat_min == 0) {
@@ -1003,7 +1001,7 @@ memmove(previous+1, previous, len);
 code++;
 if (repeat_max == 0) {
 *previous++ = OP_SKIPZERO;
-goto END_REPEAT;
+break;
 }
 brazeroptr = previous;
 *previous++ = OP_BRAZERO + repeat_type;
@@ -1147,7 +1145,7 @@ if (repeat_min < 2) possessive_quantifier = FALSE;
 } else *ketcode = OP_KETRMAX + repeat_type;
 }
 }
-} else if (*previous == OP_FAIL) goto END_REPEAT;
+} else if (*previous == OP_FAIL) break;
 else {
 *errorcodeptr = ERR11;
 goto FAILED;
@@ -1195,7 +1193,6 @@ PUTINC(code, 0, len);
 PUT(tempcode, 1, len); break;
 }
 }
-END_REPEAT:
 previous = NULL;
 cd->req_varyopt |= reqvary; break;
 case CHAR_LEFT_PARENTHESIS: newoptions = options;
@@ -1528,7 +1525,7 @@ find_parens(cd, name, namelen,
 goto FAILED;
 }
 }
-if (is_recurse) goto HANDLE_RECURSION;
+if (is_recurse) break;
 else goto HANDLE_REFERENCE;
 case CHAR_R: ptr++;
 case CHAR_MINUS: case CHAR_PLUS:
@@ -1572,7 +1569,6 @@ goto FAILED;
 }
 recno += cd->bracount;
 }
-HANDLE_RECURSION:
 previous = code;
 called = cd->start_code;
 if (lengthptr == NULL) {
@@ -1815,7 +1811,7 @@ else {
 mcbuffer[0] = c;
 mclength = 1;
 }
-goto ONE_CHAR;
+break;
 default: NORMAL_CHAR:
 mclength = 1;
 mcbuffer[0] = c;
@@ -1823,7 +1819,6 @@ if (utf8 && c >= 0xc0) {
 while ((ptr[1] & 0xc0) == 0x80)
 mcbuffer[mclength++] = *(++ptr);
 }
-ONE_CHAR:
 previous = code;
 *code++ = ((options & PCRE_CASELESS) != 0)? OP_CHARI : OP_CHAR;
 for (c = 0; c < mclength; c++) *code++ = mcbuffer[c];

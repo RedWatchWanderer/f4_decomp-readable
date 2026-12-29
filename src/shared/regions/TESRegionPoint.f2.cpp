@@ -56,55 +56,55 @@ bool Point2::TESRegionPoint_Collide(const Point2* other, uint32_t radius) const
 namespace ns_TESRegionPoint_LineSegmentsIntersect {
 
 // Returns whether segment p1-p2 intersects segment p3-p4 (collinear segments count as intersecting).
-bool TESRegionPoint_LineSegmentsIntersect(const NiPoint2* p1, const NiPoint2* p2, const NiPoint2* p3, const NiPoint2* p4)
+bool TESRegionPoint_LineSegmentsIntersect(const NiPoint2* apP1, const NiPoint2* apP2, const NiPoint2* apR1, const NiPoint2* apR2)
 {
-    if (!p1 || !p2 || !p3 || !p4) {
+    if (!apP1 || !apP2 || !apR1 || !apR2) {
         return false;
     }
 
     float low;
     float high;
 
-    float ax = p2->x - p1->x;
-    float bx = p3->x - p4->x;
+    float ax = apP2->x - apP1->x;
+    float bx = apR1->x - apR2->x;
     if (ax < 0) {
-        low = p2->x;
-        high = p1->x;
+        low = apP2->x;
+        high = apP1->x;
     } else {
-        high = p2->x;
-        low = p1->x;
+        high = apP2->x;
+        low = apP1->x;
     }
     if (bx > 0) {
-        if (high < p4->x || p3->x < low) {
+        if (high < apR2->x || apR1->x < low) {
             return false;
         }
     } else {
-        if (high < p3->x || p4->x < low) {
+        if (high < apR1->x || apR2->x < low) {
             return false;
         }
     }
 
-    float ay = p2->y - p1->y;
-    float by = p3->y - p4->y;
+    float ay = apP2->y - apP1->y;
+    float by = apR1->y - apR2->y;
     if (ay < 0) {
-        low = p2->y;
-        high = p1->y;
+        low = apP2->y;
+        high = apP1->y;
     } else {
-        high = p2->y;
-        low = p1->y;
+        high = apP2->y;
+        low = apP1->y;
     }
     if (by > 0) {
-        if (high < p4->y || p3->y < low) {
+        if (high < apR2->y || apR1->y < low) {
             return false;
         }
     } else {
-        if (high < p3->y || p4->y < low) {
+        if (high < apR1->y || apR2->y < low) {
             return false;
         }
     }
 
-    float cx = p1->x - p3->x;
-    float cy = p1->y - p3->y;
+    float cx = apP1->x - apR1->x;
+    float cy = apP1->y - apR1->y;
     float f = ay * bx - ax * by;
     float e = ax * cy - ay * cx;
     float d = by * cx - bx * cy;

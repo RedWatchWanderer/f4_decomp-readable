@@ -20,7 +20,7 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-uint64_t Main_lambda_18b5f3b7_operator_call(uint64_t a1,uint8_t *a2)
+uint64_t Main_lambda_18b5f3b7_operator_call(uint64_t self,uint8_t *arFilename)
 {
     uint8_t *_Dst;
     uint8_t *v2;
@@ -29,7 +29,7 @@ uint64_t Main_lambda_18b5f3b7_operator_call(uint64_t a1,uint8_t *a2)
     char s228 [272];
     uint8_t s118[272];
 
-    v4 = ((char *)(((::BSFixedString *)(a2))->QString()));
+    v4 = ((char *)(((::BSFixedString *)(arFilename))->QString()));
     strcpy_s(s228,0x104,v4);
     v4 = ::BSstristr(s228, (char const *)(".ESP"));
     if (((v4 == (char *)0x0) && (v4 = ::BSstristr(s228, (char const *)(".ESL")), v4 == (char *)0x0)) && (v4 = ::BSstristr(s228, (char const *)(".ESM")), v4 == (char *)0x0)) {

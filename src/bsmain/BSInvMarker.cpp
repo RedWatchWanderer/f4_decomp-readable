@@ -242,11 +242,11 @@ struct InvMarkerData
 
 void NiExtraData_CopyMembers(void) throw();
 
-void BSInvMarker_CopyMembers(int64_t a1, int64_t a2)
+void BSInvMarker_CopyMembers(int64_t self, int64_t pDest)
 {
     NiExtraData_CopyMembers();
-    InvMarkerData data = *(InvMarkerData*)((uint8_t*)a1 + 0x18);
-    *(InvMarkerData*)((uint8_t*)a2 + 0x18) = data;
+    InvMarkerData data = *(InvMarkerData*)((uint8_t*)self + 0x18);
+    *(InvMarkerData*)((uint8_t*)pDest + 0x18) = data;
 }
 }   // namespace ns_BSInvMarker_CopyMembers
 

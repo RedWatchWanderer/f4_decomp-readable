@@ -135,9 +135,9 @@ Result BSDFLightShaderSamplers_GetString(uint64_t arg1)
 #else
 typedef unsigned int Result;
 #endif
-Result BSDFLightShaderSamplers_GetString(uint64_t arg1)
+Result BSDFLightShaderSamplers_GetString(uint64_t auiIndex)
 {
-    switch (static_cast<uint32_t>(arg1)) {
+    switch (static_cast<uint32_t>(auiIndex)) {
     case 0: {
         return static_cast<Result>(reinterpret_cast<uintptr_t>(str_DiffuseAlbedoSpecPowSampler));
     }

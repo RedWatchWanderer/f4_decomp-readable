@@ -5,6 +5,7 @@
 #include "shared/GameObject.h"
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
+#include "fields/hkParserBuffer.h"
 
 // @f4 0x1419eb9e0
 namespace ns_hkXmlLexAnalyzer_ctor {
@@ -839,16 +840,16 @@ Object* hkXmlLexAnalyzer_scalar_deleting_dtor(Object* self, int flags)
 namespace ns_hkParserBuffer_getChar {
 extern void hkParserBuffer_read(uint64_t, uint64_t);
 
-char hkParserBuffer_getChar(int64_t argument1)
+char hkParserBuffer_getChar(int64_t self)
 {
-  char value1;
+  char pos;
 
-  value1 = **(char **)(argument1 + 0x18);
-  if (value1 == '\0') {
-    hkParserBuffer_read((uint64_t)(argument1), (uint64_t)(0x100));
-    value1 = **(char **)(argument1 + 0x18);
+  pos = **(char * *)&((fields::hkParserBuffer *)self)->m_pos;
+  if (pos == '\0') {
+    hkParserBuffer_read((uint64_t)(self), (uint64_t)(0x100));
+    pos = **(char * *)&((fields::hkParserBuffer *)self)->m_pos;
   }
-  return value1;
+  return pos;
 }
 }   // namespace ns_hkParserBuffer_getChar
 

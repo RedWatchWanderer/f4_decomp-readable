@@ -29,7 +29,7 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-void ExtraDataList_AddRoomLinkedPortalRef(uint8_t *self,int *a2)
+void ExtraDataList_AddRoomLinkedPortalRef(uint8_t *self,int *ahRef)
 {
     int v2;
     int *v3;
@@ -38,7 +38,7 @@ void ExtraDataList_AddRoomLinkedPortalRef(uint8_t *self,int *a2)
 
     v2 = BSUntypedPointerHandle_21_5_hNull;
     MemoryContextScope ctx0(0x5e);
-    if (*a2 != v2) {
+    if (*ahRef != v2) {
         v3 = (int *)GetOrCreateRoomRefData();
     }
     else {
@@ -47,7 +47,7 @@ void ExtraDataList_AddRoomLinkedPortalRef(uint8_t *self,int *a2)
         v3 = *(int **)(v4 + 0x18);
     }
     if (v3 != (int *)0x0) {
-        v2 = *a2;
+        v2 = *ahRef;
         v5 = v3;
         do {
             if (*v5 == v2) goto LAB;
@@ -69,7 +69,7 @@ void ExtraDataList_AddRoomLinkedPortalRef(uint8_t *self,int *a2)
                 }
                 *(uint64_t *)(v5 + 2) = *(uint64_t *)(v3 + 2);
                 *(int **)(v3 + 2) = v5;
-                *v3 = *a2;
+                *v3 = *ahRef;
             }
             else {
                 *v3 = v2;

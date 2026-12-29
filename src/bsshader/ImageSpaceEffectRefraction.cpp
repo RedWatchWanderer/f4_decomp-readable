@@ -1,5 +1,6 @@
 // Functions of bsshader/ImageSpaceEffectRefraction in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "fields/ImageSpaceEffectRefraction.h"
 
 // @f4 0x1428d0320
 namespace ns_ImageSpaceEffectRefraction_ctor {
@@ -95,8 +96,8 @@ void ImageSpaceEffectRefraction_dtor(Object* apThis)
 	}
 	apThis->p30->p0 = 0;
 	}
-	unsigned __int64 r1 = ImageSpaceTexture_GetTexture(&apThis->kb0);
-	if (r1)
+	unsigned __int64 kb02 = ImageSpaceTexture_GetTexture(&apThis->kb0);
+	if (kb02)
 	{
 	ImageSpaceTexture_ClearTexture(&apThis->kb0);
 	}
@@ -113,29 +114,29 @@ extern uint8_t ImageSpaceEffectRefraction_bClearedNormalsTexture;
 extern uint8_t ImageSpaceEffectRefraction_bActive;
 void ImageSpaceEffect_SetTexture(uint8_t*, int32_t, uint8_t*, int32_t);
 
-void ImageSpaceEffectRefraction_Render(uint8_t* self, uint8_t* a1, uint8_t* a2)
+void ImageSpaceEffectRefraction_Render(uint8_t* self, uint8_t* apGeometry, uint8_t* apParam)
 {
     uint64_t v0;
     uint64_t t0;
     uint64_t r1;
     uint64_t t2;
     uint64_t t3;
-    if ((*(uint8_t*)(self + 0x9) != (uint8_t)0x0)) {
+    if ((*(uint8_t *)&((fields::ImageSpaceEffectRefraction *)self)->bParamsChanged != (uint8_t)0x0)) {
         t0 = *(uint64_t*)(self);
-        r1 = ((uint64_t (*)(uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x48))(self, a2);
-        *(uint8_t*)(self + 0x9) = (uint8_t)r1;
+        r1 = ((uint64_t (*)(uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x48))(self, apParam);
+        *(uint8_t *)&((fields::ImageSpaceEffectRefraction *)self)->bParamsChanged = (uint8_t)r1;
     }
-    if ((*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x18)) != (uint64_t)0)) {
-        v0 = (*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x18)) + 0xfffffffffffffee8ull);
+    if ((*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectRefraction *)self)->pEffectList_m_pBase) != (uint64_t)0)) {
+        v0 = (*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectRefraction *)self)->pEffectList_m_pBase) + 0xfffffffffffffee8ull);
     } else {
         v0 = 0;
     }
-    t2 = *(uint64_t*)(self + 0x30);
+    t2 = *(uint64_t *)&((fields::ImageSpaceEffectRefraction *)self)->pEffectParamList_m_pBase;
     t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t2);
-    ImageSpaceEffect_SetTexture((uint8_t*)(v0 + (uint64_t)0x118), 0, (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x48)), 0);
-    ImageSpaceEffect_SetTexture((uint8_t*)(v0 + (uint64_t)0x118), 1, (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x48) + 0x8), 1);
+    ImageSpaceEffect_SetTexture((uint8_t*)(v0 + (uint64_t)0x118), 0, (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectRefraction *)self)->pTextures_m_pBase), 0);
+    ImageSpaceEffect_SetTexture((uint8_t*)(v0 + (uint64_t)0x118), 1, (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectRefraction *)self)->pTextures_m_pBase + 0x8), 1);
     ImageSpaceEffect_SetTexture((uint8_t*)(v0 + (uint64_t)0x118), (int32_t)(0 + 2), (self + 0xb0), 0);
-    ((void (*)(uint64_t, uint8_t*, uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)(v0 + (uint64_t)0x118)) + 0x8))((v0 + (uint64_t)0x118), a1, t3);
+    ((void (*)(uint64_t, uint8_t*, uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)(v0 + (uint64_t)0x118)) + 0x8))((v0 + (uint64_t)0x118), apGeometry, t3);
     ImageSpaceEffect_SetTexture((uint8_t*)(v0 + (uint64_t)0x118), 0, 0, 0);
     ImageSpaceEffect_SetTexture((uint8_t*)(v0 + (uint64_t)0x118), (int32_t)(0 + 1), 0, 0);
     ImageSpaceEffect_SetTexture((uint8_t*)(v0 + (uint64_t)0x118), (int32_t)(0 + 2), 0, 0);

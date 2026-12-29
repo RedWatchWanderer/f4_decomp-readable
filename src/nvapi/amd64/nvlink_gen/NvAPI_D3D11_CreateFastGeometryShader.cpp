@@ -13,7 +13,7 @@ extern fn_api nvapi_vtbl_419;
 
 extern "C" int ValidateModuleHandle(int);
 
-int NvAPI_D3D11_CreateFastGeometryShader(uint64_t a1, uint64_t a2, uint64_t a3, uint64_t a4, uint64_t a5)
+int NvAPI_D3D11_CreateFastGeometryShader(uint64_t pDevice, uint64_t pShaderBytecode, uint64_t BytecodeLength, uint64_t pClassLinkage, uint64_t ppGeometryShader)
 {
   fn_api cast;
   void* callStart;
@@ -39,7 +39,7 @@ int NvAPI_D3D11_CreateFastGeometryShader(uint64_t a1, uint64_t a2, uint64_t a3, 
   if (g_nvapi_callStart != 0) {
     g_nvapi_callStart(0x525d43be, &callStart);
   }
-  retCode = cast(a1, a2, a3, a4, a5);
+  retCode = cast(pDevice, pShaderBytecode, BytecodeLength, pClassLinkage, ppGeometryShader);
   if (g_nvapi_callReturn != 0) {
     g_nvapi_callReturn(0x525d43be, callStart, retCode);
   }

@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysInitialRotSpeedVarCtlr in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "shared/DispatchObject.h"
+#include "fields/NiPSysRotationModifier.h"
 
 // @f4 0x141c74a50
 namespace ns_NiPSysInitialRotSpeedVarCtlr_CreateClone {
@@ -178,11 +179,11 @@ struct Host {
 
 extern "C" bool NiPSysModifierCtlr_InterpTargetIsCorrectType(Host* self, Arg2* arg2);
 
-bool NiPSysInitialRotSpeedVarCtlr_InterpTargetIsCorrectType(Host* self, Arg2* arg2) {
-    if (!NiPSysModifierCtlr_InterpTargetIsCorrectType(self, arg2)) {
+bool NiPSysInitialRotSpeedVarCtlr_InterpTargetIsCorrectType(Host* self, Arg2* pkTarget) {
+    if (!NiPSysModifierCtlr_InterpTargetIsCorrectType(self, pkTarget)) {
         return false;
     }
-    for (Node* n = arg2->head; n; ) {
+    for (Node* n = pkTarget->head; n; ) {
         Item** pItem = &n->item;
         n = n->next;
         Item* item = *pItem;
@@ -326,9 +327,9 @@ const NiRTTI* NiPSysInitialRotSpeedVarCtlr::GetRTTI() const
 namespace ns_NiPSysRotationModifier_SetInitialRotSpeedVar {
 // movss dword ptr [rcx + 0x34], xmm1. // src: reasoned name
 
-void NiPSysRotationModifier_SetInitialRotSpeedVar(void* self, float a1)
+void NiPSysRotationModifier_SetInitialRotSpeedVar(void* self, float fInitialRotSpeedVar)
 {
-    *(float*)((char*)self + 0x34) = a1;
+    ((fields::NiPSysRotationModifier *)self)->m_fInitialRotSpeedVar = fInitialRotSpeedVar;
 }
 }   // namespace ns_NiPSysRotationModifier_SetInitialRotSpeedVar
 

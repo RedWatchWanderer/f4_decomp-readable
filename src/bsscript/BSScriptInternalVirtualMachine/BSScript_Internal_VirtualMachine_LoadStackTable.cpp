@@ -475,11 +475,7 @@ private:
                     {
                         typename ValueType::PointerTargetType* pPtr = pEntry->QValue().pPtr;
                         pEntry->pNext = 0;
-#ifdef __clang__
                         ValueType::PolicyType::Release(pPtr);
-#else
-                        typename ValueType::PolicyType::Release(pPtr);
-#endif
                     }
                 }
                 ++pEntry;

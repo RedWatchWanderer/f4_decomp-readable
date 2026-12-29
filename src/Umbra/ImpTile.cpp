@@ -61,10 +61,10 @@ struct Arg1
 
 Arg1* Umbra_ImpTile_getBSPTriangles(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->u40;
+	unsigned int u402 = apThis->u40;
 	apArg1->p0 = apThis;
 	apArg1->uc = 8;
-	apArg1->u8 = v0;
+	apArg1->u8 = u402;
 	apArg1->u10 = 0xffffffff;
 	return apArg1;
 }

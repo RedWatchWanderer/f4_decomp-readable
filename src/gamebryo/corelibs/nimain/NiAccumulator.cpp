@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "NiObject.h"
+#include "fields/NiAccumulator.h"
 
 // @f4 0x141bda5b0
 namespace ns_NiAccumulator_CopyMembers {
@@ -107,7 +108,7 @@ void NiAccumulator_StartAccumulating(UnkObject* self, void* value) {
 namespace ns_NiAccumulator_FinishAccumulating {
 void NiAccumulator_FinishAccumulating(void* rcx)
 {
-    *(void**)((char*)rcx + 0x10) = nullptr;
+    *(void* *)&((fields::NiAccumulator *)rcx)->m_pkCamera = nullptr;
 }
 }   // namespace ns_NiAccumulator_FinishAccumulating
 

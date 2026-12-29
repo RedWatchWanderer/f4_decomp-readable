@@ -13,6 +13,8 @@
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "fields/CombatBehaviorThread.h"
+#include "fields/CombatBehaviorTreeNode.h"
 
 // @f4 0x1410bef60
 namespace ns_CombatBehavior_lambda_3917b636_operator_call {
@@ -176,7 +178,7 @@ void CombatBehaviorThread_Descend_CombatBehaviorTreeNode(int64_t a1,uint64_t a2)
 uint64_t MemoryManager_Allocate(uint64_t, int, int, int);
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 
-int64_t CombatBehavior_CreateChildThread(uint64_t a1,uint32_t a2,char a3)
+int64_t CombatBehavior_CreateChildThread(uint64_t self,uint32_t auiChildIndex,char abAddThread)
 {
   int64_t l1;
   int64_t l2;
@@ -193,9 +195,9 @@ int64_t CombatBehavior_CreateChildThread(uint64_t a1,uint32_t a2,char a3)
   }
   l1 = *(int64_t *)(*(int64_t *)(int64_t *) ((int64_t)&CombatBehaviorController_pCurrentThread) + 0x138);
   *(uint32_t *)(l2 + 0x148) = 0;
-  CombatBehaviorThread_Descend_CombatBehaviorTreeNode(l2,*(uint64_t *)(*(int64_t *)(l1 + 0x18) + (uint64_t)a2 * 8));
+  CombatBehaviorThread_Descend_CombatBehaviorTreeNode(l2,*(uint64_t *)(*(int64_t *)(l1 + 0x18) + (uint64_t)auiChildIndex * 8));
   *(int64_t *)(l2 + 0x140) = l1;
-  if (a3 != '\0') {
+  if (abAddThread != '\0') {
     CombatBehaviorController_AddThread(*(uint64_t *)(l2 + 0x158),l2);
   }
   return l2;
@@ -208,18 +210,18 @@ extern __declspec(thread) int64_t CombatBehaviorController_pCurrentThread;
 void CombatBehaviorThread_Descend_CombatBehaviorTreeNode(uint64_t, uint64_t);
 void CombatBehaviorController_AddThread(uint64_t, uint64_t);
 
-void CombatBehavior_StartChildThread(uint64_t argument1,int64_t argument2,uint32_t argument3,char argument4)
+void CombatBehavior_StartChildThread(uint64_t self,int64_t apThread,uint32_t auiChildIndex,char abAddThread)
 
 {
   int64_t value1;
   value1 = *(int64_t *)
            (CombatBehaviorController_pCurrentThread + 0x138);
-  *(uint32_t *)(argument2 + 0x148) = 0;
-  CombatBehaviorThread_Descend_CombatBehaviorTreeNode((uint64_t)(argument2),(uint64_t)(*(uint64_t *)(*(int64_t *)(value1 + 0x18) + (uint64_t)argument3 * 8)))
+  *(uint32_t *)&((fields::CombatBehaviorThread *)apThread)->eStatus = 0;
+  CombatBehaviorThread_Descend_CombatBehaviorTreeNode((uint64_t)(apThread),(uint64_t)(*(uint64_t *)(*(int64_t *)(value1 + 0x18) + (uint64_t)auiChildIndex * 8)))
   ;
-  *(int64_t *)(argument2 + 0x140) = value1;
-  if (argument4 != '\0') {
-    CombatBehaviorController_AddThread((uint64_t)(*(uint64_t *)(argument2 + 0x158)),(uint64_t)(argument2));
+  *(int64_t *)&((fields::CombatBehaviorThread *)apThread)->pPreviousNode = value1;
+  if (abAddThread != '\0') {
+    CombatBehaviorController_AddThread((uint64_t)(*(uint64_t *)&((fields::CombatBehaviorThread *)apThread)->pController),(uint64_t)(apThread));
   }
   return;
 }
@@ -243,7 +245,7 @@ bool CombatBehaviorNode_Validate(Self* self)
 namespace ns_CombatBehaviorBranch_Validate {
 // CombatBehaviorBranch_Validate: true if the dword at 0x20 of self equals 1.
 // src: reasoned â€” cmp immediate + sete bool test (Q4).
-bool CombatBehaviorBranch_Validate(void* self) { return *(int*)((char*)self + 0x20) == 1; }
+bool CombatBehaviorBranch_Validate(void* self) { return *(int *)&((fields::CombatBehaviorTreeNode *)self)->uiChildCount == 1; }
 }   // namespace ns_CombatBehaviorBranch_Validate
 
 // @f4 0x1410bf220
@@ -251,7 +253,7 @@ namespace ns_CombatBehaviorAction_Validate {
 // src: reasoned - negated dword field test at 0x20
 bool CombatBehaviorAction_Validate(void* self)
 {
-    return !(*(int*)((char*)self + 0x20));
+    return !(*(int *)&((fields::CombatBehaviorTreeNode *)self)->uiChildCount);
 }
 }   // namespace ns_CombatBehaviorAction_Validate
 

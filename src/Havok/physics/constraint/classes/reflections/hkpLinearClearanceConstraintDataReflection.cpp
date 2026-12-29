@@ -29,12 +29,12 @@ extern uint8_t hkpLinearClearanceConstraintData_vftable[];
 extern void hkpConstraintData_ctor(void);
 extern void hkpLinearClearanceConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag(uint64_t, uint64_t);
 
-void finishLoadedObjecthkpLinearClearanceConstraintData(uint64_t *argument1,uint32_t argument2)
+void finishLoadedObjecthkpLinearClearanceConstraintData(uint64_t *p,uint32_t finishing)
 {
-  if (argument1 != (uint64_t *)0x0) {
+  if (p != (uint64_t *)0x0) {
     hkpConstraintData_ctor();
-    *argument1 = reinterpret_cast<uint64_t>(hkpLinearClearanceConstraintData_vftable);
-    hkpLinearClearanceConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag((uint64_t)(argument1 + 4), (uint64_t)(argument2));
+    *p = reinterpret_cast<uint64_t>(hkpLinearClearanceConstraintData_vftable);
+    hkpLinearClearanceConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag((uint64_t)(p + 4), (uint64_t)(finishing));
   }
   return;
 }

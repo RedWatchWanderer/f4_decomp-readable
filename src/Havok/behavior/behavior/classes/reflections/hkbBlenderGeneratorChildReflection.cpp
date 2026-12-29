@@ -11,13 +11,13 @@ namespace ns_finishLoadedObjecthkbBlenderGeneratorChild {
 
 extern uint8_t hkbBlenderGeneratorChild_vftable[];
 
-void finishLoadedObjecthkbBlenderGeneratorChild(uint64_t *argument1)
+void finishLoadedObjecthkbBlenderGeneratorChild(uint64_t *p)
 {
-  if (argument1 != (uint64_t *)0x0) {
-    *(uint32_t *)((int64_t)argument1 + 0x24) = 0x80000000;
-    argument1[3] = 0;
-    *(uint32_t *)(argument1 + 4) = 0;
-    *argument1 = reinterpret_cast<uint64_t>(hkbBlenderGeneratorChild_vftable);
+  if (p != (uint64_t *)0x0) {
+    *(uint32_t *)((int64_t)p + 0x24) = 0x80000000;
+    p[3] = 0;
+    *(uint32_t *)(p + 4) = 0;
+    *p = reinterpret_cast<uint64_t>(hkbBlenderGeneratorChild_vftable);
   }
   return;
 }

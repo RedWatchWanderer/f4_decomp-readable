@@ -222,8 +222,8 @@ unsigned __int64 BSSystemFile_DoWriteAsync(Object*, unsigned __int64, unsigned _
 
 void BSSystemFile_WriteAsync(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
 {
-	unsigned __int64 r0 = BSSystemFile_DoWriteAsync(apThis, auiArg1, auiArg2, auiArg3, auiArg4);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 doWriteAsync = BSSystemFile_DoWriteAsync(apThis, auiArg1, auiArg2, auiArg3, auiArg4);
+	unsigned __int64 v0 = doWriteAsync;
 	apThis->u0 = apThis->u0 & 0x80000000;
 	apThis->u0 = apThis->u0 | (unsigned int)v0;
 }

@@ -15,7 +15,7 @@ public:
 	virtual void Unk05();
 	virtual void Unk06();
 	virtual void Unk07();
-	virtual void Unk08();
+	virtual void Size();
 	virtual void Unk09();
 	virtual void Unk0A();
 	virtual void Unk0B();

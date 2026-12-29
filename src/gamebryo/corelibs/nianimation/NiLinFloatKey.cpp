@@ -125,12 +125,12 @@ void NiLinFloatKey_DeleteArray(void* apArg1)
 namespace ns_NiLinFloatKey_Interpolate {
 float NiInterpScalar_Linear(uint64_t, float, float);
 
-float NiLinFloatKey_Interpolate(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+float NiLinFloatKey_Interpolate(uint64_t fTime, uint64_t pKey0, uint64_t pKey1, uint64_t pResult)
 {
-    const float value1 = *reinterpret_cast<const float*>(arg3 + 0x4);
-    const float value2 = *reinterpret_cast<const float*>(arg2 + 0x4);
-    const float callResult1 = NiInterpScalar_Linear(arg1, value2, value1);
-    *reinterpret_cast<float*>(arg4) = callResult1;
+    const float value1 = *reinterpret_cast<const float*>(pKey1 + 0x4);
+    const float value2 = *reinterpret_cast<const float*>(pKey0 + 0x4);
+    const float callResult1 = NiInterpScalar_Linear(fTime, value2, value1);
+    *reinterpret_cast<float*>(pResult) = callResult1;
     return callResult1;
 }
 }   // namespace ns_NiLinFloatKey_Interpolate

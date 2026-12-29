@@ -6,17 +6,17 @@
 namespace ns_hkPackfileHeader_getSectionHeader {
 // src: PC_PDB_2019 0x1417f4bf0 (declaration types; members are read and written at byte offsets)
 
-uint8_t* hkPackfileHeader_getSectionHeader(uint8_t* self, uint8_t* a1, int32_t a2)
+uint8_t* hkPackfileHeader_getSectionHeader(uint8_t* self, uint8_t* packfileData, int32_t i)
 {
     uint32_t v0;
     uint32_t v1;
     uint32_t v2;
-    if ((*(uint32_t*)(a1 + 0x14) == 0)) {
+    if ((*(uint32_t*)(packfileData + 0x14) == 0)) {
         return (uint8_t*)0;
     } else {
-        if (((int32_t)*(uint32_t*)(a1 + 0xc) > 9)) {
-            if (((int32_t)*(uint32_t*)(a1 + 0xc) <= 0xb)) {
-                v0 = (uint32_t)*(uint16_t*)(a1 + 0x3e);
+        if (((int32_t)*(uint32_t*)(packfileData + 0xc) > 9)) {
+            if (((int32_t)*(uint32_t*)(packfileData + 0xc) <= 0xb)) {
+                v0 = (uint32_t)*(uint16_t*)(packfileData + 0x3e);
             } else {
                 v0 = 0;
             }
@@ -24,12 +24,12 @@ uint8_t* hkPackfileHeader_getSectionHeader(uint8_t* self, uint8_t* a1, int32_t a
         } else {
             v1 = 0;
         }
-        if (((int32_t)*(uint32_t*)(a1 + 0xc) <= 0xa)) {
+        if (((int32_t)*(uint32_t*)(packfileData + 0xc) <= 0xa)) {
             v2 = 0x30;
         } else {
-            v2 = ((*(uint32_t*)(a1 + 0xc) == 0xb) ? 0x40 : 0);
+            v2 = ((*(uint32_t*)(packfileData + 0xc) == 0xb) ? 0x40 : 0);
         }
-        return (uint8_t*)((((uint64_t)(int64_t)((int32_t)v2 * a2) + (uint64_t)0x40) + (uint64_t)a1) + (uint64_t)(int64_t)(int32_t)v1);
+        return (uint8_t*)((((uint64_t)(int64_t)((int32_t)v2 * i) + (uint64_t)0x40) + (uint64_t)packfileData) + (uint64_t)(int64_t)(int32_t)v1);
     }
 }
 }   // namespace ns_hkPackfileHeader_getSectionHeader

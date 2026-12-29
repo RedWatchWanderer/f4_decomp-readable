@@ -57,9 +57,9 @@ bool HolderStub::AbsorbEffect_lambda_3763db3e_operator_call(void **item)
 namespace ns_AbsorbEffect_lambda_3917b636_ctor {
 // mov eax, dword ptr [rdx]. // src: reasoned name
 
-void* AbsorbEffect_lambda_3917b636_ctor(void* self, void* a2, void* a3, void* a4)
+void* AbsorbEffect_lambda_3917b636_ctor(void* self, void* _AeNewPriority, void* a3, void* a4)
 {
-    *(int*)((char*)self + 0) = *(int*)((char*)a2 + 0);
+    *(int*)((char*)self + 0) = *(int*)((char*)_AeNewPriority + 0);
     return self;
 }
 }   // namespace ns_AbsorbEffect_lambda_3917b636_ctor

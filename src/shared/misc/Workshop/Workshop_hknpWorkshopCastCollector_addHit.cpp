@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "ActorValue.h"
 #include "TESObjectREFR.h"
+#include "stddef.h"
 
 struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {
 };
@@ -115,11 +116,9 @@ public:
 
 // src: PC_PDB_2019 0x1402519d0
 void hknpWorkshopCastCollector::addHit(const hknpCollisionResult &hit) {
-#if defined(__clang__) && defined(_WIN32)
-  static_assert(__builtin_offsetof(hknpClosestHitCollector, m_hit) == 0x20, "hit");
-  static_assert(__builtin_offsetof(hknpWorkshopCastCollector, pPhysicsWorld) == 0x90, "world");
-  static_assert(__builtin_offsetof(hknpWorkshopCastCollector, IgnoreFrustumCheck) == 0xae, "frustum");
-#endif
+  static_assert(offsetof(hknpClosestHitCollector, m_hit) == 0x20, "hit");
+  static_assert(offsetof(hknpWorkshopCastCollector, pPhysicsWorld) == 0x90, "world");
+  static_assert(offsetof(hknpWorkshopCastCollector, IgnoreFrustumCheck) == 0xae, "frustum");
   // Q14: Scale each coordinate before the visibility check and pass the point by value.
   NiPoint3 kHitLocation;
   kHitLocation.x = hit.m_position.getComponent(0).getReal() * fHk2BSScaleSC_Workshop;

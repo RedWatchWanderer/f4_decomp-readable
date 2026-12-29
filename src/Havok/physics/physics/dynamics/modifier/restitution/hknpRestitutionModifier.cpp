@@ -13,7 +13,7 @@ extern __m128 g_vectorfConstants_2_m128_f32_0;
 
 void* hknpManifoldCollisionCache_allocateProperty(void* allocator, uint32_t count, uint32_t size, uint32_t alignment);
 
-void hknpRestitutionModifier_manifoldCreatedCallback(void* arg0, void* arg1, void* arg2, void* arg3, void* arg4, void** holder)
+void hknpRestitutionModifier_manifoldCreatedCallback(void* self, void* tl, void* sharedData, void* cdBodyA, void* cdBodyB, void** holder)
 {
     void** slot = holder;
     void* alloc = *slot;

@@ -21,7 +21,7 @@ struct __declspec(align(16)) CallFrame
     int nvapiModuleId;
 };
 
-int NvAPI_D3D9_PathVerticesNV(int arg1, void* arg2)
+int NvAPI_D3D9_PathVerticesNV(int path, void* vertices)
 {
     CallFrame frame;
     frame.nvapiModuleId = 0;
@@ -53,7 +53,7 @@ int NvAPI_D3D9_PathVerticesNV(int arg1, void* arg2)
     if (g_nvapi_callStart != 0)
         g_nvapi_callStart(0xc23df926, &frame.callStart);
 
-    frame.retCode = frame.cast(arg1, arg2);
+    frame.retCode = frame.cast(path, vertices);
 
     if (g_nvapi_callReturn != 0)
         g_nvapi_callReturn(0xc23df926, frame.callStart, frame.retCode);

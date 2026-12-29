@@ -22,12 +22,12 @@ struct Self
 
 // Allocates the element buffer and records its stride.
 // src: reasoned name
-bool NVFlex_PinnedArrayAllocator_Allocate(Self* self, int a2, int a3)
+bool NVFlex_PinnedArrayAllocator_Allocate(Self* self, int auiMinNewSize, int auiElemSize)
 {
-    self->m_p0 = flexAlloc(a2 * a3);
+    self->m_p0 = flexAlloc(auiMinNewSize * auiElemSize);
     if (self->m_p0 != NULL)
     {
-        self->m_i8 = a2;
+        self->m_i8 = auiMinNewSize;
         return true;
     }
     return false;
@@ -126,16 +126,16 @@ bool NVFlex::PinnedArrayAllocator::Reallocate(
 namespace ns_NVFlex_PinnedArrayAllocator_Deallocate {
 uint64_t flexFree_2(uint64_t);
 
-uint32_t NVFlex_PinnedArrayAllocator_Deallocate(uint64_t arg1)
+uint32_t NVFlex_PinnedArrayAllocator_Deallocate(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     if (!(value1 == 0)) {
         flexFree_2(value1);
-        *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint32_t*>(arg1 + 0x8) = 0;
+        *reinterpret_cast<uint64_t*>(self) = static_cast<uint64_t>(0);
+        *reinterpret_cast<uint32_t*>(self + 0x8) = 0;
         return 0;
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = 0;
+    *reinterpret_cast<uint32_t*>(self + 0x8) = 0;
     return 0;
 }
 }   // namespace ns_NVFlex_PinnedArrayAllocator_Deallocate

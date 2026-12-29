@@ -189,12 +189,12 @@ void ActiveEffect_FinishLoadGame();
 void DisguiseEffect_InitiateDetectionCheck(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void DisguiseEffect_FinishLoadGame(char* arg0)
+void DisguiseEffect_FinishLoadGame(char* self)
 {
     ActiveEffect_FinishLoadGame();
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((arg0 + 0x98));
+    uint32_t value2 = *reinterpret_cast<uint32_t*>((self + 0x98));
     if (value2 <= 1) {
-        DisguiseEffect_InitiateDetectionCheck(arg0);
+        DisguiseEffect_InitiateDetectionCheck(self);
     }
 }
 }   // namespace ns_DisguiseEffect_FinishLoadGame
@@ -281,10 +281,10 @@ void DisguiseEffect_InitiateDetectionCheck(Object* apThis)
 	ProcessLists_ForHighProcessArray_DisguiseEffect(v1, &kLocal8);
 	DetectionCollector_Start(v0);
 	v0->u30 = 0;
-	Result5* r5 = PlayerCharacter_GetAssumedIdentity(pPlayer_2);
-	if (r5)
+	Result5* assumedIdentity = PlayerCharacter_GetAssumedIdentity(pPlayer_2);
+	if (assumedIdentity)
 	{
-	MagicTarget_Dispel_EffectItem(&r5->k110, apThis->u50, apThis->u48, pPlayer_2, 0);
+	MagicTarget_Dispel_EffectItem(&assumedIdentity->k110, apThis->u50, apThis->u48, pPlayer_2, 0);
 	}
 	if (!apThis->u98)
 	{
@@ -653,9 +653,9 @@ uint64_t PlayerCharacter_ClearAssumedIdentity(uint64_t, uint64_t);
 
 extern uint64_t pPlayer_2;
 
-void DisguiseEffect_Finish(uint64_t arg1)
+void DisguiseEffect_Finish(uint64_t self)
 {
-    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(arg1 + 0x58);
+    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self + 0x58);
     if (!(value41 == 0)) {
         const uint64_t value181 = pPlayer_2;
         const uint64_t callResult251 = MagicTarget_GetTargetAsActor(value41);

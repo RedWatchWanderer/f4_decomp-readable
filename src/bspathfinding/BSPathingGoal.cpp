@@ -6,37 +6,37 @@
 
 // @f4 0x1425035e0
 namespace ns_BSPathingGoal_SetFaceTarget {
-float BSPathingGoal_SetFaceTarget(uint64_t arg1, uint64_t arg2)
+float BSPathingGoal_SetFaceTarget(uint64_t self, uint64_t arTarget)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arTarget);
     if (!(value1 == 0)) {
         if (!(value1 == 1)) {
             if (!((value1 + 0xfffffffeu) > 1)) {
-                const uint32_t value221 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4);
-                *reinterpret_cast<uint32_t*>(arg1) = value221;
-                const uint32_t value271 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
-                *reinterpret_cast<uint32_t*>(arg1 + 0x4) = value271;
-                const uint32_t value331 = *reinterpret_cast<const uint32_t*>(arg2 + 0xc);
-                *reinterpret_cast<uint32_t*>(arg1 + 0x8) = value331;
-                const uint32_t value391 = *reinterpret_cast<const uint32_t*>(arg2);
-                const uint8_t value551 = *reinterpret_cast<const uint8_t*>(arg1 + 0x3b);
-                *reinterpret_cast<uint8_t*>(arg1 + 0x3b) = (static_cast<uint8_t>((value391 == 2) ? 8 : 12) | (static_cast<uint8_t>(static_cast<uint32_t>(value551)) & 0xf3));
+                const uint32_t value221 = *reinterpret_cast<const uint32_t*>(arTarget + 0x4);
+                *reinterpret_cast<uint32_t*>(self) = value221;
+                const uint32_t value271 = *reinterpret_cast<const uint32_t*>(arTarget + 0x8);
+                *reinterpret_cast<uint32_t*>(self + 0x4) = value271;
+                const uint32_t value331 = *reinterpret_cast<const uint32_t*>(arTarget + 0xc);
+                *reinterpret_cast<uint32_t*>(self + 0x8) = value331;
+                const uint32_t value391 = *reinterpret_cast<const uint32_t*>(arTarget);
+                const uint8_t value551 = *reinterpret_cast<const uint8_t*>(self + 0x3b);
+                *reinterpret_cast<uint8_t*>(self + 0x3b) = (static_cast<uint8_t>((value391 == 2) ? 8 : 12) | (static_cast<uint8_t>(static_cast<uint32_t>(value551)) & 0xf3));
             }
         } else {
-            *reinterpret_cast<uint8_t*>(arg1 + 0x3b) = (*reinterpret_cast<const uint8_t*>(arg1 + 0x3b) & 0xf7);
-            *reinterpret_cast<uint8_t*>(arg1 + 0x3b) = (*reinterpret_cast<const uint8_t*>(arg1 + 0x3b) | 4);
-            const uint32_t value781 = *reinterpret_cast<const uint32_t*>(arg2 + 0x10);
-            *reinterpret_cast<uint32_t*>(arg1) = value781;
+            *reinterpret_cast<uint8_t*>(self + 0x3b) = (*reinterpret_cast<const uint8_t*>(self + 0x3b) & 0xf7);
+            *reinterpret_cast<uint8_t*>(self + 0x3b) = (*reinterpret_cast<const uint8_t*>(self + 0x3b) | 4);
+            const uint32_t value781 = *reinterpret_cast<const uint32_t*>(arTarget + 0x10);
+            *reinterpret_cast<uint32_t*>(self) = value781;
         }
     } else {
-        *reinterpret_cast<uint8_t*>(arg1 + 0x3b) = (*reinterpret_cast<const uint8_t*>(arg1 + 0x3b) & 0xf3);
+        *reinterpret_cast<uint8_t*>(self + 0x3b) = (*reinterpret_cast<const uint8_t*>(self + 0x3b) & 0xf3);
     }
-    const float value891 = *reinterpret_cast<const float*>(arg2 + 0x18);
-    const float value941 = *reinterpret_cast<const float*>(arg2 + 0x14);
+    const float value891 = *reinterpret_cast<const float*>(arTarget + 0x18);
+    const float value941 = *reinterpret_cast<const float*>(arTarget + 0x14);
     if (!(value941 >= value891)) {
-        *reinterpret_cast<float*>(arg1 + 0xc) = value941;
+        *reinterpret_cast<float*>(self + 0xc) = value941;
     } else {
-        *reinterpret_cast<float*>(arg1 + 0xc) = value891;
+        *reinterpret_cast<float*>(self + 0xc) = value891;
     }
     return value891;
 }
@@ -129,23 +129,23 @@ public:
     virtual uint64_t Invoke(float) = 0;
 };
 
-uint64_t BSPathingGoal_Write(uint64_t arg1, uint64_t arg2)
+uint64_t BSPathingGoal_Write(uint64_t self, uint64_t arStream)
 {
-    BSPathingLocation_Write((arg1 + 16));
-    const float value3 = *reinterpret_cast<const float*>(arg1 + 0x44);
-    reinterpret_cast<DispatchInterface_24*>(arg2)->Invoke(value3);
-    const float value6 = *reinterpret_cast<const float*>(arg1 + 0x40);
-    reinterpret_cast<DispatchInterface_32*>(arg2)->Invoke(value6);
-    const float value9 = *reinterpret_cast<const float*>(arg1);
-    reinterpret_cast<DispatchInterface_3f*>(arg2)->Invoke(value9);
-    const float value12 = *reinterpret_cast<const float*>(arg1 + 0x4);
-    reinterpret_cast<DispatchInterface_4d*>(arg2)->Invoke(value12);
-    const float value15 = *reinterpret_cast<const float*>(arg1 + 0x8);
-    reinterpret_cast<DispatchInterface_5b*>(arg2)->Invoke(value15);
-    const float value18 = *reinterpret_cast<const float*>(arg1 + 0xc);
-    reinterpret_cast<DispatchInterface_69*>(arg2)->Invoke(value18);
-    const float value21 = *reinterpret_cast<const float*>(arg1 + 0x48);
-    return reinterpret_cast<DispatchInterface_81*>(arg2)->Invoke(value21);
+    BSPathingLocation_Write((self + 16));
+    const float value3 = *reinterpret_cast<const float*>(self + 0x44);
+    reinterpret_cast<DispatchInterface_24*>(arStream)->Invoke(value3);
+    const float value6 = *reinterpret_cast<const float*>(self + 0x40);
+    reinterpret_cast<DispatchInterface_32*>(arStream)->Invoke(value6);
+    const float value9 = *reinterpret_cast<const float*>(self);
+    reinterpret_cast<DispatchInterface_3f*>(arStream)->Invoke(value9);
+    const float value12 = *reinterpret_cast<const float*>(self + 0x4);
+    reinterpret_cast<DispatchInterface_4d*>(arStream)->Invoke(value12);
+    const float value15 = *reinterpret_cast<const float*>(self + 0x8);
+    reinterpret_cast<DispatchInterface_5b*>(arStream)->Invoke(value15);
+    const float value18 = *reinterpret_cast<const float*>(self + 0xc);
+    reinterpret_cast<DispatchInterface_69*>(arStream)->Invoke(value18);
+    const float value21 = *reinterpret_cast<const float*>(self + 0x48);
+    return reinterpret_cast<DispatchInterface_81*>(arStream)->Invoke(value21);
 }
 }   // namespace ns_BSPathingGoal_Write
 

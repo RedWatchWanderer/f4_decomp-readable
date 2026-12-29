@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
+#include "fields/hkbBehaviorGraph.h"
 
 // @f4 0x141881380
 namespace ns_hkbBehaviorGraph_updateActiveNodes {
@@ -17,51 +18,51 @@ extern uint64_t hkbProcessFlyingColors_hkbBehaviorInternal(uint64_t);
 extern void hkbUtils_collectActiveNodes(uint64_t, uint64_t);
 extern uint64_t hkbWorld_getListeners(uint64_t);
 
-void hkbBehaviorGraph_updateActiveNodes(int64_t argument1,int64_t *argument2)
+void hkbBehaviorGraph_updateActiveNodes(int64_t self,int64_t *context)
 {
   int64_t value1;
-  int64_t *value2;
+  int64_t *listeners;
   int64_t value3;
   int64_t value4;
-  int value5;
+  int index;
   int64_t value6;
 
-  value5 = 0;
-  if (*(char *)(argument1 + 0x1ad) != '\0') {
+  index = 0;
+  if (((fields::hkbBehaviorGraph *)self)->m_updateActiveNodesForEnable_m_bool != '\0') {
     value4 = 0;
-    value6 = (int64_t)*(int *)(*(int64_t *)(argument1 + 0xe0) + 8);
+    value6 = (int64_t)*(int *)(*(int64_t *)&((fields::hkbBehaviorGraph *)self)->m_activeNodes + 8);
     if (0 < value6) {
       do {
-        value3 = *(int64_t *)(**(int64_t **)(argument1 + 0xe0) + value4 * 8);
+        value3 = *(int64_t *)(**(int64_t * *)&((fields::hkbBehaviorGraph *)self)->m_activeNodes + value4 * 8);
         if ((value3 != 0) && (value1 = *(int64_t *)(value3 + 8), *(char *)(value1 + 0x29) != '\0')) {
-          argument2[2] = *(int64_t *)(value3 + 0x10);
-          hkbBehaviorGraph_requestUpdateActiveNodes((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(value1), (uint8_t)(1));
+          context[2] = *(int64_t *)(value3 + 0x10);
+          hkbBehaviorGraph_requestUpdateActiveNodes((uint64_t)(self), (uint64_t)(context), (uint64_t)(value1), (uint8_t)(1));
           *(uint8_t *)(value1 + 0x29) = 0;
         }
         value4 = value4 + 1;
       } while (value4 < value6);
     }
-    *(uint8_t *)(argument1 + 0x1ad) = 0;
-    argument2[2] = 0;
+    *(uint8_t *)&((fields::hkbBehaviorGraph *)self)->m_updateActiveNodesForEnable_m_bool = 0;
+    context[2] = 0;
   }
   if ((HK_flyingcolors_behavior != '\0') || (hkbProcessFlyingColors_hkbBehaviorInternal((uint64_t)(&HK_flyingcolors_behavior)), HK_flyingcolors_behavior != '\0')) {
-    *(uint32_t *)(*(int64_t *)(argument1 + 0xe0) + 8) = 0;
-    hkbUtils_collectActiveNodes((uint64_t)(argument2), (uint64_t)(*(uint64_t *)(argument1 + 0xe0)));
-    hkbBehaviorGraph_cleanupOrphanedNodes((uint64_t)(argument1));
-    *(uint8_t *)(argument1 + 0x1ac) = 0;
-    hkbBehaviorGraph_discardUnusedStateListenerClones((uint64_t)(argument1));
-    value4 = *(int64_t *)(*argument2 + 0xa0);
+    *(uint32_t *)(*(int64_t *)&((fields::hkbBehaviorGraph *)self)->m_activeNodes + 8) = 0;
+    hkbUtils_collectActiveNodes((uint64_t)(context), (uint64_t)(*(uint64_t *)&((fields::hkbBehaviorGraph *)self)->m_activeNodes));
+    hkbBehaviorGraph_cleanupOrphanedNodes((uint64_t)(self));
+    *(uint8_t *)&((fields::hkbBehaviorGraph *)self)->m_updateActiveNodes_m_bool = 0;
+    hkbBehaviorGraph_discardUnusedStateListenerClones((uint64_t)(self));
+    value4 = *(int64_t *)(*context + 0xa0);
     if ((value4 != 0) && (value6 = hkbWorld_getListeners((uint64_t)(value4)), 0 < *(int *)(value6 + 8))) {
       value6 = 0;
       do {
-        value2 = (int64_t *)hkbWorld_getListeners((uint64_t)(value4));
-        ((Callback2V)(*(uint64_t *)(**(int64_t **)(value6 + *value2) + 0x20)))((uint64_t)(*(int64_t **)(value6 + *value2)), (uint64_t)(*argument2));
-        value5 = value5 + 1;
+        listeners = (int64_t *)hkbWorld_getListeners((uint64_t)(value4));
+        ((Callback2V)(*(uint64_t *)(**(int64_t **)(value6 + *listeners) + 0x20)))((uint64_t)(*(int64_t **)(value6 + *listeners)), (uint64_t)(*context));
+        index = index + 1;
         value6 = value6 + 8;
         value3 = hkbWorld_getListeners((uint64_t)(value4));
-      } while (value5 < *(int *)(value3 + 8));
+      } while (index < *(int *)(value3 + 8));
     }
-    hkbBehaviorGraph_clearAllJobs((uint64_t)(argument1));
+    hkbBehaviorGraph_clearAllJobs((uint64_t)(self));
   }
   return;
 }

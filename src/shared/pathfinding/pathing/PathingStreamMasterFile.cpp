@@ -229,10 +229,10 @@ struct vc0 {
 };
 
 
-void PathingStreamMasterFileRead_DoReadNumericID_bool(__int64 a0)
+void PathingStreamMasterFileRead_DoReadNumericID_bool(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s12();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s12();
     return;
 }
 }   // namespace ns_PathingStreamMasterFileRead_DoReadNumericID_bool
@@ -518,11 +518,11 @@ int MasterFilePathingStreamGetSize_GetType()
 namespace ns_MasterFilePathingStreamGetSize_DoWrite {
 uint64_t BSFixedString_QLength(uint64_t);
 
-uint8_t MasterFilePathingStreamGetSize_DoWrite(uint64_t arg1, uint64_t arg2)
+uint8_t MasterFilePathingStreamGetSize_DoWrite(uint64_t self, uint64_t arText)
 {
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x8) + 4);
-    const uint64_t callResult1 = BSFixedString_QLength(arg2);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x8) + static_cast<uint32_t>(callResult1));
+    *reinterpret_cast<uint32_t*>(self + 0x8) = (*reinterpret_cast<const uint32_t*>(self + 0x8) + 4);
+    const uint64_t callResult1 = BSFixedString_QLength(arText);
+    *reinterpret_cast<uint32_t*>(self + 0x8) = (*reinterpret_cast<const uint32_t*>(self + 0x8) + static_cast<uint32_t>(callResult1));
     return 1;
 }
 }   // namespace ns_MasterFilePathingStreamGetSize_DoWrite

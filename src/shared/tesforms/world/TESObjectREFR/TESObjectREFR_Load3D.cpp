@@ -260,9 +260,9 @@ class TESBoundObject
     virtual void vf045();
     virtual void vf046();
     virtual void vf047();
-    virtual void vf048();
+    virtual void Load();
     virtual void vf049();
-    virtual void vf050();
+    virtual void LoadPartial();
     virtual void vf051();
     virtual void vf052();
     virtual void vf053();
@@ -270,9 +270,9 @@ class TESBoundObject
     virtual void vf055();
     virtual void vf056();
     virtual void vf057();
-    virtual void vf058();
+    virtual void LoadEdit();
     virtual void vf059();
-    virtual void vf060();
+    virtual void CreateDuplicateForm();
     virtual void vf061();
     virtual void vf062();
     virtual void vf063();
@@ -280,9 +280,9 @@ class TESBoundObject
     virtual void vf065();
     virtual void vf066();
     virtual void vf067();
-    virtual void vf068();
+    virtual void AddChange();
     virtual void vf069();
-    virtual void vf070();
+    virtual void RemoveChange();
     virtual void vf071();
     virtual void vf072();
     virtual void vf073();
@@ -290,7 +290,7 @@ class TESBoundObject
     virtual void vf075();
     virtual void vf076();
     virtual void vf077();
-    virtual void vf078();
+    virtual void FindInFileFast();
     virtual void vf079();
     virtual bool IsMarker();
     virtual void vf081();
@@ -300,9 +300,9 @@ class TESBoundObject
     virtual void vf085();
     virtual void vf086();
     virtual void vf087();
-    virtual void vf088();
+    virtual void SaveGame();
     virtual void vf089();
-    virtual void vf090();
+    virtual void LoadGame();
     virtual void vf091();
     virtual void vf092();
     virtual void vf093();
@@ -456,9 +456,9 @@ class TESObjectREFR
     virtual void vf045();
     virtual void vf046();
     virtual void vf047();
-    virtual void vf048();
+    virtual void Load();
     virtual bool vf049();
-    virtual void vf050();
+    virtual void LoadPartial();
     virtual void vf051();
     virtual void vf052();
     virtual void vf053();
@@ -466,9 +466,9 @@ class TESObjectREFR
     virtual void vf055();
     virtual void vf056();
     virtual void vf057();
-    virtual void vf058();
+    virtual void LoadEdit();
     virtual void vf059();
-    virtual void vf060();
+    virtual void CreateDuplicateForm();
     virtual void vf061();
     virtual void vf062();
     virtual void vf063();
@@ -476,9 +476,9 @@ class TESObjectREFR
     virtual void vf065();
     virtual void vf066();
     virtual void vf067();
-    virtual void vf068();
+    virtual void AddChange();
     virtual void vf069();
-    virtual void vf070();
+    virtual void RemoveChange();
     virtual void vf071();
     virtual void vf072();
     virtual void vf073();
@@ -486,9 +486,9 @@ class TESObjectREFR
     virtual void vf075();
     virtual void vf076();
     virtual void vf077();
-    virtual void vf078();
+    virtual void FindInFileFast();
     virtual void vf079();
-    virtual void vf080();
+    virtual void CheckSaveGame();
     virtual void vf081();
     virtual void vf082();
     virtual void vf083();
@@ -496,9 +496,9 @@ class TESObjectREFR
     virtual void vf085();
     virtual void vf086();
     virtual void vf087();
-    virtual void vf088();
+    virtual void SaveGame();
     virtual void vf089();
-    virtual void vf090();
+    virtual void LoadGame();
     virtual void vf091();
     virtual void vf092();
     virtual void vf093();
@@ -506,9 +506,9 @@ class TESObjectREFR
     virtual void vf095();
     virtual void vf096();
     virtual void vf097();
-    virtual void vf098();
+    virtual void InitLoadGame();
     virtual void vf099();
-    virtual void vf100();
+    virtual void GetDangerous();
     virtual void vf101();
     virtual void vf102();
     virtual void vf103();
@@ -516,9 +516,9 @@ class TESObjectREFR
     virtual void vf105();
     virtual void vf106();
     virtual void vf107();
-    virtual void vf108();
+    virtual void QHasCurrents();
     virtual void vf109();
-    virtual void vf110();
+    virtual void GetObstacle();
     virtual void vf111();
     virtual void vf112();
     virtual void vf113();
@@ -526,9 +526,9 @@ class TESObjectREFR
     virtual void vf115();
     virtual void vf116();
     virtual void vf117();
-    virtual void vf118();
+    virtual void QIsLODLandObject();
     virtual void vf119();
-    virtual void vf120();
+    virtual void GetOnLocalMap();
     virtual void vf121();
     virtual void vf122();
     virtual void vf123();
@@ -536,9 +536,9 @@ class TESObjectREFR
     virtual void vf125();
     virtual void vf126();
     virtual void vf127();
-    virtual void vf128();
+    virtual void GetMustUpdate();
     virtual void vf129();
-    virtual void vf130();
+    virtual void SetOnLocalMap();
     virtual void vf131();
     virtual void vf132();
     virtual void vf133();
@@ -546,9 +546,9 @@ class TESObjectREFR
     virtual void vf135();
     virtual void vf136();
     virtual void vf137();
-    virtual void vf138();
+    virtual void GetIgnoredBySandbox();
     virtual void vf139();
-    virtual void vf140();
+    virtual void SetDelete();
     virtual void vf141();
     virtual void vf142();
     virtual void vf143();
@@ -556,7 +556,7 @@ class TESObjectREFR
     virtual void vf145();
     virtual void vf146();
     virtual NiPoint3 vf147();
-    virtual NiPoint3 vf148();
+    virtual NiPoint3 SetAltered();
     bool TestFormFlag(unsigned int bit) const { return ((iFormFlags.value >> bit) & 1) != 0; }
 
     const struct TESFileArray *SourceFiles;
@@ -1362,7 +1362,7 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
         TESBoundObject *pObject = data.pObjectReference;
         if (pObject != nullptr && pObject->cFormType == 0x2A && TESFurniture_ShouldIgnoreNavmeshObstacleCutting(pObject))
         {
-            NiPoint3 kDiff(vf148() - vf147());
+            NiPoint3 kDiff(SetAltered() - vf147());
             float fExtent = kDiff.x;
             {
                 float fExtentY = kDiff.y;

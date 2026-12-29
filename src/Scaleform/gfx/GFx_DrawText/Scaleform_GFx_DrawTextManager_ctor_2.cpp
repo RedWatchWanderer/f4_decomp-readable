@@ -797,10 +797,8 @@ public:
     class NodeData : public ContextData_ImplMixin<NodeData, TreeContainer::NodeData>
     {
     public:
-#ifdef __clang__
         // Initialize the children and viewport via the shared root constructor.
         NodeData();
-#endif
         Viewport VP;
         Color    BGColor;
     };

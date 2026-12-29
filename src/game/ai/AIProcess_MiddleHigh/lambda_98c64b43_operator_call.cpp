@@ -28,9 +28,9 @@ public:
     virtual void Unk05();
     virtual void Unk06();
     virtual void Unk07();
-    virtual void Unk08();
+    virtual void DeleteThis();
     virtual void Unk09();
-    virtual void Unk10();
+    virtual void GetRTTI();
     virtual void Unk11();
     virtual void Unk12();
     virtual void Unk13();
@@ -48,9 +48,9 @@ public:
     virtual void Unk25();
     virtual void Unk26();
     virtual void Unk27();
-    virtual void Unk28();
+    virtual void IsSwitchNode();
     virtual void Unk29();
-    virtual void Unk30();
+    virtual void IsFadeNode();
     virtual void Unk31();
     virtual void Unk32();
     virtual void Unk33();
@@ -58,9 +58,9 @@ public:
     virtual void Unk35();
     virtual void Unk36();
     virtual void Unk37();
-    virtual void Unk38();
+    virtual void IsMultiBoundNode();
     virtual void Unk39();
-    virtual void Unk40();
+    virtual void IsGeometry();
     virtual void Unk41();
     virtual void Unk42();
     virtual void Unk43();

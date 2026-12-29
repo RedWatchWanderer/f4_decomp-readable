@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <intrin.h>
+#include "fields/Actor.h"
 typedef uint64_t vfunc_t(...);
 
 class Actor;
@@ -109,7 +110,7 @@ void Actor_dtor(uint8_t *self)
     if (loaded == (uint8_t)0x0) {
         ((::Actor *)(self))->Actor::Predestroy();
     }
-    this_00 = *(uint8_t **)(self + 0x428);
+    this_00 = *(uint8_t * *)&((fields::Actor *)self)->spBiped_pPtr;
     if (this_00 != (uint8_t *)0x0) {
         if (_InterlockedDecrement((long *)&*(int *)this_00) == 0) {
             BipedAnim_dtor(this_00);
@@ -121,7 +122,7 @@ void Actor_dtor(uint8_t *self)
     }
     ((SmallArray *)(self + 0x3b0))->Destroy();
     ActorValueStorage_dtor((uint8_t *)(self + 0x338));
-    v2 = *(uint64_t **)(self + 0x318);
+    v2 = *(uint64_t * *)&((fields::Actor *)self)->spMovementController_pPtr;
     if (v2 != (uint64_t *)0x0) {
         v1 = (int *)(v2 + 1);
         if (_InterlockedDecrement((long *)&*v1) == 0) {

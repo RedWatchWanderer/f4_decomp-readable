@@ -16,15 +16,15 @@ public:
 
 uint8_t * Actor_QMovementControllerNPC(uint8_t *);
 
-uint64_t PlayerCharacter_lambda_e5433ec1_operator_call(uint64_t a1,uint8_t *a2)
+uint64_t PlayerCharacter_lambda_e5433ec1_operator_call(uint64_t a1,uint8_t *arActor)
 {
     uint8_t *v1;
     uint8_t *self;
     bool v2;
-    uint8_t *v3;
+    uint8_t *movementControllerNPC;
 
-    v3 = Actor_QMovementControllerNPC(a2);
-    self = *(uint8_t **)v3;
+    movementControllerNPC = Actor_QMovementControllerNPC(arActor);
+    self = *(uint8_t **)movementControllerNPC;
     if (self != (uint8_t *)0x0) {
         _InterlockedIncrement((long *)&*(int *)(self + 8));
         if (self > 0) {
@@ -32,7 +32,7 @@ uint64_t PlayerCharacter_lambda_e5433ec1_operator_call(uint64_t a1,uint8_t *a2)
             if (v2) goto LAB;
         }
     }
-    ((::Actor *)(a2))->MoveToSafePoint(false);
+    ((::Actor *)(arActor))->MoveToSafePoint(false);
 LAB:
     if (self != (uint8_t *)0x0) {
         v1 = self + 8;

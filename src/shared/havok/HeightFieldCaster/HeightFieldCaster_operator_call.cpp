@@ -63,9 +63,9 @@ class NiAVObject
 public:
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_kName_pData;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pExtra;
     NiAVObject* parent;
 };
 
@@ -106,13 +106,13 @@ public:
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
     uint64_t unkb0;
@@ -316,11 +316,11 @@ public:
 
 struct hknpBody
 {
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
+    uint64_t unk00, unk08, m_kName_pData, unk18, pExtra, unk28, unk30, unk38;
     unsigned int flags;
-    unsigned int unk44;
+    unsigned int m_collisionFilterInfo;
     const hknpShape* shape;
-    uint64_t unk50, unk58, unk60, unk68, unk70, unk78, unk80;
+    uint64_t unk50, unk58, unk60, pSinksA_pBuffer, unk70, unk78, unk80;
     bhkCollisionObject* collisionObject;
 };
 
@@ -347,7 +347,7 @@ public:
     void castShape(const hknpShapeCastQuery& query, const hkRotationf& rotation,
                    hknpCollisionQueryCollector* collector, hknpCollisionQueryCollector* startCollector) const;
 
-    uint64_t unk00, unk08, unk10, unk18;
+    uint64_t unk00, unk08, m_kName_pData, unk18;
     hknpBody* bodies;
     int bodyCount;
     unsigned int bodyCapacity;
@@ -378,7 +378,7 @@ inline hkBool32 hknpWorld::isBodyValid(hknpBodyId aBodyId) throw()
 class bhkWorld
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
+    uint64_t unk00, unk08, m_kName_pData, unk18, pExtra, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
     hknpWorld* world;
 };
 

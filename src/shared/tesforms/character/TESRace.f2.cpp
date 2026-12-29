@@ -6,11 +6,11 @@
 
 // @f4 0x140603bd0
 namespace ns_TESRace_GetOnCrippleGenericDebrisScale {
-float TESRace_GetOnCrippleGenericDebrisScale(uint64_t arg1, uint64_t arg2)
+float TESRace_GetOnCrippleGenericDebrisScale(uint64_t self, uint64_t apBodyPart)
 {
-    const float value1 = *reinterpret_cast<const float*>(arg1 + 0x220);
-    if (!(arg2 == 0)) {
-        const float value131 = *reinterpret_cast<const float*>(arg2 + 0xc8);
+    const float value1 = *reinterpret_cast<const float*>(self + 0x220);
+    if (!(apBodyPart == 0)) {
+        const float value131 = *reinterpret_cast<const float*>(apBodyPart + 0xc8);
         if (!(value131 == _mm_cvtss_f32(_mm_setzero_ps()))) {
             return value131;
         } else {
@@ -24,11 +24,11 @@ float TESRace_GetOnCrippleGenericDebrisScale(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x140603cf0
 namespace ns_TESRace_GetDismemberGenericDebrisScale {
-float TESRace_GetDismemberGenericDebrisScale(uint64_t arg1, uint64_t arg2)
+float TESRace_GetDismemberGenericDebrisScale(uint64_t self, uint64_t apBodyPart)
 {
-    const float value1 = *reinterpret_cast<const float*>(arg1 + 0x240);
-    if (!(arg2 == 0)) {
-        const float value131 = *reinterpret_cast<const float*>(arg2 + 0xb0);
+    const float value1 = *reinterpret_cast<const float*>(self + 0x240);
+    if (!(apBodyPart == 0)) {
+        const float value131 = *reinterpret_cast<const float*>(apBodyPart + 0xb0);
         if (!(value131 == _mm_cvtss_f32(_mm_setzero_ps()))) {
             return value131;
         } else {
@@ -42,11 +42,11 @@ float TESRace_GetDismemberGenericDebrisScale(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x140603e10
 namespace ns_TESRace_GetExplosionGenericDebrisScale {
-float TESRace_GetExplosionGenericDebrisScale(uint64_t arg1, uint64_t arg2)
+float TESRace_GetExplosionGenericDebrisScale(uint64_t self, uint64_t apBodyPart)
 {
-    const float value1 = *reinterpret_cast<const float*>(arg1 + 0x260);
-    if (!(arg2 == 0)) {
-        const float value131 = *reinterpret_cast<const float*>(arg2 + 0x98);
+    const float value1 = *reinterpret_cast<const float*>(self + 0x260);
+    if (!(apBodyPart == 0)) {
+        const float value131 = *reinterpret_cast<const float*>(apBodyPart + 0x98);
         if (!(value131 == _mm_cvtss_f32(_mm_setzero_ps()))) {
             return value131;
         } else {

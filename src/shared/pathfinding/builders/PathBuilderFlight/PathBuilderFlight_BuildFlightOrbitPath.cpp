@@ -201,8 +201,8 @@ public:
     uint64_t unk2d8;
     uint64_t unk2e0;
     uint64_t unk2e8;
-    uint64_t unk2f0;
-    uint64_t unk2f8;
+    uint64_t pEditorLocForm;
+    uint64_t pEditorLocation;
     AIProcess* pCurrentProcess;   // 0x300
 };
 
@@ -254,7 +254,7 @@ public:
 class BSPathingSpace
 {
 public:
-    virtual void Unk00();
+    virtual void GetType();
     virtual void Unk08();
     virtual bool GetMinHeight(const NiPoint3& arPosition, float afRadius, float& arfMinHeight) const;   // +0x10
     virtual ~BSPathingSpace();   // +0x18
@@ -285,9 +285,9 @@ class BSPathingCell : public BSIntrusiveRefCounted
 public:
     virtual ~BSPathingCell();
     virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
+    virtual void Write();
+    virtual void Read();
+    virtual void FixupNumericID();
     virtual void Unk28();
     virtual void GetSpace(BSPathingSpacePtr& arspSpace) const;   // +0x30
 };
@@ -447,8 +447,8 @@ public:
     }
 
     float fTargetAngle;
-    float unk04;
-    float unk08;
+    float TargetPoint_y;
+    float TargetPoint_z;
     float fTargetAngleTolerance;
     BSPathingLocation Location;
     float fZDelta;
@@ -516,7 +516,7 @@ public:
     uint64_t unk108;
     uint64_t unk110;
     uint64_t unk118;
-    uint64_t unk120;
+    uint64_t OptionalStartArray_pBuffer;
     uint64_t unk128;
     uint64_t unk130;
     uint64_t unk138;

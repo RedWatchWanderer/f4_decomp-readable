@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "stddef.h"
 
 class ScrapHeap {
 public:
@@ -136,10 +137,8 @@ public:
 
 // src: PC_PDB_2019 0x141cc81d0
 bool BSOcclusionBox::UpdateFrustumPlanes(const NiCamera &aCamera) {
-#if defined(__clang__) && defined(_WIN32)
-  static_assert(__builtin_offsetof(BSOcclusionBox, kCullResult) == 0x50, "culling");
-  static_assert(__builtin_offsetof(BSOcclusionBox, kCachedVertices) == 0x150, "vertices");
-#endif
+  static_assert(offsetof(BSOcclusionBox, kCullResult) == 0x50, "culling");
+  static_assert(offsetof(BSOcclusionBox, kCachedVertices) == 0x150, "vertices");
   bool bret = true;
   if (kCullResult == 0) {
     const NiPoint3 &kviewpos = aCamera.m_kWorld.m_Translate;

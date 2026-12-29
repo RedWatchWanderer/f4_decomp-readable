@@ -36,14 +36,14 @@ extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, size_t, const void*
 void NiBinaryExtraData_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	NiExtraData_CopyMembers();
-	unsigned int v0 = apThis->u20;
-	if (v0)
+	unsigned int u202 = apThis->u20;
+	if (u202)
 	{
-	unsigned __int64 r1 = NiMalloc_uint64(v0);
-	apArg1->u18 = r1;
-	memcpy_s((void*)r1, apThis->u20, (const void*)apThis->u18, apThis->u20);
-	unsigned int v1 = apThis->u20;
-	apArg1->u20 = v1;
+	unsigned __int64 uint = NiMalloc_uint64(u202);
+	apArg1->u18 = uint;
+	memcpy_s((void*)uint, apThis->u20, (const void*)apThis->u18, apThis->u20);
+	unsigned int u203 = apThis->u20;
+	apArg1->u20 = u203;
 	return;
 	}
 	apArg1->u18 = 0;

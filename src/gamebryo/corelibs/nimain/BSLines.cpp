@@ -70,27 +70,27 @@ public:
 
 extern uint64_t IRendererResourceManager_pInstance;
 
-uint32_t BSLines_CopyMembers(uint64_t arg1, uint64_t arg2)
+uint32_t BSLines_CopyMembers(uint64_t self, uint64_t pkDest)
 {
     BSGeometry_CopyMembers();
-    const uint64_t value211 = *reinterpret_cast<const uint64_t*>(arg2 + 0x148);
+    const uint64_t value211 = *reinterpret_cast<const uint64_t*>(pkDest + 0x148);
     if (!(value211 == 0)) {
         const uint64_t value331 = IRendererResourceManager_pInstance;
         const uint64_t value401 = *reinterpret_cast<const uint64_t*>(value331);
         reinterpret_cast<DispatchInterface1429765f0_2b*>(value331)->Invoke(value211);
     }
-    const uint64_t value491 = *reinterpret_cast<const uint64_t*>(arg1 + 0x148);
+    const uint64_t value491 = *reinterpret_cast<const uint64_t*>(self + 0x148);
     if (!(value491 == 0)) {
         const uint64_t value611 = IRendererResourceManager_pInstance;
         const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value611);
         reinterpret_cast<DispatchInterface1429765f0_47*>(value611)->Invoke(value491);
     }
-    const uint64_t value771 = *reinterpret_cast<const uint64_t*>(arg1 + 0x148);
-    BSGeometry_SetRendererData(arg2, value771);
-    const uint16_t value921 = *reinterpret_cast<const uint16_t*>(arg1 + 0x160);
-    *reinterpret_cast<uint16_t*>(arg2 + 0x160) = static_cast<uint16_t>(static_cast<uint32_t>(value921));
-    const uint16_t value1061 = *reinterpret_cast<const uint16_t*>(arg1 + 0x162);
-    *reinterpret_cast<uint16_t*>(arg2 + 0x162) = static_cast<uint16_t>(static_cast<uint32_t>(value1061));
+    const uint64_t value771 = *reinterpret_cast<const uint64_t*>(self + 0x148);
+    BSGeometry_SetRendererData(pkDest, value771);
+    const uint16_t value921 = *reinterpret_cast<const uint16_t*>(self + 0x160);
+    *reinterpret_cast<uint16_t*>(pkDest + 0x160) = static_cast<uint16_t>(static_cast<uint32_t>(value921));
+    const uint16_t value1061 = *reinterpret_cast<const uint16_t*>(self + 0x162);
+    *reinterpret_cast<uint16_t*>(pkDest + 0x162) = static_cast<uint16_t>(static_cast<uint32_t>(value1061));
     return static_cast<uint32_t>(value1061);
 }
 }   // namespace ns_BSLines_CopyMembers

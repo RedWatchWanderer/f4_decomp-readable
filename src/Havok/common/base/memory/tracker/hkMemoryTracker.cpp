@@ -38,13 +38,13 @@ extern uint64_t hkMemoryTracker_findTypeDefinition(void);
 
 int64_t hkMemoryTracker_findClassDefinition_hkSubString(void)
 {
-  int64_t value1;
+  int64_t findTypeDefinition;
 
-  value1 = hkMemoryTracker_findTypeDefinition();
-  if ((value1 == 0) || (*(char *)(value1 + 0x13) != '\x01')) {
-    value1 = 0;
+  findTypeDefinition = hkMemoryTracker_findTypeDefinition();
+  if ((findTypeDefinition == 0) || (*(char *)(findTypeDefinition + 0x13) != '\x01')) {
+    findTypeDefinition = 0;
   }
-  return value1;
+  return findTypeDefinition;
 }
 }   // namespace ns_hkMemoryTracker_findClassDefinition_hkSubString
 
@@ -52,11 +52,11 @@ int64_t hkMemoryTracker_findClassDefinition_hkSubString(void)
 namespace ns_hkMemoryTracker_findClassDefinition_char {
 typedef uint64_t (*Callback0R)(void);
 
-int64_t hkMemoryTracker_findClassDefinition_char(int64_t *argument1)
+int64_t hkMemoryTracker_findClassDefinition_char(int64_t *self)
 {
   int64_t value1;
 
-  value1 = ((Callback0R)(*(uint64_t *)(*argument1 + 0x40)))();
+  value1 = ((Callback0R)(*(uint64_t *)(*self + 0x40)))();
   if ((value1 == 0) || (*(char *)(value1 + 0x13) != '\x01')) {
     value1 = 0;
   }

@@ -68,12 +68,12 @@ namespace ns_hkThread_joinThread {
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *);
 extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObject(void *, uint32_t);
 
-void hkThread_joinThread(int64_t *argument1)
+void hkThread_joinThread(int64_t *self)
 {
-  if (*argument1 != 0) {
-    WaitForSingleObject((void *)(*argument1), (uint32_t)(0xffffffff));
-    CloseHandle((void *)(*argument1));
-    *argument1 = 0;
+  if (*self != 0) {
+    WaitForSingleObject((void *)(*self), (uint32_t)(0xffffffff));
+    CloseHandle((void *)(*self));
+    *self = 0;
   }
   return;
 }

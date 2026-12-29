@@ -28,11 +28,11 @@ struct Arg {
 
 extern "C" void NiBound_ComputeMinimalBound(Cls* self, Arg* arg)
 {
-    void* r8 = *arg->data;
-    self->unk00 = *static_cast<uint32_t*>(r8);
-    self->unk04 = *(static_cast<uint32_t*>(r8) + 1);
-    self->unk08 = *(static_cast<uint32_t*>(r8) + 2);
-    self->unk0c = *(static_cast<uint32_t*>(r8) + 3);
+    void* data2 = *arg->data;
+    self->unk00 = *static_cast<uint32_t*>(data2);
+    self->unk04 = *(static_cast<uint32_t*>(data2) + 1);
+    self->unk08 = *(static_cast<uint32_t*>(data2) + 2);
+    self->unk0c = *(static_cast<uint32_t*>(data2) + 3);
     uint32_t bx = 1;
     if (bx < arg->unk12) {
         do {
@@ -59,11 +59,11 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiBound_LoadBinary(uint64_t arg1, uint64_t arg2)
+uint64_t NiBound_LoadBinary(uint64_t self, uint64_t kStream)
 {
     NiPoint3_LoadBinary();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_2c*>(value2)->Invoke(arg1 + 0xc, 4);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_2c*>(value2)->Invoke(self + 0xc, 4);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
     return callResult2;
 }
@@ -83,11 +83,11 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiBound_SaveBinary(uint64_t arg1, uint64_t arg2)
+uint64_t NiBound_SaveBinary(uint64_t self, uint64_t kStream)
 {
     NiPoint3_SaveBinary();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_2c*>(value2)->Invoke(arg1 + 0xc, 4);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_2c*>(value2)->Invoke(self + 0xc, 4);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
     return callResult2;
 }

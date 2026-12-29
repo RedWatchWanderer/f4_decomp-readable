@@ -62,8 +62,8 @@ struct hknpBodyId;
 class hknpShape : public hkReferencedObject
 {
 public:
-    virtual void vf20() const;
-    virtual void vf28() const;
+    virtual void getType() const;
+    virtual void calcSize() const;
     virtual void calcAabb(const hkTransformf& transform, hkAabb& aabbOut) const;
 };
 class hknpBSCustomCollisionFilter;
@@ -620,24 +620,24 @@ public:
     uint64_t unk5e0;
     uint64_t unk5e8;
     uint64_t unk5f0;
-    uint64_t unk5f8;
+    uint64_t m_dirtyQualities_m_storage_m_words_m_data;
     uint64_t unk600;
     uint64_t unk608;
-    uint64_t unk610;
+    uint64_t m_shapeManager_m_mutableShapeInfos_m_data;
     uint64_t unk618;
-    uint64_t unk620;
+    uint64_t m_shapeManager_m_freeMutableShapeInfos_m_data;
     uint64_t unk628;
     uint64_t unk630;
-    uint64_t unk638;
-    uint64_t unk640;
-    uint64_t unk648;
-    uint64_t unk650;
+    uint64_t m_shapeTagCodec_m_pntr;
+    uint64_t m_nullShapeTagCodec;
+    uint64_t m_eventDispatcher_m_pntr;
+    uint64_t m_internalPhysicsCommandDispatcher_m_pntr;
     uint64_t unk658;
-    uint64_t unk660;
-    uint64_t unk668;
+    uint64_t m_postCollideTask;
+    uint64_t m_postSolveTask;
     uint64_t unk670;
-    uint64_t unk678;
-    uint64_t unk680;
+    uint64_t m_simulationContext;
+    uint64_t m_actionManager;
     uint64_t unk688;
     mutable hknpThreadSafetyCheck m_threadSafetyCheck;
 };

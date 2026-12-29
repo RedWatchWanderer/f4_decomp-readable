@@ -15,27 +15,27 @@ char* TESIdleManager_GetIdleToPlay_BGSActionData(char*, char*);
 extern char* BSTSingletonSDMBase_pinstanceS_TESIdleManager;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool ActionInterpreter_InterpretAction(char* arg0)
+bool ActionInterpreter_InterpretAction(char* arData)
 {
-    char* result1 = BSFixedString_QString((arg0 + 0x28));
+    char* result1 = BSFixedString_QString((arData + 0x28));
     if (result1 != 0) {
         uint8_t value2 = *reinterpret_cast<uint8_t*>(result1);
         if (value2 != 0) {
             return true;
         }
         char* value3 = BSTSingletonSDMBase_pinstanceS_TESIdleManager;
-        char* result4 = TESIdleManager_GetIdleToPlay_BGSActionData(value3, arg0);
+        char* result4 = TESIdleManager_GetIdleToPlay_BGSActionData(value3, arData);
         bool value5 = result4 != 0;
         if (value5 == 0) {
-            *reinterpret_cast<uint32_t*>((arg0 + 0x38)) = 0xFFFFFFFF;
+            *reinterpret_cast<uint32_t*>((arData + 0x38)) = 0xFFFFFFFF;
         }
         return value5;
     }
     char* value6 = BSTSingletonSDMBase_pinstanceS_TESIdleManager;
-    char* result7 = TESIdleManager_GetIdleToPlay_BGSActionData(value6, arg0);
+    char* result7 = TESIdleManager_GetIdleToPlay_BGSActionData(value6, arData);
     bool value8 = result7 != 0;
     if (value8 == 0) {
-        *reinterpret_cast<uint32_t*>((arg0 + 0x38)) = 0xFFFFFFFF;
+        *reinterpret_cast<uint32_t*>((arData + 0x38)) = 0xFFFFFFFF;
     }
     return value8;
 }

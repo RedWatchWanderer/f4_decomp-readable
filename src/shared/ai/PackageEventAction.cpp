@@ -63,10 +63,10 @@ void PackageEventAction_dtor(Object* apThis)
 namespace ns_PackageEventAction_GetTopicInfo {
 extern "C" void BGSTopicSubtypeUnion_GetTopicInfo(void* param_rcx, void* param_rdx, uint32_t param_r8, void* param_r9);
 
-void PackageEventAction_GetTopicInfo(void* param_rcx, void* param_rdx)
+void PackageEventAction_GetTopicInfo(void* self, void* apSpeaker)
 {
     void* stack_buffer_r9;
-    BGSTopicSubtypeUnion_GetTopicInfo((uint8_t*)param_rcx + 0xC, param_rdx, 0, &stack_buffer_r9);
+    BGSTopicSubtypeUnion_GetTopicInfo((uint8_t*)self + 0xC, apSpeaker, 0, &stack_buffer_r9);
 }
 }   // namespace ns_PackageEventAction_GetTopicInfo
 
@@ -139,27 +139,27 @@ typedef uint64_t (*MemberCallback_6e)(uint64_t);
 extern unsigned char TESIdleForm_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-uint64_t PackageEventAction_InitItem(uint64_t arg1, uint64_t arg2)
+uint64_t PackageEventAction_InitItem(uint64_t self, uint64_t apOwner)
 {
     uint32_t outputValue1;
-    const uint32_t value101 = *reinterpret_cast<const uint32_t*>(arg1);
+    const uint32_t value101 = *reinterpret_cast<const uint32_t*>(self);
     outputValue1 = value101;
-    const uint64_t callResult281 = TESForm_GetFile(arg2, (static_cast<uint32_t>(arg2) | 0xffffffffu));
+    const uint64_t callResult281 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(apOwner) | 0xffffffffu));
     TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult281);
     const uint32_t value461 = outputValue1;
     const uint64_t callResult501 = TESForm_GetFormByNumericID(value461);
     const uint64_t callResult821 = RTDynamicCast(callResult501, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESIdleForm_RTTI_Type_Descriptor), 0);
     if (!(callResult821 == 0)) {
-        *reinterpret_cast<uint64_t*>(arg1) = callResult821;
+        *reinterpret_cast<uint64_t*>(self) = callResult821;
     } else {
         const uint32_t value971 = outputValue1;
         if (!(value971 == 0)) {
-            const uint64_t value1041 = *reinterpret_cast<const uint64_t*>(arg2);
-            (*reinterpret_cast<const MemberCallback_6e*>(value1041 + 0x1c8))(arg2);
-            *reinterpret_cast<uint64_t*>(arg1) = 0;
+            const uint64_t value1041 = *reinterpret_cast<const uint64_t*>(apOwner);
+            (*reinterpret_cast<const MemberCallback_6e*>(value1041 + 0x1c8))(apOwner);
+            *reinterpret_cast<uint64_t*>(self) = 0;
         }
     }
-    const uint64_t callResult1301 = BGSTopicSubtypeUnion_InitItem(arg1 + 0xc, arg2);
+    const uint64_t callResult1301 = BGSTopicSubtypeUnion_InitItem(self + 0xc, apOwner);
     return callResult1301;
 }
 }   // namespace ns_PackageEventAction_InitItem
@@ -168,14 +168,14 @@ uint64_t PackageEventAction_InitItem(uint64_t arg1, uint64_t arg2)
 namespace ns_PackageEventAction_Compare {
 uint64_t BGSTopicSubtypeUnion_Compare(uint64_t, uint64_t);
 
-bool PackageEventAction_Compare(uint64_t arg1, uint64_t arg2)
+bool PackageEventAction_Compare(uint64_t self, uint64_t apCompare)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apCompare);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     if (!(value2 == value1)) {
         return static_cast<bool>(1);
     }
-    const uint64_t callResult1 = BGSTopicSubtypeUnion_Compare((arg1 + 12), (arg2 + 12));
+    const uint64_t callResult1 = BGSTopicSubtypeUnion_Compare((self + 12), (apCompare + 12));
     return static_cast<uint8_t>(callResult1) != 0;
 }
 }   // namespace ns_PackageEventAction_Compare

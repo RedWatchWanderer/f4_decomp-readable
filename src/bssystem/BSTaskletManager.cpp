@@ -163,24 +163,24 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-void BSTaskletManager_DestroyTaskGroup(uint64_t arg1, uint64_t arg2, uint8_t arg3)
+void BSTaskletManager_DestroyTaskGroup(uint64_t self, uint64_t aGroup, uint8_t abPoll)
 {
-    const uint64_t value181 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value181 = *reinterpret_cast<const uint64_t*>(aGroup);
     if (!(value181 == 0)) {
         const uint64_t value331 = *reinterpret_cast<const uint64_t*>(value181);
         reinterpret_cast<DispatchInterface_24*>(value181)->Invoke();
-        const uint64_t value391 = *reinterpret_cast<const uint64_t*>(arg2);
+        const uint64_t value391 = *reinterpret_cast<const uint64_t*>(aGroup);
         if (!(value391 == 0)) {
             const uint8_t value471 = *reinterpret_cast<const uint8_t*>(value391 + 0x8);
             if (!(value471 != 0)) {
                 const uint64_t value531 = *reinterpret_cast<const uint64_t*>(value391);
-                reinterpret_cast<DispatchInterface_3c*>(value391)->Invoke(static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(arg3))));
+                reinterpret_cast<DispatchInterface_3c*>(value391)->Invoke(static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abPoll))));
             }
         }
-        const uint64_t value631 = *reinterpret_cast<const uint64_t*>(arg1);
-        const uint64_t value661 = *reinterpret_cast<const uint64_t*>(arg2);
-        reinterpret_cast<DispatchInterface_48*>(arg1)->Invoke(value661);
-        *reinterpret_cast<uint64_t*>(arg2) = 0;
+        const uint64_t value631 = *reinterpret_cast<const uint64_t*>(self);
+        const uint64_t value661 = *reinterpret_cast<const uint64_t*>(aGroup);
+        reinterpret_cast<DispatchInterface_48*>(self)->Invoke(value661);
+        *reinterpret_cast<uint64_t*>(aGroup) = 0;
     }
 }
 }   // namespace ns_BSTaskletManager_DestroyTaskGroup

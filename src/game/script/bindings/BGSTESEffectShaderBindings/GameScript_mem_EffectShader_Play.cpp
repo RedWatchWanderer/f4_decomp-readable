@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "fields/TESObjectREFR.h"
 typedef uint64_t vfunc_t(...);
 
 class TES;
@@ -34,27 +35,27 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-void GameScript_mem_EffectShader_Play(uint8_t *a1,uint32_t a2,uint8_t *a3, uint8_t *a4,float a5)
+void GameScript_mem_EffectShader_Play(uint8_t *apVM,uint32_t auiStackID,uint8_t *apSelf, uint8_t *arg1,float arg2)
 {
     uint64_t v3 = 0;
     bool v2;
     struct { uint8_t **f0; char *f1; } m_s28;
     uint8_t s18[16];
 
-    if (a4 != (uint8_t *)0x0) {
-        v2 = ((::TES *)(tes_2))->IsCellLoaded((::TESObjectCELL *)(*(uint8_t **)(a4 + 0xb8)), false);
+    if (arg1 != (uint8_t *)0x0) {
+        v2 = ((::TES *)(tes_2))->IsCellLoaded((::TESObjectCELL *)(*(uint8_t * *)&((fields::TESObjectREFR *)arg1)->pParentCell), false);
         if (v2) {
-            v3 = (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)a4 + 0x460)))(a4);
+            v3 = (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)arg1 + 0x460)))(arg1);
             if (v3 != 0) {
                 MemoryContextScope ctx0(0x5c);
-                ReferenceEffect_InstantiateTransientHitEffect_TESEffectShader (a4,a3,a5,(uint8_t *)0x0,false,false,(uint8_t *)0x0,false) ;
+                ReferenceEffect_InstantiateTransientHitEffect_TESEffectShader (arg1,apSelf,arg2,(uint8_t *)0x0,false,false,(uint8_t *)0x0,false) ;
             }
             else {
-                ::GameScript::LogFormError((::TESForm const *)((uint8_t *)a4), (char const *)("does not have 3d and cannot have an effect shader played on it"), (::BSScript::IVirtualMachine *)(a1), a2, (::BSScript::ErrorLogger::Severity)(2));
+                ::GameScript::LogFormError((::TESForm const *)((uint8_t *)arg1), (char const *)("does not have 3d and cannot have an effect shader played on it"), (::BSScript::IVirtualMachine *)(apVM), auiStackID, (::BSScript::ErrorLogger::Severity)(2));
             }
         }
         else {
-            ::GameScript::LogFormError((::TESForm const *)((uint8_t *)a4), (char const *)("is not in a loaded cell and cannot have an effect shader played on it"), (::BSScript::IVirtualMachine *)(a1), a2, (::BSScript::ErrorLogger::Severity)(2));
+            ::GameScript::LogFormError((::TESForm const *)((uint8_t *)arg1), (char const *)("is not in a loaded cell and cannot have an effect shader played on it"), (::BSScript::IVirtualMachine *)(apVM), auiStackID, (::BSScript::ErrorLogger::Severity)(2));
         }
     }
     else {
@@ -62,7 +63,7 @@ void GameScript_mem_EffectShader_Play(uint8_t *a1,uint32_t a2,uint8_t *a3, uint8
         m_s28.f0 = (uint8_t **)(&BSScript_Internal_CachedErrorMessageImpl_char_vftable);
         m_s28.f1 = "Cannot play an effect shader on a None object";
         BSFixedString_ctor(s18);
-        (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)a1 + 0x1e0)))(a1,&m_s28.f0,a2,2);
+        (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)apVM + 0x1e0)))(apVM,&m_s28.f0,auiStackID,2);
         BSFixedString_dtor(s18);
         BSScript_ICachedErrorMessage_dtor((uint8_t *)&m_s28.f0);
     }

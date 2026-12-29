@@ -216,10 +216,10 @@ struct vc0 {
 };
 
 
-void BSSystemUtility_Update(__int64 a0)
+void BSSystemUtility_Update(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s5();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s5();
     return;
 }
 }   // namespace ns_BSSystemUtility_Update
@@ -237,10 +237,10 @@ struct vc0 {
 };
 
 
-void BSSystemUtility_GetUserSignedIn(__int64 a0)
+void BSSystemUtility_GetUserSignedIn(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s6();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s6();
     return;
 }
 }   // namespace ns_BSSystemUtility_GetUserSignedIn
@@ -259,10 +259,10 @@ struct vc0 {
 };
 
 
-void BSSystemUtility_GetUserNameA(__int64 a0)
+void BSSystemUtility_GetUserNameA(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s7();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s7();
     return;
 }
 }   // namespace ns_BSSystemUtility_GetUserNameA
@@ -282,10 +282,10 @@ struct vc0 {
 };
 
 
-void BSSystemUtility_GetUserIcon(__int64 a0)
+void BSSystemUtility_GetUserIcon(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s8();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s8();
     return;
 }
 }   // namespace ns_BSSystemUtility_GetUserIcon
@@ -376,10 +376,10 @@ struct vc0 {
 };
 
 
-void BSSystemUtility_DisplaySelectUserDialogAsync(__int64 a0)
+void BSSystemUtility_DisplaySelectUserDialogAsync(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s11();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s11();
     return;
 }
 }   // namespace ns_BSSystemUtility_DisplaySelectUserDialogAsync
@@ -401,10 +401,10 @@ struct vc0 {
 };
 
 
-void BSSystemUtility_DisplayNoUserWarningDialog(__int64 a0)
+void BSSystemUtility_DisplayNoUserWarningDialog(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s10();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s10();
     return;
 }
 }   // namespace ns_BSSystemUtility_DisplayNoUserWarningDialog
@@ -428,10 +428,10 @@ struct vc0 {
 };
 
 
-void BSSystemUtility_DisplayMarketplaceDialog(__int64 a0)
+void BSSystemUtility_DisplayMarketplaceDialog(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s12();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s12();
     return;
 }
 }   // namespace ns_BSSystemUtility_DisplayMarketplaceDialog
@@ -456,10 +456,10 @@ struct vc0 {
 };
 
 
-void BSSystemUtility_GetAdditionalContentIsOwned(__int64 a0)
+void BSSystemUtility_GetAdditionalContentIsOwned(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s13();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s13();
     return;
 }
 }   // namespace ns_BSSystemUtility_GetAdditionalContentIsOwned
@@ -486,10 +486,10 @@ struct vc0 {
 };
 
 
-void BSSystemUtility_GetAdditionalContentIsAvailable(__int64 a0)
+void BSSystemUtility_GetAdditionalContentIsAvailable(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s15();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s15();
     return;
 }
 }   // namespace ns_BSSystemUtility_GetAdditionalContentIsAvailable
@@ -763,22 +763,22 @@ uint64_t memset_2(uint64_t, uint32_t, uint32_t);
 
 extern unsigned char BSSystemUtility_vftable[];
 
-uint64_t BSSystemUtility_ctor(uint64_t arg1)
+uint64_t BSSystemUtility_ctor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSSystemUtility_vftable);
-    *reinterpret_cast<uint64_t*>((arg1 + 8) + 0x80) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>((arg1 + 8) + 0x88) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>((arg1 + 8) + 0x90) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>((arg1 + 8) + 0x98) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>((arg1 + 8) + 0xa8) = 0;
-    *reinterpret_cast<uint8_t*>((arg1 + 8) + 0xac) = static_cast<uint8_t>(0);
-    *reinterpret_cast<uint32_t*>((arg1 + 8) + 0xb0) = 0;
-    *reinterpret_cast<uint16_t*>((arg1 + 8) + 0xb4) = static_cast<uint16_t>(0);
-    *reinterpret_cast<uint64_t*>((arg1 + 8) + 0xd0) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>((arg1 + 8) + 0xd8) = 0;
-    *reinterpret_cast<uint16_t*>((arg1 + 8) + 0xdc) = static_cast<uint16_t>(0);
-    memset_2((arg1 + 8), 0, 0x80);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSSystemUtility_vftable);
+    *reinterpret_cast<uint64_t*>((self + 8) + 0x80) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>((self + 8) + 0x88) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>((self + 8) + 0x90) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>((self + 8) + 0x98) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>((self + 8) + 0xa8) = 0;
+    *reinterpret_cast<uint8_t*>((self + 8) + 0xac) = static_cast<uint8_t>(0);
+    *reinterpret_cast<uint32_t*>((self + 8) + 0xb0) = 0;
+    *reinterpret_cast<uint16_t*>((self + 8) + 0xb4) = static_cast<uint16_t>(0);
+    *reinterpret_cast<uint64_t*>((self + 8) + 0xd0) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>((self + 8) + 0xd8) = 0;
+    *reinterpret_cast<uint16_t*>((self + 8) + 0xdc) = static_cast<uint16_t>(0);
+    memset_2((self + 8), 0, 0x80);
+    return self;
 }
 }   // namespace ns_BSSystemUtility_ctor
 

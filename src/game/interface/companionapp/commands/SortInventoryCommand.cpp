@@ -77,20 +77,20 @@ uint64_t Json_Value_operator_index_uint_jsoncpp(uint64_t, uint32_t);
 uint64_t Json_Value_isInt(uint64_t);
 uint64_t Json_Value_asInt(uint64_t);
 
-uint64_t SortInventoryCommand_Init(uint64_t arg1, uint64_t arg2)
+uint64_t SortInventoryCommand_Init(uint64_t self, uint64_t arParams)
 {
-    const uint64_t callResult1 = Json_Value_size(arg2);
+    const uint64_t callResult1 = Json_Value_size(arParams);
     if (static_cast<uint32_t>(callResult1) != 1) {
         return callResult1;
     }
-    const uint64_t callResult2 = Json_Value_operator_index_uint_jsoncpp(arg2, 0);
+    const uint64_t callResult2 = Json_Value_operator_index_uint_jsoncpp(arParams, 0);
     const uint64_t callResult3 = Json_Value_isInt(callResult2);
     if (static_cast<uint8_t>(callResult3) == 0) {
         return callResult3;
     }
-    const uint64_t callResult4 = Json_Value_operator_index_uint_jsoncpp(arg2, 0);
+    const uint64_t callResult4 = Json_Value_operator_index_uint_jsoncpp(arParams, 0);
     const uint64_t callResult5 = Json_Value_asInt(callResult4);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x28) = static_cast<uint32_t>(callResult5);
+    *reinterpret_cast<uint32_t*>(self + 0x28) = static_cast<uint32_t>(callResult5);
     return callResult5;
 }
 }   // namespace ns_SortInventoryCommand_Init

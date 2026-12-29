@@ -70,15 +70,15 @@ void InitializeFieldsB8AndC0AndC8AndD0AndD8AndE0AndE8AndF0AndF8And100(uint8_t* f
 namespace ns_BSPCGamepadDevice_SetVibration {
 uint64_t XInputSetState_2(uint32_t, uint64_t);
 
-uint64_t BSPCGamepadDevice_SetVibration(uint64_t arg1, float arg2, float arg3)
+uint64_t BSPCGamepadDevice_SetVibration(uint64_t self, float afBigMotor, float afSmallMotor)
 {
     struct LocalHelperState1 {
         uint16_t value1;
         uint16_t value2;
     };
     LocalHelperState1 localState1;
-    localState1.value1 = static_cast<uint16_t>(static_cast<int64_t>(arg2));
-    localState1.value2 = static_cast<uint16_t>(static_cast<int64_t>(arg3));
+    localState1.value1 = static_cast<uint16_t>(static_cast<int64_t>(afBigMotor));
+    localState1.value2 = static_cast<uint16_t>(static_cast<int64_t>(afSmallMotor));
     const uint64_t callResult1 = XInputSetState_2(0, reinterpret_cast<uintptr_t>(&localState1));
     return callResult1;
 }

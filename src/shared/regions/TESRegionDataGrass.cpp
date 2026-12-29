@@ -71,8 +71,8 @@ Object* TESRegionDataGrass_ctor_2(Object* apThis, Arg1* apArg1)
 {
 	TESRegionData_ctor_2();
 	apThis->pVtable = TESRegionDataGrass_vftable;
-	unsigned __int64 r1 = TESRegionGrassObjectList_Copy(apArg1->u10, 0);
-	apThis->u10 = r1;
+	unsigned __int64 copy = TESRegionGrassObjectList_Copy(apArg1->u10, 0);
+	apThis->u10 = copy;
 	return apThis;
 }
 }   // namespace ns_TESRegionDataGrass_ctor_2

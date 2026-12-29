@@ -6,9 +6,9 @@
 // hkArrayBase<char> is instantiated in the Havok base library.
 extern template void hkArrayBase<char>::_append(hkMemoryAllocator& alloc, const char* a, int numElems);
 
-hkStringBuf& hkStringBuf::pathAppend(const char* p0, const char* p1, const char* p2)
+hkStringBuf& hkStringBuf::pathAppend(const char* self, const char* p1, const char* p2)
 {
-    const char* parts[] = { p0, p1, p2, 0 };
+    const char* parts[] = { self, p1, p2, 0 };
     m_string.popBack();
     bool needSlash = m_string.getSize() && m_string.back() != '/';
     for (int i = 0; parts[i] != 0; ++i) {

@@ -12,14 +12,14 @@ uint64_t BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_BSPointerAllocatorP
 
 extern uint64_t pAlloc;
 
-uint64_t BSPointerAllocator_Allocate(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t BSPointerAllocator_Allocate(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     const uint64_t value1 = pAlloc;
-    const uint64_t value2 = BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_BSPointerAllocatorPageAllocator(value1, arg2, arg3, arg4);
-    *reinterpret_cast<uint64_t*>(value2) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(value2 + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(value2 + 0x10) = static_cast<uint64_t>(0);
-    return value2;
+    const uint64_t bSPointerAllocatorPageAllocator = BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_BSPointerAllocatorPageAllocator(value1, arg2, arg3, arg4);
+    *reinterpret_cast<uint64_t*>(bSPointerAllocatorPageAllocator) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(bSPointerAllocatorPageAllocator + 0x8) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(bSPointerAllocatorPageAllocator + 0x10) = static_cast<uint64_t>(0);
+    return bSPointerAllocatorPageAllocator;
 }
 }   // namespace ns_BSPointerAllocator_Allocate
 

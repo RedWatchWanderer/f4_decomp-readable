@@ -7,9 +7,9 @@ namespace ns_Scaleform_Render_Math2D_LinePointDistanceAbs {
 extern "C" float Scaleform_Render_Math2D_LinePointDistance_float(float a1, float a2, float a3, float a4, float a5, float a6);
 
 // src: reasoned name — forwards the six values and returns the magnitude.
-float Scaleform_Render_Math2D_LinePointDistanceAbs(float a1, float a2, float a3, float a4, float a5, float a6)
+float Scaleform_Render_Math2D_LinePointDistanceAbs(float x1, float y1, float x2, float y2, float x, float y)
 {
-    float result = Scaleform_Render_Math2D_LinePointDistance_float(a1, a2, a3, a4, a5, a6);
+    float result = Scaleform_Render_Math2D_LinePointDistance_float(x1, y1, x2, y2, x, y);
     return fabsf(result);
 }
 }   // namespace ns_Scaleform_Render_Math2D_LinePointDistanceAbs

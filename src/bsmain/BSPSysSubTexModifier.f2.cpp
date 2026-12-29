@@ -60,7 +60,7 @@ struct Elem141cf {
 };
 float BSRandom_Float(float, float);
 
-unsigned char BSPSysSubTexModifier_Update(__int64 a0, __int64 a1, __int64 a2)
+unsigned char BSPSysSubTexModifier_Update(__int64 self, __int64 a1, __int64 pkData)
 {
     __int64 v1009;
     __int64 v1010;
@@ -89,11 +89,11 @@ unsigned char BSPSysSubTexModifier_Update(__int64 a0, __int64 a1, __int64 a2)
     float v1073;
     unsigned char v1074;
     unsigned char v1079;
-    v1009 = (__int64)(*(__int64*)((char*)((__int64)(a2)) + 112));
-    v1010 = (__int64)((__int64)(a2));
-    v1011 = (__int64)((__int64)(a0));
+    v1009 = (__int64)(*(__int64*)((char*)((__int64)(pkData)) + 112));
+    v1010 = (__int64)((__int64)(pkData));
+    v1011 = (__int64)((__int64)(self));
     if (v1009 != (__int64)0) {
-        v1004 = (unsigned int)(*(unsigned short*)((char*)((__int64)(a2)) + 20));
+        v1004 = (unsigned int)(*(unsigned short*)((char*)((__int64)(pkData)) + 20));
         if ((unsigned int)(v1004) != (unsigned int)0) {
             v1012 = (unsigned int)((unsigned int)0);
             v1013 = (unsigned int)((unsigned int)(v1004));

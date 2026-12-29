@@ -10,7 +10,7 @@ extern void (*g_nvapi_callReturn)(int, uint64_t, int);
 
 int ValidateModuleHandle(int);
 
-int NvAPI_GPU_GetPowerMizerInfo(uint64_t a1, uint32_t a2, uint32_t a3, uint64_t a4)
+int NvAPI_GPU_GetPowerMizerInfo(uint64_t hPhysicalGpu, uint32_t powerSourceInfo, uint32_t select, uint64_t pLevelInfo)
 {
     int s14 = 0;
     g_module_numApiInUse[s14] = g_module_numApiInUse[s14] + 1;
@@ -31,7 +31,7 @@ int NvAPI_GPU_GetPowerMizerInfo(uint64_t a1, uint32_t a2, uint32_t a3, uint64_t 
     if (g_nvapi_callStart != 0) {
         g_nvapi_callStart(0x76bfa16b, &s20);
     }
-    s18 = pc1(a1, a2, a3, a4);
+    s18 = pc1(hPhysicalGpu, powerSourceInfo, select, pLevelInfo);
     if (g_nvapi_callReturn != 0) {
         g_nvapi_callReturn(0x76bfa16b, s20, s18);
     }

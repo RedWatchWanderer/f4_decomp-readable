@@ -837,28 +837,28 @@ extern void Scaleform_Render_Cxform_ctor(uint64_t);
 extern void Scaleform_Render_Cxform_Normalize(uint64_t);
 extern void Scaleform_GFx_DisplayObjectBase_SetCxform(uint64_t, uint64_t);
 
-void Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformSet(int64_t argument1,uint64_t argument2,int64_t argument3)
+void Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformSet(int64_t self,uint64_t result,int64_t value)
 {
   uint8_t buffer58 [32];
   float frame38[8];
   uint64_t frame18;
 
   frame18 = security_cookie ^ (uint64_t)buffer58;
-  if (*(int64_t *)(argument1 + 0x40) != 0) {
+  if (*(int64_t *)(self + 0x40) != 0) {
     Scaleform_Render_Cxform_ctor((uint64_t)(frame38));
-    if (argument3 != 0) {
-      frame38[0] = (float)*(double *)(argument3 + 0x70);
-      frame38[1] = (float)*(double *)(argument3 + 0x60);
-      frame38[2] = (float)*(double *)(argument3 + 0x50);
-      frame38[3] = (float)*(double *)(argument3 + 0x40);
-      frame38[4] = (float)*(double *)(argument3 + 0x78);
-      frame38[5] = (float)*(double *)(argument3 + 0x68);
-      frame38[6] = (float)*(double *)(argument3 + 0x58);
-      frame38[7] = (float)*(double *)(argument3 + 0x48);
+    if (value != 0) {
+      frame38[0] = (float)*(double *)(value + 0x70);
+      frame38[1] = (float)*(double *)(value + 0x60);
+      frame38[2] = (float)*(double *)(value + 0x50);
+      frame38[3] = (float)*(double *)(value + 0x40);
+      frame38[4] = (float)*(double *)(value + 0x78);
+      frame38[5] = (float)*(double *)(value + 0x68);
+      frame38[6] = (float)*(double *)(value + 0x58);
+      frame38[7] = (float)*(double *)(value + 0x48);
       Scaleform_Render_Cxform_Normalize((uint64_t)(frame38));
     }
-    Scaleform_GFx_DisplayObjectBase_SetCxform((uint64_t)(*(uint64_t *)(argument1 + 0x40)), (uint64_t)(frame38));
-    ((Callback2V)(*(uint64_t *)(**(int64_t **)(argument1 + 0x40) + 0x1a8)))((uint64_t)(*(int64_t **)(argument1 + 0x40)), (uint64_t)(0));
+    Scaleform_GFx_DisplayObjectBase_SetCxform((uint64_t)(*(uint64_t *)(self + 0x40)), (uint64_t)(frame38));
+    ((Callback2V)(*(uint64_t *)(**(int64_t **)(self + 0x40) + 0x1a8)))((uint64_t)(*(int64_t **)(self + 0x40)), (uint64_t)(0));
   }
   return;
 }

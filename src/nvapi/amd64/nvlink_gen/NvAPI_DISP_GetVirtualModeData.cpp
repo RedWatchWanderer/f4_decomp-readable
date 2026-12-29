@@ -21,7 +21,7 @@ struct __declspec(align(16)) CallFrame
     int nvapiModuleId;
 };
 
-int NvAPI_DISP_GetVirtualModeData(int arg1, void* arg2)
+int NvAPI_DISP_GetVirtualModeData(int displayId, void* virtualModeData)
 {
     CallFrame frame;
     frame.nvapiModuleId = 0;
@@ -53,7 +53,7 @@ int NvAPI_DISP_GetVirtualModeData(int arg1, void* arg2)
     if (g_nvapi_callStart != 0)
         g_nvapi_callStart(0x3230d69a, &frame.callStart);
 
-    frame.retCode = frame.cast(arg1, arg2);
+    frame.retCode = frame.cast(displayId, virtualModeData);
 
     if (g_nvapi_callReturn != 0)
         g_nvapi_callReturn(0x3230d69a, frame.callStart, frame.retCode);

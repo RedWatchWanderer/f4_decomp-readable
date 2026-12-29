@@ -12,11 +12,11 @@ namespace ns_BGSTerrainUtils_BuildMeshTemporaryFileName {
 extern "C" int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 
 int BGSTerrainUtils_BuildMeshTemporaryFileName(char* buffer, uint32_t size, const char* name,
-                  int16_t a4, int16_t a5, int a6)
+                  int16_t asCellOriginX, int16_t asCellOriginY, int auiDimension)
 {
     return BSsprintf_char_uint64(buffer, size,
         "Data\\Meshes\\Terrain\\Scratch\\%s.TMP.%u.%i,%i.HEM",
-        name, a6, a4, a5);
+        name, auiDimension, asCellOriginX, asCellOriginY);
 }
 }   // namespace ns_BGSTerrainUtils_BuildMeshTemporaryFileName
 
@@ -68,9 +68,9 @@ void* BGSTerrainUtils_GetLandDetailNormalTextureFileName()
 
 // @f4 0x1407cabc0
 namespace ns_BGSTerrainUtils_QObjectDetailLevelForDimension {
-uint32_t BGSTerrainUtils_QObjectDetailLevelForDimension(uint64_t arg1)
+uint32_t BGSTerrainUtils_QObjectDetailLevelForDimension(uint64_t auiDimension)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(auiDimension);
     if (!(value1 == 4)) {
         if (!(value1 == 8)) {
             if (!(value1 == 16)) {

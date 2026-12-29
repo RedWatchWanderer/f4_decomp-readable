@@ -77,7 +77,7 @@ public:
     void* unk10;
     void* unk18;
     void* unk20;
-    void* unk28;
+    void* m_pkParent;
     NiTransform local;   // 0x30
     NiTransform world;   // 0x70
     const NiTransform& GetWorldTransform() const { return world; }
@@ -224,21 +224,21 @@ public:
     const NiPoint3& GetLocation() const { return data.Location; }
     bool IsActor() const { return cFormType == 0x41; }
     void* unk60;
-    void* unk68;
+    void* pSinksA_pBuffer;
     void* unk70;
     void* unk78;
-    void* unk80;
+    void* pPendingRegistersA_pBuffer;
     void* unk88;
     void* unk90;
-    void* unk98;
+    void* pPendingUnregistersA_pBuffer;
     void* unka0;
     void* unka8;
     void* unkb0;
-    void* unkb8;
+    void* pParentCell;
     OBJ_REFR data;   // 0xc0
-    void* unkf0;
-    void* unkf8;
-    void* unk100;
+    void* pLoadedData;
+    void* pInventoryList;
+    void* spExtraList_pPtr;
     void* unk108;
 };
 
@@ -621,7 +621,7 @@ public:
     void* unk08;
     bool bApplyCritical;   // 0x10
     bool bShowFourLeafClip;   // 0x11
-    bool unk12;
+    bool DialogueSpeechChallengeAnim;
 };
 
 // An optional value: storage plus a flag, the value built by copy on demand

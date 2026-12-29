@@ -92,15 +92,15 @@ unsigned int Json_Value_asUInt(unsigned __int64);
 
 void ToggleComponentFavoriteCommand_Init(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 r0 = Json_Value_operator_index_uint_jsoncpp(auiArg1, 0);
-	unsigned __int64 v0 = r0;
-	unsigned int r1 = Json_Value_asUInt(v0);
-	apThis->u2c = (unsigned int)r1;
-	unsigned __int64 v1 = r1;
-	unsigned __int64 r2 = Json_Value_operator_index_uint_jsoncpp(auiArg1, 1);
-	unsigned __int64 v2 = r2;
-	unsigned int r3 = Json_Value_asUInt(v2);
-	unsigned __int64 v3 = r3;
+	unsigned __int64 jsoncpp = Json_Value_operator_index_uint_jsoncpp(auiArg1, 0);
+	unsigned __int64 v0 = jsoncpp;
+	unsigned int asUInt = Json_Value_asUInt(v0);
+	apThis->u2c = (unsigned int)asUInt;
+	unsigned __int64 v1 = asUInt;
+	unsigned __int64 jsoncpp2 = Json_Value_operator_index_uint_jsoncpp(auiArg1, 1);
+	unsigned __int64 v2 = jsoncpp2;
+	unsigned int asUInt2 = Json_Value_asUInt(v2);
+	unsigned __int64 v3 = asUInt2;
 	apThis->u28 = (unsigned int)v3;
 }
 }   // namespace ns_ToggleComponentFavoriteCommand_Init

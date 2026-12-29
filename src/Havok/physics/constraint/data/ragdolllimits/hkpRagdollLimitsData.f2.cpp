@@ -14,7 +14,7 @@ char* hkpRagdollLimitsData_isValid(__int64 a0, char* a1)
     __int64 v1004;
     __int64 v1005;
     __int64 v1006;
-    unsigned char v1011;
+    unsigned char isOrthonormal;
     unsigned char v1020;
     float v1021;
     __int64 v1022;
@@ -36,8 +36,8 @@ char* hkpRagdollLimitsData_isValid(__int64 a0, char* a1)
     v1005 = (__int64)((__int64)(a0) + (__int64)48);
     v1006 = (__int64)((__int64)(a1));
     *(unsigned char*)((char*)((__int64)(a1))) = (unsigned char)((unsigned char)1);
-    v1011 = (unsigned char)hkRotationf_isOrthonormal((void*)(v1005), (float)(v1003));
-    v1020 = (unsigned char)(v1011 != (unsigned char)0);
+    isOrthonormal = (unsigned char)hkRotationf_isOrthonormal((void*)(v1005), (float)(v1003));
+    v1020 = (unsigned char)(isOrthonormal != (unsigned char)0);
     *(unsigned char*)((char*)(v1006)) = (unsigned char)(v1020);
     if (v1020 != (unsigned char)0) {
         v1021 = (float)((float)(*(float*)real_3727c5ac));

@@ -89,7 +89,7 @@ typedef void (*StoredCallback2)(uint64_t, uint64_t);
 typedef void (*StoredCallback3)(uint64_t, uint64_t);
 typedef void (*StoredCallback4)(uint64_t, uint64_t);
 
-void Movement_TypeData_Read(int64_t argument1,int64_t *argument2)
+void Movement_TypeData_Read(int64_t self,int64_t *arStream)
 
 {
 
@@ -99,9 +99,9 @@ void Movement_TypeData_Read(int64_t argument1,int64_t *argument2)
 
   int64_t value3;
 
-  (*reinterpret_cast<const StoredCallback1*>(*argument2))((uint64_t)(argument2), (uint64_t)(argument1));
+  (*reinterpret_cast<const StoredCallback1*>(*arStream))((uint64_t)(arStream), (uint64_t)(self));
 
-  value1 = argument1 + 8;
+  value1 = self + 8;
 
   value2 = 7;
 
@@ -111,7 +111,7 @@ void Movement_TypeData_Read(int64_t argument1,int64_t *argument2)
 
     do {
 
-      (*reinterpret_cast<const StoredCallback2*>((*argument2 + 8)))((uint64_t)(argument2), (uint64_t)(value1));
+      (*reinterpret_cast<const StoredCallback2*>((*arStream + 8)))((uint64_t)(arStream), (uint64_t)(value1));
 
       value1 = value1 + 4;
 
@@ -123,9 +123,9 @@ void Movement_TypeData_Read(int64_t argument1,int64_t *argument2)
 
   } while (value2 != 0);
 
-  (*reinterpret_cast<const StoredCallback3*>((*argument2 + 8)))((uint64_t)(argument2), (uint64_t)(argument1 + 0x78));
+  (*reinterpret_cast<const StoredCallback3*>((*arStream + 8)))((uint64_t)(arStream), (uint64_t)(self + 0x78));
 
-  (*reinterpret_cast<const StoredCallback4*>((*argument2 + 8)))((uint64_t)(argument2), (uint64_t)(argument1 + 0x7c));
+  (*reinterpret_cast<const StoredCallback4*>((*arStream + 8)))((uint64_t)(arStream), (uint64_t)(self + 0x7c));
 
   return;
 

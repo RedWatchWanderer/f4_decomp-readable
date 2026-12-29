@@ -28,12 +28,12 @@ public:
 
 struct RagDollBone {
     uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
+    uint32_t BonePos_x;
+    uint32_t BonePos_y;
+    uint32_t BonePos_z;
+    uint32_t BoneRot_x;
+    uint32_t BoneRot_y;
+    uint32_t BoneRot_z;
 };
 
 class RagDollData {

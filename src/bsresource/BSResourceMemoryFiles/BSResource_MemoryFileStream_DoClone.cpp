@@ -24,7 +24,7 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-void BSResource_MemoryFileStream_DoClone(uint8_t *self, uint8_t *a1)
+void BSResource_MemoryFileStream_DoClone(uint8_t *self, uint8_t *arspResult)
 {
     int *v2;
     uint8_t *v3;
@@ -48,6 +48,6 @@ void BSResource_MemoryFileStream_DoClone(uint8_t *self, uint8_t *a1)
         }
         *(uint64_t *)(v3 + 0x18) = 0;
     }
-    BSTSmartPointer_operator_assign_BGSLocalizedString(a1,v3);
+    BSTSmartPointer_operator_assign_BGSLocalizedString(arspResult,v3);
     return;
 }

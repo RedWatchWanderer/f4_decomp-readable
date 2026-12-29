@@ -258,14 +258,14 @@ void hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedPNT_Unpac
 void hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC(MeshObject* mesh, void* data, void* arg2, FlagsObject* arg3);
 void hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC_2(MeshObject* mesh, void* data, void* arg2, FlagsObject* arg3);
 
-void hclObjectSpaceMeshMeshDeformPNTOperator_executeCpu(MeshObject* mesh, void* arg2, FlagsObject* arg3)
+void hclObjectSpaceMeshMeshDeformPNTOperator_executeCpu(MeshObject* mesh, void* inputMesh, FlagsObject* bufferOut)
 {
     ProfileContext* context = (ProfileContext*)TlsGetValue(hkMonitorStream_m_instance);
     context->Push("TtObject-Space Mesh Mesh Deform (PNT)");
 
-    unsigned code = (arg3->unk48 & 1) << 4;
-    code += (arg3->unk20 & 1) << 8;
-    code += arg3->unk60 & 1;
+    unsigned code = (bufferOut->unk48 & 1) << 4;
+    code += (bufferOut->unk20 & 1) << 8;
+    code += bufferOut->unk60 & 1;
 
     if (mesh->unkB0 > 0)
     {
@@ -273,16 +273,16 @@ void hclObjectSpaceMeshMeshDeformPNTOperator_executeCpu(MeshObject* mesh, void* 
         switch (code)
         {
         case 0x100:
-            hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceMesh_2(mesh, data, arg2, arg3);
+            hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceMesh_2(mesh, data, inputMesh, bufferOut);
             break;
         case 0x110:
-            hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceMesh(mesh, data, arg2, arg3);
+            hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceMesh(mesh, data, inputMesh, bufferOut);
             break;
         case 0x111:
-            hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent(mesh, data, arg2, arg3);
+            hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent(mesh, data, inputMesh, bufferOut);
             break;
         default:
-            hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_FloatComponent(mesh, data, arg2, arg3);
+            hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_FloatComponent(mesh, data, inputMesh, bufferOut);
             break;
         }
     }
@@ -292,16 +292,16 @@ void hclObjectSpaceMeshMeshDeformPNTOperator_executeCpu(MeshObject* mesh, void* 
         switch (code)
         {
         case 0x100:
-            hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC_2(mesh, data, arg2, arg3);
+            hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC_2(mesh, data, inputMesh, bufferOut);
             break;
         case 0x110:
-            hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC(mesh, data, arg2, arg3);
+            hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC(mesh, data, inputMesh, bufferOut);
             break;
         case 0x111:
-            hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_SIMDComponent_IgnoreComponent(mesh, data, arg2, arg3);
+            hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_SIMDComponent_IgnoreComponent(mesh, data, inputMesh, bufferOut);
             break;
         default:
-            hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent(mesh, data, arg2, arg3);
+            hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent(mesh, data, inputMesh, bufferOut);
             break;
         }
     }

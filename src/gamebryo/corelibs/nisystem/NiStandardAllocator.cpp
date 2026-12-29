@@ -351,8 +351,8 @@ unsigned __int64 NiStandardAllocator_ReallocateExternal(void*, unsigned __int64 
 	{
 	MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	unsigned __int64 r1 = MemoryManager_Reallocate_uint(MemoryManager_Instance_cbuffer, auiArg1, v0, 0, 0);
-	v1 = r1;
+	unsigned __int64 uint = MemoryManager_Reallocate_uint(MemoryManager_Instance_cbuffer, auiArg1, v0, 0, 0);
+	v1 = uint;
 	}
 	else
 	{
@@ -545,8 +545,8 @@ unsigned int ourMemalignRealloc(unsigned __int64 auiArg0, unsigned int auiArg1, 
 	{
 	MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	unsigned int r1 = MemoryManager_Reallocate_uint(MemoryManager_Instance_cbuffer, auiArg0, auiArg2, (unsigned int)auiArg1, 1);
-	return (unsigned int)r1;
+	unsigned int uint = MemoryManager_Reallocate_uint(MemoryManager_Instance_cbuffer, auiArg0, auiArg2, (unsigned int)auiArg1, 1);
+	return (unsigned int)uint;
 	}
 	return 0;
 }

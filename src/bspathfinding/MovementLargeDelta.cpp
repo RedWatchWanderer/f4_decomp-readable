@@ -181,21 +181,21 @@ public:
     virtual uint64_t Invoke(uint64_t) = 0;
 };
 
-uint32_t MovementLargeDelta_IdleSelectionData_LoadGame(uint64_t arg1, uint64_t arg2)
+uint32_t MovementLargeDelta_IdleSelectionData_LoadGame(uint64_t self, uint64_t arStream)
 {
     uint32_t outputValue1;
-    reinterpret_cast<DispatchInterface_1b*>(arg2)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    reinterpret_cast<DispatchInterface_1b*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value3 = outputValue1;
-    *reinterpret_cast<uint32_t*>(arg1) = value3;
-    reinterpret_cast<DispatchInterface_2f*>(arg2)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    *reinterpret_cast<uint32_t*>(self) = value3;
+    reinterpret_cast<DispatchInterface_2f*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value7 = outputValue1;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x4) = value7;
-    reinterpret_cast<DispatchInterface_44*>(arg2)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    *reinterpret_cast<uint32_t*>(self + 0x4) = value7;
+    reinterpret_cast<DispatchInterface_44*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value11 = outputValue1;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = value11;
-    reinterpret_cast<DispatchInterface_59*>(arg2)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    *reinterpret_cast<uint32_t*>(self + 0x8) = value11;
+    reinterpret_cast<DispatchInterface_59*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value15 = outputValue1;
-    *reinterpret_cast<uint32_t*>(arg1 + 0xc) = value15;
+    *reinterpret_cast<uint32_t*>(self + 0xc) = value15;
     return value15;
 }
 }   // namespace ns_MovementLargeDelta_IdleSelectionData_LoadGame
@@ -218,12 +218,12 @@ bool MovementLargeDelta_SetFromStateFromUInt32(uint32_t packed, uint32_t* out)
 namespace ns_MovementLargeDelta_SetToStateFromUInt32 {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
 
-uint8_t MovementLargeDelta_SetToStateFromUInt32(uint32_t argument1, uint32_t *argument2)
+uint8_t MovementLargeDelta_SetToStateFromUInt32(uint32_t auiID, uint32_t *arToState)
 {
-    uint8_t valid = (argument1 >> 0x10) < 3 && (argument1 & 0xffff) < 7;
+    uint8_t valid = (auiID >> 0x10) < 3 && (auiID & 0xffff) < 7;
     if (valid) {
-        *argument2 = argument1 >> 0x10;
-        *(argument2 + 1) = argument1 & 0xffff;
+        *arToState = auiID >> 0x10;
+        *(arToState + 1) = auiID & 0xffff;
     }
     return valid;
 }

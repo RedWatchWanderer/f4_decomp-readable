@@ -97,11 +97,11 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiFloatKey_LoadBinary(uint64_t arg1, uint64_t arg2)
+uint64_t NiFloatKey_LoadBinary(uint64_t self, uint64_t stream)
 {
     NiAnimationKey_LoadBinary();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_2c*>(value2)->Invoke(arg1 + 0x4, 4);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(stream + 0x398);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_2c*>(value2)->Invoke(self + 0x4, 4);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
     return callResult2;
 }
@@ -130,11 +130,11 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiFloatKey_SaveBinary(uint64_t arg1, uint64_t arg2)
+uint64_t NiFloatKey_SaveBinary(uint64_t stream, uint64_t pkKey)
 {
     NiAnimationKey_SaveBinary();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x3a0);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_2c*>(value2)->Invoke(arg2 + 0x4, 4);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(stream + 0x3a0);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_2c*>(value2)->Invoke(pkKey + 0x4, 4);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
     return callResult2;
 }

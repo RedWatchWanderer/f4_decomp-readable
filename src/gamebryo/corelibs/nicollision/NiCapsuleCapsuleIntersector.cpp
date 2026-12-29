@@ -40,10 +40,10 @@ Object* NiCapsuleCapsuleIntersector_ctor(Object* apThis, Arg1* apArg1, Arg2* apA
 	apThis->p40 = apArg1;
 	apThis->p48 = apArg2;
 	apThis->pVtable = NiCapsuleCapsuleIntersector_vftable;
-	float v0 = apArg1->f3c + apArg2->f3c;
+	float f3c2 = apArg1->f3c + apArg2->f3c;
 	apThis->u54 = 0x7f7fffff;
 	apThis->u58 = 0x7f7fffff;
-	apThis->f50 = 1.0f / (v0 * v0);
+	apThis->f50 = 1.0f / (f3c2 * f3c2);
 	return apThis;
 }
 }   // namespace ns_NiCapsuleCapsuleIntersector_ctor

@@ -27,19 +27,19 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-void BSScript_Variable_FromObject_ObjectTypeInfo(uint8_t *self, uint8_t *a1, uint8_t *a2)
+void BSScript_Variable_FromObject_ObjectTypeInfo(uint8_t *self, uint8_t *apValue, uint8_t *apVarType)
 {
-    uint64_t *v2;
+    uint64_t *objectTypeInfo;
     uint8_t home_8[8];
 
     MemoryContextScope ctx0(0x12);
     ((::BSScript::Variable *)(self))->Cleanup();
-    v2 = (uint64_t *)BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(home_8,a2,false);
-    *(uint64_t *)self = *v2;
+    objectTypeInfo = (uint64_t *)BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(home_8,apVarType,false);
+    *(uint64_t *)self = *objectTypeInfo;
     if (self + 8 != (uint8_t *)0x0) {
-        *(uint64_t *)(self + 8) = *(uint64_t *)a1;
-        if (*(uint8_t **)a1 != (uint8_t *)0x0) {
-            ((::BSScript::Object *)(*(uint8_t **)a1))->IncRef();
+        *(uint64_t *)(self + 8) = *(uint64_t *)apValue;
+        if (*(uint8_t **)apValue != (uint8_t *)0x0) {
+            ((::BSScript::Object *)(*(uint8_t **)apValue))->IncRef();
         }
     }
     return;

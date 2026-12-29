@@ -70,18 +70,18 @@ namespace BSScript
 
 // @f4 0x1426fcb80
 namespace ns_BSScript_TypeInfo_ctor_ObjectTypeInfo {
-uint64_t BSScript_TypeInfo_ctor_ObjectTypeInfo(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BSScript_TypeInfo_ctor_ObjectTypeInfo(uint64_t self, uint64_t apObjTypeInfo, uint64_t abIsArray)
 {
-    if (!(arg2 == 0)) {
-        if (!(static_cast<uint8_t>(arg3) == 0)) {
-            *reinterpret_cast<uint64_t*>(arg1) = (arg2 | 1);
-            return arg1;
+    if (!(apObjTypeInfo == 0)) {
+        if (!(static_cast<uint8_t>(abIsArray) == 0)) {
+            *reinterpret_cast<uint64_t*>(self) = (apObjTypeInfo | 1);
+            return self;
         }
-        *reinterpret_cast<uint64_t*>(arg1) = arg2;
-        return arg1;
+        *reinterpret_cast<uint64_t*>(self) = apObjTypeInfo;
+        return self;
     }
-    *reinterpret_cast<uint32_t*>(arg1) = (static_cast<uint8_t>(arg3) != 0) ? 11 : 1;
-    return arg1;
+    *reinterpret_cast<uint32_t*>(self) = (static_cast<uint8_t>(abIsArray) != 0) ? 11 : 1;
+    return self;
 }
 }   // namespace ns_BSScript_TypeInfo_ctor_ObjectTypeInfo
 
@@ -111,18 +111,18 @@ uint64_t* BSScript_TypeInfo_ctor_BSTSmartPointer_StructTypeInfo(uint64_t* out, u
 
 // @f4 0x1426fcc00
 namespace ns_BSScript_TypeInfo_ctor_StructTypeInfo {
-uint64_t BSScript_TypeInfo_ctor_StructTypeInfo(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BSScript_TypeInfo_ctor_StructTypeInfo(uint64_t self, uint64_t apStructTypeInfo, uint64_t abIsArray)
 {
-    if (!(arg2 == 0)) {
-        if (!(static_cast<uint8_t>(arg3) == 0)) {
-            *reinterpret_cast<uint64_t*>(arg1) = (arg2 | 1);
-            return arg1;
+    if (!(apStructTypeInfo == 0)) {
+        if (!(static_cast<uint8_t>(abIsArray) == 0)) {
+            *reinterpret_cast<uint64_t*>(self) = (apStructTypeInfo | 1);
+            return self;
         }
-        *reinterpret_cast<uint64_t*>(arg1) = arg2;
-        return arg1;
+        *reinterpret_cast<uint64_t*>(self) = apStructTypeInfo;
+        return self;
     }
-    *reinterpret_cast<uint32_t*>(arg1) = (static_cast<uint8_t>(arg3) != 0) ? 0x11 : 7;
-    return arg1;
+    *reinterpret_cast<uint32_t*>(self) = (static_cast<uint8_t>(abIsArray) != 0) ? 0x11 : 7;
+    return self;
 }
 }   // namespace ns_BSScript_TypeInfo_ctor_StructTypeInfo
 
@@ -293,16 +293,16 @@ Castable* BSScript_TypeInfo_GetArrayObjectTypeInfo(TaggedValue* obj)
 namespace ns_BSScript_TypeInfo_GetArrayStructTypeInfo {
 typedef int64_t code_t(...);
 
-int64_t * BSScript_TypeInfo_GetArrayStructTypeInfo(uint64_t * __restrict a1)
+int64_t * BSScript_TypeInfo_GetArrayStructTypeInfo(uint64_t * __restrict self)
 {
   int64_t *pl3;
   int i2;
   uint32_t u1;
 
-  u1 = (int32_t)*a1;
+  u1 = (int32_t)*self;
   if (((u1 - 0xb <= 6) || ((u1 >= 0x12 && ((u1 & 1) != 0)))) && (u1 >= 0x12)) {
-    if (((unsigned int)((unsigned int)*a1) - 0xb <= 6) || (pl3 = (int64_t *)*a1, 0 != ((uint64_t)pl3 & 1))) {
-      pl3 = (int64_t *)(*a1 & 0xfffffffffffffffe);
+    if (((unsigned int)((unsigned int)*self) - 0xb <= 6) || (pl3 = (int64_t *)*self, 0 != ((uint64_t)pl3 & 1))) {
+      pl3 = (int64_t *)(*self & 0xfffffffffffffffe);
     }
     if ((int64_t *)0x0 != pl3) {
       i2 = (unsigned int)((**(code_t **)(*pl3 + 8))(pl3));

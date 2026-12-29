@@ -380,8 +380,8 @@ void NiSpotLight_UpdateWorldData(Object* apThis)
 	NiAVObject_UpdateWorldData();
 	apThis->u190 = apThis->u70;
 	apThis->u194 = apThis->u74;
-	unsigned int v0 = apThis->u78;
-	apThis->u198 = v0;
+	unsigned int u782 = apThis->u78;
+	apThis->u198 = u782;
 }
 }   // namespace ns_NiSpotLight_UpdateWorldData
 

@@ -155,13 +155,13 @@ void hkbGeneratorSyncInfo::computeLocalTimeFromOther(const hkbGeneratorSyncInfo&
 
 // @f4 0x1418bc230
 namespace ns_hkbGeneratorSyncInfo_computeActiveIntervalFraction {
-float hkbGeneratorSyncInfo_computeActiveIntervalFraction(uint64_t argument1,float argument2,float argument3,float argument4)
+float hkbGeneratorSyncInfo_computeActiveIntervalFraction(uint64_t self,float localTime,float endTime,float startTime)
 {
   float value1;
 
   value1 = 0.0;
-  if (0.0 < argument3 - argument4) {
-    value1 = (argument2 - argument4) / (argument3 - argument4);
+  if (0.0 < endTime - startTime) {
+    value1 = (localTime - startTime) / (endTime - startTime);
   }
   return value1;
 }

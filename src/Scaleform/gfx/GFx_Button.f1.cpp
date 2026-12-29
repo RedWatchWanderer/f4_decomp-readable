@@ -1772,32 +1772,32 @@ extern uint64_t security_cookie;
 extern uint64_t Scaleform_GFx_DisplayObjectBase_GetScale9Grid(uint64_t, uint64_t);
 extern void Scaleform_GFx_DisplayObjectBase_SetScale9Grid(uint64_t, uint64_t);
 
-void Scaleform_GFx_Button_SetScale9Grid(int64_t *argument1,float *argument2)
+void Scaleform_GFx_Button_SetScale9Grid(int64_t *self,float *rect)
 {
   bool value1;
-  float *value2;
+  float *scale9Grid;
   uint8_t buffer48 [32];
   uint8_t buffer28 [16];
   uint64_t frame18;
 
   frame18 = security_cookie ^ (uint64_t)buffer48;
-  value2 = (float *)Scaleform_GFx_DisplayObjectBase_GetScale9Grid((uint64_t)(argument1), (uint64_t)(buffer28));
-  if ((((*argument2 == *value2) && (argument2[2] == value2[2])) && (argument2[1] == value2[1])) &&
-     (argument2[3] == value2[3])) {
+  scale9Grid = (float *)Scaleform_GFx_DisplayObjectBase_GetScale9Grid((uint64_t)(self), (uint64_t)(buffer28));
+  if ((((*rect == *scale9Grid) && (rect[2] == scale9Grid[2])) && (rect[1] == scale9Grid[1])) &&
+     (rect[3] == scale9Grid[3])) {
     value1 = false;
   }
   else {
     value1 = true;
   }
-  Scaleform_GFx_DisplayObjectBase_SetScale9Grid((uint64_t)(argument1), (uint64_t)(argument2));
-  if ((argument2[2] <= *argument2) || (argument2[3] <= argument2[1])) {
-    *(uint16_t *)((int64_t)argument1 + 0x6a) = *(uint16_t *)((int64_t)argument1 + 0x6a) & 0xfffe;
+  Scaleform_GFx_DisplayObjectBase_SetScale9Grid((uint64_t)(self), (uint64_t)(rect));
+  if ((rect[2] <= *rect) || (rect[3] <= rect[1])) {
+    *(uint16_t *)((int64_t)self + 0x6a) = *(uint16_t *)((int64_t)self + 0x6a) & 0xfffe;
   }
   else {
-    *(uint16_t *)((int64_t)argument1 + 0x6a) = *(uint16_t *)((int64_t)argument1 + 0x6a) | 1;
+    *(uint16_t *)((int64_t)self + 0x6a) = *(uint16_t *)((int64_t)self + 0x6a) | 1;
   }
   if (value1) {
-    ((Callback1V)(*(uint64_t *)(*argument1 + 0xa0)))((uint64_t)(argument1));
+    ((Callback1V)(*(uint64_t *)(*self + 0xa0)))((uint64_t)(self));
   }
   return;
 }

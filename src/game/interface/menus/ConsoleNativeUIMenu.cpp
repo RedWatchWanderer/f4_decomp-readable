@@ -34,20 +34,20 @@ Object* ConsoleNativeUIMenu_ctor(Object* apThis)
 // @f4 0x141263360
 namespace ns_ConsoleNativeUIMenu_ProcessMessage {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t ConsoleNativeUIMenu_ProcessMessage(char* arg0, char* arg1)
+uint32_t ConsoleNativeUIMenu_ProcessMessage(char* self, char* arMessage)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg1 + 0x10));
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((arMessage + 0x10));
     if (value1 == 5) {
-        uint8_t value2 = *reinterpret_cast<uint8_t*>((arg0 + 0xE0));
+        uint8_t value2 = *reinterpret_cast<uint8_t*>((self + 0xE0));
         if (value2 == 0) {
-            char* value3 = *reinterpret_cast<char**>(arg1);
-            char* result4 = (*reinterpret_cast<char* (***)(char*)>(arg1))[2](arg1);
+            char* value3 = *reinterpret_cast<char**>(arMessage);
+            char* result4 = (*reinterpret_cast<char* (***)(char*)>(arMessage))[2](arMessage);
             char* value5 = *reinterpret_cast<char**>((result4 + 0x18));
             uint32_t value6 = *reinterpret_cast<uint32_t*>(value5);
             if (value6 == 6) {
                 uint32_t value7 = *reinterpret_cast<uint32_t*>((value5 + 0x8));
                 if (value7 == 0x10) {
-                    *reinterpret_cast<uint8_t*>((arg0 + 0xE0)) = 1;
+                    *reinterpret_cast<uint8_t*>((self + 0xE0)) = 1;
                     return 2;
                 }
                 return 0;

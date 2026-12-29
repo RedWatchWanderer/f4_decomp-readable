@@ -47,10 +47,10 @@ void BGSChargenUtils::ResetHead()
     uint32_t v4;
     uint32_t SVar5;
     uint8_t *v6;
-    uint32_t v7;
+    uint32_t index;
     uint8_t *v8;
     uint32_t HVar9;
-    int64_t v10;
+    int64_t index2;
 
     v4 = ((::BGSChargenUtils *)(self))->GetHairColorDefaultIndex();
     if ((v4 < *(uint32_t *)(self + 0x88)) && (v1 = *(uint8_t **)(*(int64_t *)(self + 0x78) + (uint64_t)v4 * 8), v1 != (uint8_t *)0x0)) {
@@ -73,17 +73,17 @@ void BGSChargenUtils::ResetHead()
             SVar5 = ((uint32_t)(((::TESActorBase *)(*(uint8_t **)(self + 0x60)))->GetSex()));
             v6 = ((uint8_t *)(((::TESRace *)(this_00))->GetDefaultHeadPart((::SEX)(SVar5), (::BGSHeadPart::HeadPartType)(HVar9))));
             v4 = 0xffffffff;
-            v7 = 0;
+            index = 0;
             if (*(uint32_t *)(v8 + 0x10) != 0) {
-                v10 = 0;
+                index2 = 0;
                 do {
                     if (v4 != 0xffffffff) break;
-                    if (*(uint8_t **)(v10 + *(int64_t *)v8) == v6) {
-                        v4 = v7;
+                    if (*(uint8_t **)(index2 + *(int64_t *)v8) == v6) {
+                        v4 = index;
                     }
-                    v7 = v7 + 1;
-                    v10 = v10 + 8;
-                } while (v7 < *(uint32_t *)(v8 + 0x10));
+                    index = index + 1;
+                    index2 = index2 + 8;
+                } while (index < *(uint32_t *)(v8 + 0x10));
             }
             BGSChargenUtils_SetHeadPart(self,HVar9,v4);
         }

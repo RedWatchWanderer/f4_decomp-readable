@@ -79,10 +79,10 @@ class NiAVObject
 public:
     void* m_vftable;
     void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
+    void* m_kName_pData;
+    void* m_spControllers_m_pObject;
+    void* pExtra;
+    void* m_pkParent;
     void* unk30;
     void* unk38;
     void* unk40;
@@ -106,9 +106,9 @@ public:
     void* unkE8;
     void* unkF0;
     void* unkF8;
-    void* unk100;
-    void* unk108;
-    void* unk110;
+    void* m_spCollisionObject_m_pObject;
+    void* m_uFlags_Flags;
+    void* uiUserData;
     void* unk118;
     NiTObjectArray<NiAVObject*> m_kChildren;
 };

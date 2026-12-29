@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "shared/ManagedObject.h"
+#include "fields/MapMarkerData.h"
 
 // @f4 0x1400de7f0
 namespace ns_MapMarkerData_ctor {
@@ -134,8 +135,8 @@ void MapMarkerData_Copy(Object* apThis, Arg1* apArg1)
 {
 	apThis->V6();
 	apThis->u10 = (unsigned char)apArg1->u10;
-	unsigned short v0 = apArg1->u12;
-	apThis->u12 = (unsigned short)v0;
+	unsigned short u122 = apArg1->u12;
+	apThis->u12 = (unsigned short)u122;
 }
 }   // namespace ns_MapMarkerData_Copy
 
@@ -151,15 +152,15 @@ bool MapMarkerData_Compare(void* apArg1, void* apArg2)
         return true;
     }
 
-    uint8_t flag1 = *(uint8_t*)((uint8_t*)apArg1 + 0x10);
-    uint8_t flag2 = *(uint8_t*)((uint8_t*)apArg2 + 0x10);
+    uint8_t flag1 = ((fields::MapMarkerData *)apArg1)->cFlags;
+    uint8_t flag2 = ((fields::MapMarkerData *)apArg2)->cFlags;
     if (flag1 != flag2)
     {
         return true;
     }
 
-    uint16_t type1 = *(uint16_t*)((uint8_t*)apArg1 + 0x12);
-    uint16_t type2 = *(uint16_t*)((uint8_t*)apArg2 + 0x12);
+    uint16_t type1 = ((fields::MapMarkerData *)apArg1)->sType;
+    uint16_t type2 = ((fields::MapMarkerData *)apArg2)->sType;
     if (type1 != type2)
     {
         return true;
@@ -184,10 +185,10 @@ struct vc0 {
 };
 
 
-void MapMarkerData_GetLocationName(__int64 a0)
+void MapMarkerData_GetLocationName(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s8();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s8();
     return;
 }
 }   // namespace ns_MapMarkerData_GetLocationName

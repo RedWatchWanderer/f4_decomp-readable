@@ -48,15 +48,15 @@ void futSetLastError(FutErrorCodeE aeCode, std::string aMessage);
 class FutBinaryFileC {
 public:
     virtual ~FutBinaryFileC();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void openForRead();
+    virtual void openForOverwrite();
     virtual bool openForUpdate(const std::string& fname);
-    virtual void Unk20();
-    virtual void Unk28();
+    virtual void openForAppend();
+    virtual void writeHeader();
     virtual bool read(void* apData, unsigned int auiSize, unsigned int auiNum);
-    virtual void Unk38();
+    virtual void write();
     virtual void Unk40();
-    virtual void Unk48();
+    virtual void seek();
     virtual void close();
 
     std::string m_fname;   // 08

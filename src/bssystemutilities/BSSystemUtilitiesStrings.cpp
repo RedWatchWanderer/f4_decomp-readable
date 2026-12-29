@@ -55,10 +55,10 @@ struct vc0 {
 };
 
 
-void BSSystemUtilitiesStrings_Initialize(__int64 a0)
+void BSSystemUtilitiesStrings_Initialize(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s2();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s2();
     return;
 }
 }   // namespace ns_BSSystemUtilitiesStrings_Initialize
@@ -134,11 +134,11 @@ void StringTable::SetString(int index, const char* text)
 namespace ns_BSSystemUtilitiesStrings_ctor {
 extern unsigned char BSSystemUtilitiesStrings_vftable[];
 
-uint64_t BSSystemUtilitiesStrings_ctor(uint64_t arg1)
+uint64_t BSSystemUtilitiesStrings_ctor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSSystemUtilitiesStrings_vftable);
-    __stosq(reinterpret_cast<unsigned __int64*>(arg1 + 0x8), static_cast<unsigned __int64>(static_cast<uint64_t>(0)), static_cast<uint64_t>(16));
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSSystemUtilitiesStrings_vftable);
+    __stosq(reinterpret_cast<unsigned __int64*>(self + 0x8), static_cast<unsigned __int64>(static_cast<uint64_t>(0)), static_cast<uint64_t>(16));
+    return self;
 }
 }   // namespace ns_BSSystemUtilitiesStrings_ctor
 

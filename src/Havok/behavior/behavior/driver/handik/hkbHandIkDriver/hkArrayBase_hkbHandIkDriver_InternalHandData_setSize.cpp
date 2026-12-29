@@ -2,7 +2,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 class hkbHandle:public hkReferencedObject {public:
- unsigned __int64 field10;void* field18;unsigned __int64 field20,field28;
+ unsigned __int64 m_frame;void* field18;unsigned __int64 field20,field28;
  hkbHandle():field18(0){}
  virtual ~hkbHandle();
 };

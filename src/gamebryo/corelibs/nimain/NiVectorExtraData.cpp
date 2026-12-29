@@ -36,8 +36,8 @@ void NiVectorExtraData_CopyMembers(Object* apThis, Arg1* apArg1)
 	apArg1->u18 = apThis->u18;
 	apArg1->u1c = apThis->u1c;
 	apArg1->u20 = apThis->u20;
-	unsigned int v0 = apThis->u24;
-	apArg1->u24 = v0;
+	unsigned int u242 = apThis->u24;
+	apArg1->u24 = u242;
 }
 }   // namespace ns_NiVectorExtraData_CopyMembers
 

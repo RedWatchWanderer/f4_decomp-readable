@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "stddef.h"
 
 class TESObjectREFR;
 class Actor;
@@ -103,7 +104,7 @@ struct ActorMovementData
     ActorMovementData();
 
     char unk00[0x18];
-    float unk18;
+    float HandlerData_RotationSpeed_z;
     char unk1C[0x2c];
 };
 
@@ -294,7 +295,7 @@ void BSDirectAtModifierInterface::GetTargetInfoImpl(const hkbContext& arContext,
                         ActorMovementData moveData;
                         if (pPlayer_2->currentProcess != 0) {
                             pPlayer_2->currentProcess->GetMovementOutputData(moveData);
-                            angles.z += BSTSingletonSDMBase_pinstanceS_VATS->GetPlayerUpdateMult() * (GetFrameDelta() * moveData.unk18);
+                            angles.z += BSTSingletonSDMBase_pinstanceS_VATS->GetPlayerUpdateMult() * (GetFrameDelta() * moveData.HandlerData_RotationSpeed_z);
                         }
                     }
                     MovementUtils::ComputeDirectionFromEulerAngles(angles, dir);

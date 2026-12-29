@@ -21,19 +21,19 @@ void hkStringPtr_operator_assign_char(unsigned __int64, void*, float);
 
 unsigned char BSRandomAlarmModifier_isValid(Object* apThis, void*, unsigned __int64 auiArg2)
 {
-	float v0 = apThis->f58;
-	if (v0 < 0.0f)
+	float f582 = apThis->f58;
+	if (f582 < 0.0f)
 	{
 	hkStringPtr_operator_assign_char(auiArg2, str_m_alarmTimeSecondsMin_must_be_greater_th, 0.0f);
 	return 0;
 	}
-	float v1 = apThis->f5c;
-	if (v1 < 0.0f)
+	float f5c2 = apThis->f5c;
+	if (f5c2 < 0.0f)
 	{
 	hkStringPtr_operator_assign_char(auiArg2, str_m_alarmTimeSecondsMax_must_be_greater_th, 0.0f);
 	return 0;
 	}
-	if (v0 > v1)
+	if (f582 > f5c2)
 	{
 	hkStringPtr_operator_assign_char(auiArg2, str_m_alarmTimeSecondsMin_must_be_less_than, 0.0f);
 	return 0;

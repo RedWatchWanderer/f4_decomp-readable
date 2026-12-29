@@ -300,18 +300,18 @@ ArrayCopy* BSBitField_BSBitFieldHeapAllocator_ctor_BGSTerrainVisibilityData(Arra
 namespace ns_BSBitField_BSBitFieldHeapAllocator_ctor_uint {
 uint64_t BSBitFieldHeapAllocator_Allocate(uint64_t, uint32_t);
 
-uint64_t BSBitField_BSBitFieldHeapAllocator_ctor_uint(uint64_t arg1, uint64_t arg2)
+uint64_t BSBitField_BSBitFieldHeapAllocator_ctor_uint(uint64_t self, uint64_t auiSize)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = ((static_cast<uint32_t>(arg2) + 0x1f) >> 5);
-    if (((static_cast<uint32_t>(arg2) + 0x1f) >> 5) <= 1) {
-        return arg1;
+    *reinterpret_cast<uint64_t*>(self) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>(self + 0x10) = ((static_cast<uint32_t>(auiSize) + 0x1f) >> 5);
+    if (((static_cast<uint32_t>(auiSize) + 0x1f) >> 5) <= 1) {
+        return self;
     }
-    BSBitFieldHeapAllocator_Allocate(arg1, ((static_cast<uint32_t>(arg2) + 0x1f) >> 5));
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value5;
-    return arg1;
+    BSBitFieldHeapAllocator_Allocate(self, ((static_cast<uint32_t>(auiSize) + 0x1f) >> 5));
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = value5;
+    return self;
 }
 }   // namespace ns_BSBitField_BSBitFieldHeapAllocator_ctor_uint
 
@@ -472,15 +472,15 @@ void BSBitField_BSBitFieldHeapAllocator_DestroyArray(Object* apThis)
 namespace ns_BSBitField_BSBitFieldHeapAllocator_InitArray {
 uint64_t BSBitFieldHeapAllocator_Allocate(uint64_t, uint32_t);
 
-void BSBitField_BSBitFieldHeapAllocator_InitArray(uint64_t arg1, uint64_t arg2)
+void BSBitField_BSBitFieldHeapAllocator_InitArray(uint64_t self, uint64_t auiSize)
 {
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = ((static_cast<uint32_t>(arg2) + 0x1f) >> 5);
-    if (((static_cast<uint32_t>(arg2) + 0x1f) >> 5) <= 1) {
+    *reinterpret_cast<uint32_t*>(self + 0x10) = ((static_cast<uint32_t>(auiSize) + 0x1f) >> 5);
+    if (((static_cast<uint32_t>(auiSize) + 0x1f) >> 5) <= 1) {
         return;
     }
-    BSBitFieldHeapAllocator_Allocate(arg1, ((static_cast<uint32_t>(arg2) + 0x1f) >> 5));
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value3;
+    BSBitFieldHeapAllocator_Allocate(self, ((static_cast<uint32_t>(auiSize) + 0x1f) >> 5));
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = value3;
     return;
 }
 }   // namespace ns_BSBitField_BSBitFieldHeapAllocator_InitArray

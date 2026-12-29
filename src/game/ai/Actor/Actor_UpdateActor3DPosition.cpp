@@ -11,6 +11,7 @@
 #include "MagicTarget.h"
 #include "BSExtraData.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
+#include "stddef.h"
 
 class NiNode;
 class BSFadeNode;
@@ -197,12 +198,10 @@ public:
     unsigned char pad010c[0x4];
 };
 
-#if defined(__clang__) && defined(_WIN32)
-static_assert(__builtin_offsetof(TESObjectREFR, pParentCell) == 0xb8, "parent cell");
-static_assert(__builtin_offsetof(TESObjectREFR, data.Location) == 0xd0, "position");
-static_assert(__builtin_offsetof(TESObjectREFR, spExtraList) == 0x100, "extra data");
+static_assert(offsetof(TESObjectREFR, pParentCell) == 0xb8, "parent cell");
+static_assert(offsetof(TESObjectREFR, data.Location) == 0xd0, "position");
+static_assert(offsetof(TESObjectREFR, spExtraList) == 0x100, "extra data");
 static_assert(sizeof(TESObjectREFR) == 0x110, "actor base");
-#endif
 
 // Actor: the shared header gives the layout but neither the virtual table nor the two members this function needs.
 // The bases are the shared ones, so ActorState's bitfields keep their offsets (ActorState at 0x128).

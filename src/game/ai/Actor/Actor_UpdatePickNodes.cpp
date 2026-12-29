@@ -16,6 +16,7 @@
 #include <stdlib.h>
 #include <math.h>
 #include "NiPointer.h"
+#include "stddef.h"
 
 class hknpCollisionFilter;
 struct hknpQueryFilterData {
@@ -122,12 +123,10 @@ class NiNode : public NiAVObject {
     NiAVObject *GetAt(unsigned int i) const { return usSize > i ? pChildren[i] : 0; }
 };
 
-#if defined(__clang__) && defined(_WIN32)
-static_assert(__builtin_offsetof(NiAVObject, name) == 0x10, "node name");
-static_assert(__builtin_offsetof(NiAVObject, world) == 0x70, "world transform");
-static_assert(__builtin_offsetof(NiNode, pChildren) == 0x128, "children");
-static_assert(__builtin_offsetof(NiNode, usSize) == 0x132, "child count");
-#endif
+static_assert(offsetof(NiAVObject, name) == 0x10, "node name");
+static_assert(offsetof(NiAVObject, world) == 0x70, "world transform");
+static_assert(offsetof(NiNode, pChildren) == 0x128, "children");
+static_assert(offsetof(NiNode, usSize) == 0x132, "child count");
 
 extern float fBS2HkScaleSC_Actor;
 

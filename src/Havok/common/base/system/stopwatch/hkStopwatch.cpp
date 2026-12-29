@@ -32,20 +32,20 @@ namespace ns_hkStopwatch_secondsFromTicks {
 extern void hkStopwatch_divide64(uint64_t, uint64_t);
 extern uint64_t hkSystemClock_getTicksPerSecond(void);
 
-void hkStopwatch_secondsFromTicks(uint64_t argument1)
+void hkStopwatch_secondsFromTicks(uint64_t ticks)
 {
-  uint64_t value1;
+  uint64_t ticksPerSecond;
 
-  value1 = hkSystemClock_getTicksPerSecond();
-  hkStopwatch_divide64((uint64_t)(argument1), (uint64_t)(value1));
+  ticksPerSecond = hkSystemClock_getTicksPerSecond();
+  hkStopwatch_divide64((uint64_t)(ticks), (uint64_t)(ticksPerSecond));
   return;
 }
 }   // namespace ns_hkStopwatch_secondsFromTicks
 
 // @f4 0x141a77340
 namespace ns_hkStopwatch_divide64 {
-float hkStopwatch_divide64(int64_t argument1,int64_t argument2)
+float hkStopwatch_divide64(int64_t a,int64_t b)
 {
-  return (float)((double)argument1 / (double)argument2);
+  return (float)((double)a / (double)b);
 }
 }   // namespace ns_hkStopwatch_divide64

@@ -6,17 +6,17 @@
 namespace ns_BGSSceneActionTimer_StartAction {
 float CombatFormulas_GetRandomBetween(float, float);
 
-float BGSSceneActionTimer_StartAction(uint64_t arg1)
+float BGSSceneActionTimer_StartAction(uint64_t self)
 {
-    const float value61 = *reinterpret_cast<const float*>(arg1 + 0x20);
-    const float value111 = *reinterpret_cast<const float*>(arg1 + 0x24);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x14) = (*reinterpret_cast<const uint8_t*>(arg1 + 0x14) | 1);
-    *reinterpret_cast<float*>(arg1 + 0x30) = value61;
+    const float value61 = *reinterpret_cast<const float*>(self + 0x20);
+    const float value111 = *reinterpret_cast<const float*>(self + 0x24);
+    *reinterpret_cast<uint8_t*>(self + 0x14) = (*reinterpret_cast<const uint8_t*>(self + 0x14) | 1);
+    *reinterpret_cast<float*>(self + 0x30) = value61;
     if (value61 == value111) {
         return value111;
     } else {
         const float callResult331 = CombatFormulas_GetRandomBetween(value111, value61);
-        *reinterpret_cast<float*>(arg1 + 0x30) = callResult331;
+        *reinterpret_cast<float*>(self + 0x30) = callResult331;
         return callResult331;
     }
 }

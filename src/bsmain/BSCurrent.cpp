@@ -51,13 +51,13 @@ struct BSCurrent_Point_ctor_Struct {
     __m128 unk20;
 };
 
-extern "C" BSCurrent_Point_ctor_Struct* BSCurrent_Point_ctor(BSCurrent_Point_ctor_Struct* self, void* a2, const __m128* a3, const __m128* a4)
+extern "C" BSCurrent_Point_ctor_Struct* BSCurrent_Point_ctor(BSCurrent_Point_ctor_Struct* self, void* arPoint, const __m128* arInitialLinear, const __m128* arInitialAngular)
 {
-    __m128 v0 = *a3;
+    __m128 v0 = *arInitialLinear;
     _mm_store_ps(reinterpret_cast<float*>(&self->unk10), v0);
-    __m128 v1 = *a4;
+    __m128 v1 = *arInitialAngular;
     _mm_store_ps(reinterpret_cast<float*>(&self->unk20), v1);
-    __m128 v2 = _mm_load_ps(reinterpret_cast<const float*>(a2));
+    __m128 v2 = _mm_load_ps(reinterpret_cast<const float*>(arPoint));
     v2 = _mm_and_ps(v2, x1y1z1w0C);
     _mm_store_ps(reinterpret_cast<float*>(&self->unk00), v2);
     return self;

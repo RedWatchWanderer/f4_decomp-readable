@@ -66,8 +66,8 @@ unsigned __int64 BSThread_dtor(void*);
 void BSCompanionAutodiscover_dtor(Object* apThis)
 {
 	apThis->pVtable = BSCompanionAutodiscover_vftable;
-	unsigned __int64 r0 = BSThread_dtor(&apThis->k18);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 k182 = BSThread_dtor(&apThis->k18);
+	unsigned __int64 v0 = k182;
 	BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover = 0;
 }
 }   // namespace ns_BSCompanionAutodiscover_dtor

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "NiPoint3.h"
+#include "fields/ImageSpaceEffectUpsampleDynamicResolution.h"
 
 // @f4 0x1428d8da0
 namespace ns_ImageSpaceEffectUpsampleDynamicResolution_ctor {
@@ -96,7 +97,7 @@ void ImageSpaceShaderParam_SetPixelConstant_2(uint8_t*, int32_t, float, float, f
 
 bool ImageSpaceEffectUpsampleDynamicResolution_UpdateParams(uint8_t* self, uint8_t* a1)
 {
-    ImageSpaceShaderParam_SetPixelConstant_2((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x30)), 0, BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio, ((float)(int64_t)((uint32_t)(int64_t)((float)(int64_t)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiWidth * BSGraphics_gRenderTargetManager_fDynamicWidthRatio) - 1) / (float)(int64_t)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiWidth), ((float)(int64_t)((uint32_t)(int64_t)((float)(int64_t)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiHeight * BSGraphics_gRenderTargetManager_fDynamicHeightRatio) - 1) / (float)(int64_t)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiHeight));
+    ImageSpaceShaderParam_SetPixelConstant_2((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectUpsampleDynamicResolution *)self)->pEffectParamList_m_pBase), 0, BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio, ((float)(int64_t)((uint32_t)(int64_t)((float)(int64_t)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiWidth * BSGraphics_gRenderTargetManager_fDynamicWidthRatio) - 1) / (float)(int64_t)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiWidth), ((float)(int64_t)((uint32_t)(int64_t)((float)(int64_t)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiHeight * BSGraphics_gRenderTargetManager_fDynamicHeightRatio) - 1) / (float)(int64_t)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiHeight));
     return true;
 }
 }   // namespace ns_ImageSpaceEffectUpsampleDynamicResolution_UpdateParams

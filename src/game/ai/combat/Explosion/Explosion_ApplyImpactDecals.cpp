@@ -989,7 +989,7 @@ public:
     bool GetFlag(unsigned int auiBit) const { return ((uiFlags >> auiBit) & 1) != 0; }
 
     hknpClosestUniqueBodyIdHitCollector Collector;   // 0x110
-    uint64_t unk130;
+    uint64_t Collector_m_hits_m_data;
     uint64_t unk138;
     uint64_t unk140;
     uint64_t unk148;
@@ -1111,30 +1111,30 @@ public:
     uint64_t unk4e8;
     uint64_t unk4f0;
     uint64_t unk4f8;
-    uint64_t unk500;
+    uint64_t Collector_spLatentWorld_m_pntr;
     uint64_t unk508;
     uint64_t unk510;
     uint64_t unk518;
-    uint64_t unk520;
+    uint64_t hExplosionDBHandle_pEntry;
     uint64_t unk528;
     uint64_t unk530;
     uint64_t unk538;
     uint64_t unk540;
-    uint64_t unk548;
-    uint64_t unk550;
+    uint64_t TargetList_m_item;
+    uint64_t TargetList_m_pkNext;
     uint64_t unk558;
     uint64_t unk560;
     uint64_t unk568;
     uint64_t unk570;
     uint64_t unk578;
     uint64_t unk580;
-    uint64_t unk588;
+    uint64_t spLight_m_pObject;
     uint64_t unk590;
     uint64_t unk598;
-    uint64_t unk5a0;
-    uint64_t unk5a8;
-    uint64_t unk5b0;
-    uint64_t unk5b8;
+    uint64_t spActorCause_pPtr;
+    uint64_t pCaster;
+    uint64_t WeaponSource_pObject;
+    uint64_t WeaponSource_spInstanceData_pPtr;
     int iFrameCount;                 // 0x5c0
     int unk5c4;
     uint64_t unk5c8;

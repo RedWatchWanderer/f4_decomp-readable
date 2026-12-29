@@ -58,10 +58,10 @@ extern uint8_t str_DecalSpecSampler[];
 extern uint8_t str_SSRSampler[];
 extern uint8_t str_SSRBlendSampler[];
 
-uint8_t * BSDFCompositeShaderSamplers_GetString(uint32_t argument1)
+uint8_t * BSDFCompositeShaderSamplers_GetString(uint32_t auiIndex)
 
 {
-  switch(argument1) {
+  switch(auiIndex) {
   case 0:
     return str_DiffuseAlbedoSpecPowSampler;
   case 1:

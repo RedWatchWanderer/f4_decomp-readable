@@ -21,7 +21,7 @@ struct __declspec(align(16)) CallFrame
     int nvapiModuleId;
 };
 
-int NvAPI_DISP_GetCurrentVRRSettings(int arg1, void* arg2)
+int NvAPI_DISP_GetCurrentVRRSettings(int displayId, void* pVRRSettings)
 {
     CallFrame frame;
     frame.nvapiModuleId = 0;
@@ -53,7 +53,7 @@ int NvAPI_DISP_GetCurrentVRRSettings(int arg1, void* arg2)
     if (g_nvapi_callStart != 0)
         g_nvapi_callStart(0x38eb95d2, &frame.callStart);
 
-    frame.retCode = frame.cast(arg1, arg2);
+    frame.retCode = frame.cast(displayId, pVRRSettings);
 
     if (g_nvapi_callReturn != 0)
         g_nvapi_callReturn(0x38eb95d2, frame.callStart, frame.retCode);

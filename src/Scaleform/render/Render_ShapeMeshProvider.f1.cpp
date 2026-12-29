@@ -1798,22 +1798,22 @@ namespace ns_Scaleform_Render_ShapeDataInterface_CountPathEdges {
 typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
 extern uint64_t security_cookie;
 
-int Scaleform_Render_ShapeDataInterface_CountPathEdges(int64_t *argument1,uint64_t argument2)
+int Scaleform_Render_ShapeDataInterface_CountPathEdges(int64_t *self,uint64_t pos)
 {
   int value1;
-  int value2;
+  int index;
   uint8_t buffer48 [32];
   uint8_t buffer28 [24];
   uint64_t frame10;
 
   frame10 = security_cookie ^ (uint64_t)buffer48;
-  value2 = 0;
-  value1 = (int32_t)(((Callback3R)(*(uint64_t *)(*argument1 + 0x48)))((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(buffer28)));
+  index = 0;
+  value1 = (int32_t)(((Callback3R)(*(uint64_t *)(*self + 0x48)))((uint64_t)(self), (uint64_t)(pos), (uint64_t)(buffer28)));
   while (value1 != 0) {
-    value2 = value2 + 1;
-    value1 = (int32_t)(((Callback3R)(*(uint64_t *)(*argument1 + 0x48)))((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(buffer28)));
+    index = index + 1;
+    value1 = (int32_t)(((Callback3R)(*(uint64_t *)(*self + 0x48)))((uint64_t)(self), (uint64_t)(pos), (uint64_t)(buffer28)));
   }
-  return value2;
+  return index;
 }
 }   // namespace ns_Scaleform_Render_ShapeDataInterface_CountPathEdges
 

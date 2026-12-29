@@ -559,7 +559,7 @@ size_t Scaleform_Render_ImageData_GetFormatScanlineCount(uint32_t x, uint32_t he
 typedef void (*RowFunc)(unsigned char* dst, unsigned char* src, size_t bytes, void* arg1, void* arg2);
 
 void Scaleform_Render_ConvertImagePlane(Image* dest, Image* source, uint32_t x, uint32_t y,
-                   RowFunc func, void* arg1, void* arg2)
+                   RowFunc func, void* pcolorMap, void* scanlineArg)
 {
     uint64_t width = Scaleform_Render_ImageData_GetFormatBitsPerPixel(x, y);
     size_t rows = Scaleform_Render_ImageData_GetFormatScanlineCount(x, source->height, y);
@@ -567,7 +567,7 @@ void Scaleform_Render_ConvertImagePlane(Image* dest, Image* source, uint32_t x, 
     unsigned char* dst = dest->data;
     for (; rows != 0; --rows)
     {
-        func(dst, src, (source->pixelBits * width) >> 3, arg1, arg2);
+        func(dst, src, (source->pixelBits * width) >> 3, pcolorMap, scanlineArg);
         src += source->stride;
         dst += dest->stride;
     }

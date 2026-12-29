@@ -89,8 +89,8 @@ public:
     uint8_t unk42;
     uint8_t unk43;
     uint8_t cCellState;          // 0x44
-    uint8_t unk45;
-    uint8_t unk46;
+    uint8_t bAutoWaterLoaded;
+    uint8_t bCellDetached;
     uint8_t unk47;
     ExtraDataList* pExtraList;   // 0x48
 };
@@ -340,15 +340,15 @@ namespace FOIslandActivationListener {
 class bhkWorld {
 public:
     virtual ~bhkWorld();
-    virtual void Unk08(); virtual void Unk10(); virtual void Unk18(); virtual void Unk20(); virtual void Unk28();
-    virtual void Unk30(); virtual void Unk38(); virtual void Unk40(); virtual void Unk48(); virtual void Unk50();
-    virtual void Unk58(); virtual void Unk60(); virtual void Unk68(); virtual void Unk70(); virtual void Unk78();
-    virtual void Unk80(); virtual void Unk88(); virtual void Unk90(); virtual void Unk98(); virtual void UnkA0();
-    virtual void UnkA8(); virtual void UnkB0(); virtual void UnkB8(); virtual void UnkC0(); virtual void UnkC8();
-    virtual void UnkD0(); virtual void UnkD8(); virtual void UnkE0(); virtual void UnkE8(); virtual void UnkF0();
-    virtual void UnkF8(); virtual void Unk100(); virtual void Unk108(); virtual void Unk110(); virtual void Unk118();
-    virtual void Unk120(); virtual void Unk128(); virtual void Unk130(); virtual void Unk138();
-    virtual void Unk140(bool abUnk);
+    virtual void DeleteThis(); virtual void GetRTTI(); virtual void Unk18(); virtual void Unk20(); virtual void IsSwitchNode();
+    virtual void IsFadeNode(); virtual void IsMultiBoundNode(); virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape();
+    virtual void IsDynamicTriShape(); virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape(); virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom(); virtual void IsLight();
+    virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody(); virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary();
+    virtual void IsEqual(); virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager();
+    virtual void Update(bool abUnk);
 
     static void SetDeltaTime(float afDelta, bool abUnk, bool abUnk2);
 
@@ -690,7 +690,7 @@ public:
     uint64_t unk82e8;
     uint64_t unk82f0;
     uint64_t unk82f8;
-    uint64_t unk8300;
+    uint64_t StateRing_ProcessCursor;
     uint64_t unk8308;
     uint64_t unk8310;
     uint64_t unk8318;
@@ -894,7 +894,7 @@ void BGSSaveLoadManager::EndLoadGame()
         }
 
         bhkWorld::SetDeltaTime(1.0f / 30.0f, false, false);
-        pHavokWorld->Unk140(false);
+        pHavokWorld->Update(false);
 
         hknpWorld* pWorld = pHavokWorld->GetWorld();
         hknpEventHandlerInput eventInput;

@@ -6,24 +6,25 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "BSSpinLock.h"
+#include "fields/BGSDirectionalAmbientLightingColors.h"
 
 // @f4 0x14018b4c0
 namespace ns_BGSDirectionalAmbientLightingColors_ctor {
-uint64_t * BGSDirectionalAmbientLightingColors_ctor(uint64_t *argument1)
+uint64_t * BGSDirectionalAmbientLightingColors_ctor(uint64_t *self)
 
 {
 
-  *argument1 = 0xffffff00ffffff;
+  *self = 0xffffff00ffffff;
 
-  argument1[1] = 0xffffff00ffffff;
+  self[1] = 0xffffff00ffffff;
 
-  argument1[2] = 0xffffff00ffffff;
+  self[2] = 0xffffff00ffffff;
 
-  *(uint32_t *)(argument1 + 3) = 0;
+  *(uint32_t *)(self + 3) = 0;
 
-  *(uint32_t *)((int64_t)argument1 + 0x1c) = 0x3f800000;
+  *(uint32_t *)&((fields::BGSDirectionalAmbientLightingColors *)self)->fFresnelPower = 0x3f800000;
 
-  return argument1;
+  return self;
 
 }
 }   // namespace ns_BGSDirectionalAmbientLightingColors_ctor
@@ -64,10 +65,10 @@ extern "C" {
     int32_t memcmp_2(const void* param1, const void* param2, size_t param3);
 }
 
-bool BGSDirectionalAmbientLightingColors_Compare(const void* param_rdi, const void* param_rsi, const void* param_rdx)
+bool BGSDirectionalAmbientLightingColors_Compare(const void* self, const void* aComp, const void* param_rdx)
 {
     uint32_t compare_size = 0x20;
-    int32_t result = memcmp_2(param_rdi, param_rsi, compare_size);
+    int32_t result = memcmp_2(self, aComp, compare_size);
 
     return (result != 0);
 }

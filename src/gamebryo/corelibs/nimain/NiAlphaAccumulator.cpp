@@ -32,8 +32,8 @@ void NiAlphaAccumulator_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	NiBackToFrontAccumulator_CopyMembers();
 	apArg1->u50 = (unsigned char)apThis->u50;
-	unsigned char v0 = apThis->u51;
-	apArg1->u51 = (unsigned char)v0;
+	unsigned char u512 = apThis->u51;
+	apArg1->u51 = (unsigned char)u512;
 }
 }   // namespace ns_NiAlphaAccumulator_CopyMembers
 

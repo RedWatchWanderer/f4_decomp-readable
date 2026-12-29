@@ -39,7 +39,7 @@ extern uint64_t nsUIUtils_pModdedInstanceData;
 
 uint8_t ConditionCheckParams_ctor_TESForm(uint8_t *, uint8_t *, uint8_t *, uint8_t *);
 
-void RobotModMenu_lambda_7a8aad27_operator_call(uint64_t *a1,uint8_t *a2)
+void RobotModMenu_lambda_7a8aad27_operator_call(uint64_t *self,uint8_t *apMod)
 {
     uint8_t *v1;
     bool v2;
@@ -50,16 +50,16 @@ void RobotModMenu_lambda_7a8aad27_operator_call(uint64_t *a1,uint8_t *a2)
     uint8_t se8[112];
     uint8_t s78[112];
 
-    if (a2 != (uint8_t *)0x0) {
-        v3 = ((uint8_t *)(::BGSConstructibleObject::FindRecipe((::TESForm const *)(a2))));
-        (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)*a1 + 0x218)))(*a1);
+    if (apMod != (uint8_t *)0x0) {
+        v3 = ((uint8_t *)(::BGSConstructibleObject::FindRecipe((::TESForm const *)(apMod))));
+        (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)*self + 0x218)))(*self);
         ConditionCheckParams_ctor_TESForm(se8,pPlayer_2,pPlayer_2,(uint8_t *)0x0);
         v2 = ((::TESCondition *)((uint8_t *)(v3 + 0x58)))->IsTrueForAllButFunction(*(::ConditionCheckParams *)(se8), 0x11c0);
         if (v2) {
-            ::BSCRC32::GenerateCRC(*(unsigned int *)(home_10), (uint64_t)a2, 0);
+            ::BSCRC32::GenerateCRC(*(unsigned int *)(home_10), (uint64_t)apMod, 0);
             if (((BuildABot_SelectionDirectionalExcludedMods_pTable != 0) && (v4 = (int64_t *)((uint64_t)(BuildABot_SelectionDirectionalExcludedMods_uiSize - 1U & home_10[0]) * 0x10 + BuildABot_SelectionDirectionalExcludedMods_pTable), v4 != (int64_t *)0x0)) && (v4[1] != 0)) {
                 do {
-                    if ((uint8_t *)*v4 == a2) goto LAB;
+                    if ((uint8_t *)*v4 == apMod) goto LAB;
                     v4 = (int64_t *)v4[1];
                 } while ((v4 != (int64_t *)0x0) && (v4 != (int64_t *)BuildABot_SelectionDirectionalExcludedMods_pTerminator));
             }
@@ -69,7 +69,7 @@ void RobotModMenu_lambda_7a8aad27_operator_call(uint64_t *a1,uint8_t *a2)
 LAB:
             v2 = false;
         }
-        ConditionCheckParams_ctor_TESForm (s78,*(uint8_t **)a1[1],*(uint8_t **)a1[1],(uint8_t *)0x0);
+        ConditionCheckParams_ctor_TESForm (s78,*(uint8_t **)self[1],*(uint8_t **)self[1],(uint8_t *)0x0);
         if ((v2) && (v2 = ((::TESCondition *)((uint8_t *)(v3 + 0x58)))->IsTrueForAllButFunction(*(::ConditionCheckParams *)(s78), 0x11c0), v2)) {
             v2 = true;
         }
@@ -78,12 +78,12 @@ LAB:
         }
         nsUIUtils_pModdedObject = 0;
         nsUIUtils_pModdedInstanceData = 0;
-        if (((v2) || ((*(uint8_t **)a1[2] != (uint8_t *)0x0 && (*(uint8_t **)a1[2] == a2)))) && (v3 = ((uint8_t *)(::BGSConstructibleObject::FindRecipe((::TESForm const *)(a2)))), v3 != (uint8_t *)0x0)) {
-            v1 = *(uint8_t **)(*(int64_t *)a1[1] + 0x100);
-            v5 = (uint8_t *)(*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)*a1 + 0xf0)))(*a1);
-            v2 = ((::BGSMod::Attachment::Mod *)((uint8_t *)a2))->CanBeUsedOnForm((::TESForm *)(v5), *(::ExtraDataList const *)(v1));
+        if (((v2) || ((*(uint8_t **)self[2] != (uint8_t *)0x0 && (*(uint8_t **)self[2] == apMod)))) && (v3 = ((uint8_t *)(::BGSConstructibleObject::FindRecipe((::TESForm const *)(apMod)))), v3 != (uint8_t *)0x0)) {
+            v1 = *(uint8_t **)(*(int64_t *)self[1] + 0x100);
+            v5 = (uint8_t *)(*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)*self + 0xf0)))(*self);
+            v2 = ((::BGSMod::Attachment::Mod *)((uint8_t *)apMod))->CanBeUsedOnForm((::TESForm *)(v5), *(::ExtraDataList const *)(v1));
             if (v2) {
-                *(uint8_t *)a1[3] = 1;
+                *(uint8_t *)self[3] = 1;
             }
         }
     }

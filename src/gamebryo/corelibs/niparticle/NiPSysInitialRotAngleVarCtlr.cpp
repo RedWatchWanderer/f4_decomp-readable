@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysInitialRotAngleVarCtlr in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "shared/DispatchObject.h"
+#include "fields/NiPSysRotationModifier.h"
 
 // @f4 0x141c742f0
 namespace ns_NiPSysInitialRotAngleVarCtlr_CreateClone {
@@ -169,11 +170,11 @@ struct Host {
 
 extern "C" bool NiPSysModifierCtlr_InterpTargetIsCorrectType(Host* self, Arg2* arg2);
 
-bool NiPSysInitialRotAngleVarCtlr_InterpTargetIsCorrectType(Host* self, Arg2* arg2) {
-    if (!NiPSysModifierCtlr_InterpTargetIsCorrectType(self, arg2)) {
+bool NiPSysInitialRotAngleVarCtlr_InterpTargetIsCorrectType(Host* self, Arg2* pkTarget) {
+    if (!NiPSysModifierCtlr_InterpTargetIsCorrectType(self, pkTarget)) {
         return false;
     }
-    for (Node* n = arg2->head; n; ) {
+    for (Node* n = pkTarget->head; n; ) {
         Item** pItem = &n->item;
         n = n->next;
         Item* item = *pItem;
@@ -318,9 +319,9 @@ const NiRTTI* NiPSysInitialRotAngleVarCtlr::GetRTTI() const
 namespace ns_NiPSysRotationModifier_SetInitialRotAngleVar {
 // movss dword ptr [rcx + 0x3c], xmm1. // src: reasoned name
 
-void NiPSysRotationModifier_SetInitialRotAngleVar(void* self, float a1)
+void NiPSysRotationModifier_SetInitialRotAngleVar(void* self, float fInitialRotAngleVar)
 {
-    *(float*)((char*)self + 0x3c) = a1;
+    ((fields::NiPSysRotationModifier *)self)->m_fInitialRotAngleVar = fInitialRotAngleVar;
 }
 }   // namespace ns_NiPSysRotationModifier_SetInitialRotAngleVar
 

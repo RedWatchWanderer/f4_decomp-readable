@@ -21,7 +21,7 @@ extern DisplaySettingsFn nvapi_vtbl_562;
 
 _NvAPI_Status ValidateModuleHandle(_NVAPI_MODULE_ID);
 
-_NvAPI_Status NvAPI_DRS_RestoreProfileDefaultSetting(uint64_t a1, uint64_t a2, uint32_t a3)
+_NvAPI_Status NvAPI_DRS_RestoreProfileDefaultSetting(uint64_t hSession, uint64_t hProfile, uint32_t settingId)
 {
     DisplaySettingsFn cast;
     uint64_t callStart;
@@ -51,7 +51,7 @@ _NvAPI_Status NvAPI_DRS_RestoreProfileDefaultSetting(uint64_t a1, uint64_t a2, u
     if (g_nvapi_callStart != 0)
         g_nvapi_callStart(0x53f0381eu, &callStart);
 
-    retCode = cast(a1, a2, a3);
+    retCode = cast(hSession, hProfile, settingId);
     if (g_nvapi_callReturn != 0)
         g_nvapi_callReturn(0x53f0381eu, callStart, retCode);
 

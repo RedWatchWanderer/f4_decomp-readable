@@ -51,17 +51,17 @@ uint64_t BSListenSocket_Initialize(uint64_t);
 
 extern unsigned char BSListenSocket_vftable[];
 
-uint64_t BSListenSocket_ctor_BSFixedString(uint64_t arg1, uint64_t arg2, uint16_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6)
+uint64_t BSListenSocket_ctor_BSFixedString(uint64_t self, uint64_t arsname, uint16_t aPort, uint32_t aAcceptTimeout, uint32_t aSendTimeout, uint32_t aReceiveTimeout)
 {
     BSSocket_ctor();
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSListenSocket_vftable);
-    BSFixedString_ctor_2(arg1 + 0x10, arg2);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x20) = arg5;
-    *reinterpret_cast<uint16_t*>(arg1 + 0x18) = static_cast<uint16_t>(static_cast<uint32_t>(arg3));
-    *reinterpret_cast<uint32_t*>(arg1 + 0x24) = arg6;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x1c) = arg4;
-    BSListenSocket_Initialize(arg1);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSListenSocket_vftable);
+    BSFixedString_ctor_2(self + 0x10, arsname);
+    *reinterpret_cast<uint32_t*>(self + 0x20) = aSendTimeout;
+    *reinterpret_cast<uint16_t*>(self + 0x18) = static_cast<uint16_t>(static_cast<uint32_t>(aPort));
+    *reinterpret_cast<uint32_t*>(self + 0x24) = aReceiveTimeout;
+    *reinterpret_cast<uint32_t*>(self + 0x1c) = aAcceptTimeout;
+    BSListenSocket_Initialize(self);
+    return self;
 }
 }   // namespace ns_BSListenSocket_ctor_BSFixedString
 

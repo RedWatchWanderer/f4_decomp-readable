@@ -45,12 +45,11 @@ uint8_t * * Scaleform_GFx_AS3_MultinameHash_Get_ASString(uint8_t *, uint8_t *, u
 
     if (*(uint8_t **)(a3 + 0x28) != (uint8_t *)0x0) {
         v1 = ((uint8_t * *)(((::Scaleform::GFx::AS3::VMAppDomain *)(*(uint8_t **)(a3 + 0x28)))->GetClassTrait(*(::Scaleform::GFx::ASString const *)(a1), *(::Scaleform::GFx::AS3::Instances::fl::Namespace const *)(a2))));
-        if (v1 != (uint8_t **)0x0) goto LAB;
+        if (v1 != (uint8_t **)0x0) return (::Scaleform::GFx::AS3::ClassTraits::Traits *)(*v1);
     }
     v1 = Scaleform_GFx_AS3_MultinameHash_Get_ASString((uint8_t *)(a3 + 0x30),a1,a2);
     if (v1 == (uint8_t **)0x0) {
         return (::Scaleform::GFx::AS3::ClassTraits::Traits *)((uint8_t *)0x0);
     }
-LAB:
     return (::Scaleform::GFx::AS3::ClassTraits::Traits *)(*v1);
 }

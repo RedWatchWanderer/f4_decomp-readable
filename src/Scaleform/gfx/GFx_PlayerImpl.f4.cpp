@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include <windows.h>
 #include <intrin.h>
+#include "stddef.h"
 
 // @f4 0x1420f7330
 namespace ns_Scaleform_GFx_FocusGroupDescr_ctor {
@@ -1710,21 +1711,17 @@ struct FocusGroupDescr
 {
     Ptr<Render::TreeShape>              FocusRectNode;
     ArrayDH<Ptr<InteractiveObject>, StatMV_Other_Mem> TabableArray;
-#ifdef __clang__
     // ArrayDataDH stores the allocation heap after its array storage.
     // The weak reference begins at +0x28, after that heap pointer.
     void* TabableArrayHeap;
-#endif
     mutable WeakPtr<InteractiveObject>  LastFocused;
     Ptr<CharacterHandle>                ModalClip;
     UInt32                              LastFocusKeyCode;
     RectF                               LastFocusedRect;
     bool                                FocusRectShown;
 };
-#ifdef __clang__
 static_assert(offsetof(FocusGroupDescr, LastFocused) == 0x28, "weak reference offset");
 static_assert(sizeof(FocusGroupDescr) == 0x60, "focus group stride");
-#endif
 class MovieImpl : public Movie
 {
 public:

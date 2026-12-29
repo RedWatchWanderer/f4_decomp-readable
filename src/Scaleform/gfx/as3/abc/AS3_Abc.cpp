@@ -680,11 +680,11 @@ typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint8_t Scaleform_GFx_AS3_Abc_Code_vftable[];
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_GFx_AS3_Abc_MethodBodyInfo_dtor(uint64_t *argument1)
+void Scaleform_GFx_AS3_Abc_MethodBodyInfo_dtor(uint64_t *self)
 {
-  ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(argument1[8]));
-  argument1[6] = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Abc_Code_vftable);
-                     ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(*argument1));
+  ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(self[8]));
+  self[6] = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Abc_Code_vftable);
+                     ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(*self));
   return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_MethodBodyInfo_dtor
@@ -695,27 +695,27 @@ typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint8_t Scaleform_GFx_AS3_Abc_Code_vftable[];
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_GFx_AS3_Abc_MethodBodyTable_dtor(int64_t *argument1)
+void Scaleform_GFx_AS3_Abc_MethodBodyTable_dtor(int64_t *self)
 {
   uint64_t value1;
   uint64_t *value2;
-  uint64_t value3;
+  uint64_t index;
 
-  value1 = argument1[1];
-  value3 = 0;
+  value1 = self[1];
+  index = 0;
   if (value1 != 0) {
     do {
-      value2 = *(uint64_t **)(*argument1 + value3 * 8);
+      value2 = *(uint64_t **)(*self + index * 8);
       if (value2 != (uint64_t *)0x0) {
         ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(value2[8]));
         value2[6] = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Abc_Code_vftable);
         ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(*value2));
         ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(value2));
       }
-      value3 = value3 + 1;
-    } while (value3 < value1);
+      index = index + 1;
+    } while (index < value1);
   }
-                     ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(*argument1));
+                     ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(*self));
   return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_MethodBodyTable_dtor
@@ -1913,9 +1913,9 @@ namespace ns_Scaleform_AllocatorBaseLH_339_Realloc {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_AllocatorBaseLH_339_Realloc(uint64_t argument1,uint64_t argument2)
+void Scaleform_AllocatorBaseLH_339_Realloc(uint64_t p,uint64_t newSize)
 {
-                     ((Callback3V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x58)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(argument1), (uint64_t)(argument2));
+                     ((Callback3V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x58)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(p), (uint64_t)(newSize));
   return;
 }
 }   // namespace ns_Scaleform_AllocatorBaseLH_339_Realloc

@@ -3320,7 +3320,7 @@ extern "C" void Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr(__int64, __int6
 extern "C" __int64 Scaleform_ArrayBase_PushDefault(__int64);
 extern "C" int Scaleform_ArrayDataBase_Reserve_Item(__int64, __int64, __int64);
 
-bool Scaleform_GFx_AS3_Abc_Reader_Read_ConstPool_MetadataInfo(__int64 a0, __int64 a1, __int64 a2)
+bool Scaleform_GFx_AS3_Abc_Reader_Read_ConstPool_MetadataInfo(__int64 self, __int64 cp, __int64 obj)
 {
     struct { __int64 q[2]; } lframe;
 
@@ -3354,10 +3354,10 @@ bool Scaleform_GFx_AS3_Abc_Reader_Read_ConstPool_MetadataInfo(__int64 a0, __int6
     unsigned int v1116;
     __int64 t17;
     __int64 t3;
-    v1008 = (__int64)((__int64)(a0) + (__int64)8);
+    v1008 = (__int64)((__int64)(self) + (__int64)8);
     __int64 v1009;
-    v1009 = (__int64)((__int64)(a2));
-    v1010 = (__int64)((__int64)(a1));
+    v1009 = (__int64)((__int64)(obj));
+    v1010 = (__int64)((__int64)(cp));
     v1011 = (__int64)(v1008);
     v1012 = (unsigned int)((unsigned int)0);
     v1017 = (int)Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char((__int64)(v1011));
@@ -3390,13 +3390,13 @@ bool Scaleform_GFx_AS3_Abc_Reader_Read_ConstPool_MetadataInfo(__int64 a0, __int6
         v1065 = (__int64)(v1059);
         Scaleform_ArrayDataBase_Reserve_Item((__int64)(v1065), (__int64)(v1064), (__int64)(v1063));
     }
-    __int64 v1084;
+    __int64 pushDefault;
     if ((int)((unsigned int)(v1062)) > (int)0) {
         __int64 v1079;
         do {
             v1079 = (__int64)(v1059);
-            v1084 = (__int64)Scaleform_ArrayBase_PushDefault((__int64)(v1079));
-            v1093 = (__int64)(v1084);
+            pushDefault = (__int64)Scaleform_ArrayBase_PushDefault((__int64)(v1079));
+            v1093 = (__int64)(pushDefault);
             if (v1060) {
                 v1094 = (__int64)(v1008);
                 v1099 = (int)Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char((__int64)(v1094));

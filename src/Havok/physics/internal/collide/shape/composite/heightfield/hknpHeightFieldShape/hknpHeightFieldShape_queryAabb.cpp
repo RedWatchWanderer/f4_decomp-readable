@@ -46,7 +46,7 @@ public:
     virtual void vf07();
     virtual void vf08();
     virtual void vf09();
-    virtual void vf10();
+    virtual void getClassType();
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
@@ -54,9 +54,9 @@ public:
     virtual void vf15();
     virtual void vf16();
     virtual void vf17();
-    virtual void vf18();
+    virtual void deleteThisReferencedObject();
     virtual void vf19();
-    virtual void vf20();
+    virtual void getType();
     virtual void vf21();
     virtual void vf22();
     virtual void vf23();
@@ -64,7 +64,7 @@ public:
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
-    virtual void vf28();
+    virtual void calcSize();
     virtual void vf29();
 
     hkUint32 m_memSizeAndRefCount;

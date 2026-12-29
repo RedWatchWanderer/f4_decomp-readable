@@ -141,14 +141,14 @@ typedef uint64_t (*Callback1R)(uint64_t);
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern void hknpWorld_setBodyCollisionFilterInfo(uint64_t, uint32_t, uint32_t, uint64_t);
 
-void hkbnpCharacterController_setCollisionFilterInfo(int64_t *argument1,uint32_t argument2)
+void hkbnpCharacterController_setCollisionFilterInfo(int64_t *self,uint32_t filterInfo)
 {
   uint64_t value1;
   uint32_t buffer8 [2];
 
-  ((Callback2V)(*(uint64_t *)(*argument1 + 0x68)))((uint64_t)(argument1), (uint64_t)(buffer8));
-  value1 = ((Callback1R)(*(uint64_t *)(*argument1 + 0x60)))((uint64_t)(argument1));
-  hknpWorld_setBodyCollisionFilterInfo((uint64_t)(value1), (uint32_t)(buffer8[0]), (uint32_t)(argument2), (uint64_t)(0));
+  ((Callback2V)(*(uint64_t *)(*self + 0x68)))((uint64_t)(self), (uint64_t)(buffer8));
+  value1 = ((Callback1R)(*(uint64_t *)(*self + 0x60)))((uint64_t)(self));
+  hknpWorld_setBodyCollisionFilterInfo((uint64_t)(value1), (uint32_t)(buffer8[0]), (uint32_t)(filterInfo), (uint64_t)(0));
   return;
 }
 }   // namespace ns_hkbnpCharacterController_setCollisionFilterInfo

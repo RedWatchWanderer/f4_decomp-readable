@@ -2,6 +2,7 @@
 #include "hkbContext.h"
 #include "hkbGeneratorOutput.h"
 #include <intrin.h>
+#include "stddef.h"
 
 class hkMonitorStream;
 extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
@@ -43,7 +44,7 @@ public:
     uint64_t unk20;
     uint64_t unk28;
     int numBones;
-    int unk34;
+    int m_bones_m_capacityAndFlags;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
@@ -212,10 +213,10 @@ public:
     uint64_t unk68;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t m_numBonesPerLod_m_data;
     uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t m_characterPropertyValues_m_pntr;
+    uint64_t m_footIkDriverInfo_m_pntr;
     const hkbHandIkDriverInfo* handIk;
 };
 class hkbCharacterSetup

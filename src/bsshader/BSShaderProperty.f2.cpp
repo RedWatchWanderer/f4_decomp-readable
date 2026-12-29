@@ -6,26 +6,26 @@
 namespace ns_BSShaderProperty_SetAlpha {
 extern float real_3f800000;
 
-float BSShaderProperty_SetAlpha(uint64_t arg1, float arg2)
+float BSShaderProperty_SetAlpha(uint64_t self, float afAlpha)
 {
-    const float value1 = *reinterpret_cast<const float*>(arg1 + 0x28);
+    const float value1 = *reinterpret_cast<const float*>(self + 0x28);
     const float value51 = real_3f800000;
     if (value1 < value51) {
-        if (!(arg2 < value51)) {
-            *reinterpret_cast<uint32_t*>(arg1 + 0x2c) = 0x7fffffff;
+        if (!(afAlpha < value51)) {
+            *reinterpret_cast<uint32_t*>(self + 0x2c) = 0x7fffffff;
         }
     } else {
-        if (arg2 < value51) {
-            *reinterpret_cast<uint32_t*>(arg1 + 0x2c) = 0x7fffffff;
+        if (afAlpha < value51) {
+            *reinterpret_cast<uint32_t*>(self + 0x2c) = 0x7fffffff;
         } else {
             if (!(value1 >= value51)) {
-                if (!(arg2 < value51)) {
-                    *reinterpret_cast<uint32_t*>(arg1 + 0x2c) = 0x7fffffff;
+                if (!(afAlpha < value51)) {
+                    *reinterpret_cast<uint32_t*>(self + 0x2c) = 0x7fffffff;
                 }
             }
         }
     }
-    *reinterpret_cast<float*>(arg1 + 0x28) = arg2;
+    *reinterpret_cast<float*>(self + 0x28) = afAlpha;
     return value51;
 }
 }   // namespace ns_BSShaderProperty_SetAlpha

@@ -125,9 +125,9 @@ public:
     virtual void Unk_005();
     virtual void Unk_006();
     virtual void Unk_007();
-    virtual void Unk_008();
+    virtual void GetFormComponentType();
     virtual void Unk_009();
-    virtual void Unk_010();
+    virtual void InitializeDataComponent();
     virtual void Unk_011();
     virtual void Unk_012();
     virtual void Unk_013();
@@ -135,9 +135,9 @@ public:
     virtual void Unk_015();
     virtual void Unk_016();
     virtual void Unk_017();
-    virtual void Unk_018();
+    virtual void ClearDataComponent();
     virtual void Unk_019();
-    virtual void Unk_020();
+    virtual void InitComponent();
     virtual void Unk_021();
     virtual void Unk_022();
     virtual void Unk_023();
@@ -155,9 +155,9 @@ public:
     virtual void Unk_035();
     virtual void Unk_036();
     virtual void Unk_037();
-    virtual void Unk_038();
+    virtual void InitializeData();
     virtual void Unk_039();
-    virtual void Unk_040();
+    virtual void ClearData();
     virtual void Unk_041();
     virtual void Unk_042();
     virtual void Unk_043();
@@ -165,9 +165,9 @@ public:
     virtual void Unk_045();
     virtual void Unk_046();
     virtual void Unk_047();
-    virtual void Unk_048();
+    virtual void Load();
     virtual void Unk_049();
-    virtual void Unk_050();
+    virtual void LoadPartial();
     virtual void Unk_051();
     virtual void Unk_052();
     virtual void Unk_053();
@@ -175,9 +175,9 @@ public:
     virtual void Unk_055();
     virtual void Unk_056();
     virtual void Unk_057();
-    virtual void Unk_058();
+    virtual void LoadEdit();
     virtual void Unk_059();
-    virtual void Unk_060();
+    virtual void CreateDuplicateForm();
     virtual void Unk_061();
     virtual void Unk_062();
     virtual void Unk_063();
@@ -185,9 +185,9 @@ public:
     virtual void Unk_065();
     virtual void Unk_066();
     virtual void Unk_067();
-    virtual void Unk_068();
+    virtual void AddChange();
     virtual void Unk_069();
-    virtual void Unk_070();
+    virtual void RemoveChange();
     virtual void Unk_071();
     virtual void Unk_072();
     virtual void Unk_073();
@@ -195,9 +195,9 @@ public:
     virtual void Unk_075();
     virtual void Unk_076();
     virtual void Unk_077();
-    virtual void Unk_078();
+    virtual void FindInFileFast();
     virtual void Unk_079();
-    virtual void Unk_080();
+    virtual void CheckSaveGame();
     virtual void Unk_081();
     virtual void Unk_082();
     virtual void Unk_083();
@@ -205,9 +205,9 @@ public:
     virtual void Unk_085();
     virtual void Unk_086();
     virtual void Unk_087();
-    virtual void Unk_088();
+    virtual void SaveGame();
     virtual void Unk_089();
-    virtual void Unk_090();
+    virtual void LoadGame();
     virtual void Unk_091();
     virtual void Unk_092();
     virtual void Unk_093();
@@ -215,9 +215,9 @@ public:
     virtual void Unk_095();
     virtual void Unk_096();
     virtual void Unk_097();
-    virtual void Unk_098();
+    virtual void InitLoadGame();
     virtual void Unk_099();
-    virtual void Unk_100();
+    virtual void GetDangerous();
     virtual void Unk_101();
     virtual void Unk_102();
     virtual void Unk_103();
@@ -225,9 +225,9 @@ public:
     virtual void Unk_105();
     virtual void Unk_106();
     virtual void Unk_107();
-    virtual void Unk_108();
+    virtual void QHasCurrents();
     virtual void Unk_109();
-    virtual void Unk_110();
+    virtual void GetObstacle();
     virtual void Unk_111();
     virtual void Unk_112();
     virtual void Unk_113();
@@ -235,9 +235,9 @@ public:
     virtual void Unk_115();
     virtual void Unk_116();
     virtual void Unk_117();
-    virtual void Unk_118();
+    virtual void QIsLODLandObject();
     virtual void Unk_119();
-    virtual void Unk_120();
+    virtual void GetOnLocalMap();
     virtual void Unk_121();
     virtual void Unk_122();
     virtual void Unk_123();
@@ -245,9 +245,9 @@ public:
     virtual void Unk_125();
     virtual void Unk_126();
     virtual void Unk_127();
-    virtual void Unk_128();
+    virtual void GetMustUpdate();
     virtual void Unk_129();
-    virtual void Unk_130();
+    virtual void SetOnLocalMap();
     virtual void Unk_131();
     virtual void Unk_132();
     virtual void Unk_133();
@@ -255,9 +255,9 @@ public:
     virtual void Unk_135();
     virtual void Unk_136();
     virtual void Unk_137();
-    virtual void Unk_138();
+    virtual void GetIgnoredBySandbox();
     virtual void Unk_139();
-    virtual void Unk_140();
+    virtual void SetDelete();
     virtual void Unk_141();
     virtual void Unk_142();
     virtual void Unk_143();
@@ -265,9 +265,9 @@ public:
     virtual void Unk_145();
     virtual void Unk_146();
     virtual void Unk_147();
-    virtual void Unk_148();
+    virtual void SetAltered();
     virtual void Unk_149();
-    virtual void Unk_150();
+    virtual void SaveObjectBound();
     virtual void Unk_151();
     virtual void Unk_152();
     virtual void Unk_153();
@@ -275,9 +275,9 @@ public:
     virtual void Unk_155();
     virtual void Unk_156();
     virtual void Unk_157();
-    virtual void Unk_158();
+    virtual void LoadObjectBound();
     virtual void Unk_159();
-    virtual void Unk_160();
+    virtual void SavePreviewTransform();
     virtual void Unk_161();
     virtual void Unk_162();
     virtual void Unk_163();
@@ -285,9 +285,9 @@ public:
     virtual void Unk_165();
     virtual void Unk_166();
     virtual void Unk_167();
-    virtual void Unk_168();
+    virtual void LoadPreviewTransform();
     virtual void Unk_169();
-    virtual void Unk_170();
+    virtual void IsBoundObject();
     virtual void Unk_171();
     virtual void Unk_172();
     virtual void Unk_173();
@@ -295,9 +295,9 @@ public:
     virtual void Unk_175();
     virtual void Unk_176();
     virtual void Unk_177();
-    virtual void Unk_178();
+    virtual void IsObject();
     virtual void Unk_179();
-    virtual void Unk_180();
+    virtual void IsMagicItem();
     virtual void Unk_181();
     virtual void Unk_182();
     virtual void Unk_183();
@@ -305,7 +305,7 @@ public:
     virtual void Unk_185();
     virtual void Unk_186();
     virtual void Unk_187();
-    virtual void Unk_188();
+    virtual void IsWater();
     virtual void Unk_189();
     virtual void Unk_190();
     virtual void Unk_191();
@@ -334,7 +334,7 @@ public:
     uint64_t unk050;
     uint64_t unk058;
     uint64_t unk060;
-    uint64_t unk068;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk070;
     uint64_t unk078;
     uint64_t unk080;
@@ -666,7 +666,7 @@ public:
     uint64_t InventoryData[54];                      // +0x000
     float fMaxRange;                                 // +0x1b0
     float fOptimalMinRange;                          // +0x1b4
-    unsigned int unk1b8;
+    unsigned int fOptimalMaxRange;
     float fLandingAvoidRadius;                       // +0x1bc
 };
 
@@ -679,7 +679,7 @@ public:
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t Map_pTable;
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
@@ -690,7 +690,7 @@ public:
     ActorHandle hAttacker;                           // +0x068
     ActorHandle hTarget;                             // +0x06c
     ActorHandle hLastTarget;                         // +0x070
-    unsigned int unk074;
+    unsigned int eCurrentStance;
     uint64_t unk078;
     uint64_t unk080;
     uint64_t unk088;
@@ -703,25 +703,25 @@ public:
     uint64_t unk0c0;
     uint64_t unk0c8;
     uint64_t unk0d0;
-    uint64_t unk0d8;
-    uint64_t unk0e0;
+    uint64_t pActiveViewController;
+    uint64_t CombatAreaArray_pBuffer;
     uint64_t unk0e8;
     uint64_t unk0f0;
-    uint64_t unk0f8;
-    uint64_t unk100;
+    uint64_t pActiveCombatArea;
+    uint64_t TargetSelectorArray_pBuffer;
     uint64_t unk108;
     uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
+    uint64_t spDefaultTargetSelector_m_pObject;
+    uint64_t pActiveTargetSelector;
+    uint64_t CombatObjectArray_pBuffer;
     uint64_t unk130;
     uint64_t unk138;
     uint64_t unk140;
     uint64_t unk148;
     uint64_t unk150;
-    uint64_t unk158;
+    uint64_t BehaviorTreeMap_pTerminator;
     uint64_t unk160;
-    uint64_t unk168;
+    uint64_t BehaviorTreeMap_pTable;
     unsigned int uiCacheCount;                       // +0x170
     unsigned int unk174;
     NiPointer<Actor> spCachedAttacker;               // +0x178

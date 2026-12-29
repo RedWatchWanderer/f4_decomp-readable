@@ -166,11 +166,11 @@ char* BSTSingletonImplicit_ActorValue_QInstance();
 extern float fCombatRestoreHealthRestrictTime_uValue_str;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-float CombatAIFormulas_CalcRestoreRestrictTime(char* arg0)
+float CombatAIFormulas_CalcRestoreRestrictTime(char* apActorValue)
 {
     char* result1 = BSTSingletonImplicit_ActorValue_QInstance();
     char* value2 = *reinterpret_cast<char**>((result1 + 0xD8));
-    if (value2 == arg0) {
+    if (value2 == apActorValue) {
         float value3 = fCombatRestoreHealthRestrictTime_uValue_str;
         return value3;
     }

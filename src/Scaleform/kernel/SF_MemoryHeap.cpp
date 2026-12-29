@@ -108,10 +108,10 @@ MemoryHeap::MemoryHeap()
 
 // @f4 0x14210e890
 namespace ns_Scaleform_MemoryHeap_AssignToCurrentThread {
-void Scaleform_MemoryHeap_AssignToCurrentThread(uint64_t arg1)
+void Scaleform_MemoryHeap_AssignToCurrentThread(uint64_t self)
 {
     const uint32_t callResult1 = static_cast<uint32_t>(GetCurrentThreadId());
-    *reinterpret_cast<uint64_t*>(arg1 + 0x28) = static_cast<uint64_t>(callResult1);
+    *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(callResult1);
     return;
 }
 }   // namespace ns_Scaleform_MemoryHeap_AssignToCurrentThread
@@ -120,9 +120,9 @@ void Scaleform_MemoryHeap_AssignToCurrentThread(uint64_t arg1)
 namespace ns_Scaleform_MemoryHeap_ReleaseOnFree {
 // mov qword ptr [rcx + 0x30], rdx. // src: reasoned name
 
-void Scaleform_MemoryHeap_ReleaseOnFree(void* self, void* a2, void* a3, void* a4)
+void Scaleform_MemoryHeap_ReleaseOnFree(void* self, void* ptr, void* a3, void* a4)
 {
-    *(void**)((char*)self + 0x30) = a2;
+    *(void**)((char*)self + 0x30) = ptr;
 }
 }   // namespace ns_Scaleform_MemoryHeap_ReleaseOnFree
 

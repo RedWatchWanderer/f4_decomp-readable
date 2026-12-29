@@ -48,19 +48,19 @@ NiSearchPath::~NiSearchPath()
 namespace ns_NiSearchPath_SetFilePath {
 uint64_t NiPath_Standardize(uint64_t);
 
-void NiSearchPath_SetFilePath(uint64_t arg1, uint64_t arg2)
+void NiSearchPath_SetFilePath(uint64_t self, uint64_t pcFilePath)
 {
-    if (!(arg2 == 0)) {
-        const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg2);
+    if (!(pcFilePath == 0)) {
+        const uint8_t value1 = *reinterpret_cast<const uint8_t*>(pcFilePath);
         if (!(value1 == 0)) {
-            static_cast<uint32_t>(strncpy_s(reinterpret_cast<char*>(arg1 + 0xc), static_cast<size_t>(static_cast<uint32_t>(static_cast<uint64_t>(0x103) + 0x1)), reinterpret_cast<const char*>(arg2), static_cast<size_t>(0x103)));
-            NiPath_Standardize(arg1 + 0xc);
+            static_cast<uint32_t>(strncpy_s(reinterpret_cast<char*>(self + 0xc), static_cast<size_t>(static_cast<uint32_t>(static_cast<uint64_t>(0x103) + 0x1)), reinterpret_cast<const char*>(pcFilePath), static_cast<size_t>(0x103)));
+            NiPath_Standardize(self + 0xc);
             return;
         }
-        *reinterpret_cast<uint8_t*>(arg1 + 0xc) = 0;
+        *reinterpret_cast<uint8_t*>(self + 0xc) = 0;
         return;
     }
-    *reinterpret_cast<uint8_t*>(arg1 + 0xc) = 0;
+    *reinterpret_cast<uint8_t*>(self + 0xc) = 0;
     return;
 }
 }   // namespace ns_NiSearchPath_SetFilePath

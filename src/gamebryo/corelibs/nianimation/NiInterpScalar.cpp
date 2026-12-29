@@ -17,22 +17,22 @@ float NiInterpScalar_Linear(float afArg0, float afArg1, float afArg2)
 
 // @f4 0x141c56cb0
 namespace ns_NiInterpScalar_Bezier {
-float NiInterpScalar_Bezier(float arg1, float arg2, float arg3, float arg4, float arg5)
+float NiInterpScalar_Bezier(float fTime, float fP, float fDP, float fQ, float fDQ)
 {
     const float value331 = 2.0f;
     const float value491 = 3.0f;
     const float value631 = 2.0f;
-    return ((((((((arg3 + arg5) - ((arg4 - arg2) * value631)) * arg1) + (((arg4 - arg2) * value491) - ((arg3 * value331) + arg5))) * arg1) + arg3) * arg1) + arg2);
+    return ((((((((fDP + fDQ) - ((fQ - fP) * value631)) * fTime) + (((fQ - fP) * value491) - ((fDP * value331) + fDQ))) * fTime) + fDP) * fTime) + fP);
 }
 }   // namespace ns_NiInterpScalar_Bezier
 
 // @f4 0x141c56d30
 namespace ns_NiInterpScalar_TCB {
-float NiInterpScalar_TCB(float arg1, float arg2, float arg3, float arg4, float arg5)
+float NiInterpScalar_TCB(float fTime, float fP, float fPDD, float fQ, float fQDS)
 {
     const float value331 = 2.0f;
     const float value491 = 3.0f;
     const float value631 = 2.0f;
-    return ((((((((arg3 + arg5) - ((arg4 - arg2) * value631)) * arg1) + (((arg4 - arg2) * value491) - ((arg3 * value331) + arg5))) * arg1) + arg3) * arg1) + arg2);
+    return ((((((((fPDD + fQDS) - ((fQ - fP) * value631)) * fTime) + (((fQ - fP) * value491) - ((fPDD * value331) + fQDS))) * fTime) + fPDD) * fTime) + fP);
 }
 }   // namespace ns_NiInterpScalar_TCB

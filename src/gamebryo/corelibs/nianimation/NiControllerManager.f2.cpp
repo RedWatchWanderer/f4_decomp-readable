@@ -144,11 +144,11 @@ struct DestValues
 // src: reasoned name — copies the set values, skipping the unset sentinel.
 void NiBlendAccumTransformInterpolator_SetAccumulatedTransform(DestValues* self, SourceValues* source)
 {
-    float value0 = source->m_fField00;
+    float fField00 = source->m_fField00;
     float sentinel = real_ff7fffff;
-    if (value0 != sentinel)
+    if (fField00 != sentinel)
     {
-        self->m_fField48 = value0;
+        self->m_fField48 = fField00;
         self->m_fField4c = source->m_fField04;
         self->m_fField50 = source->m_fField08;
     }

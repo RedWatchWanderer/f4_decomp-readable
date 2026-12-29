@@ -336,9 +336,9 @@ public:
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
 
-uint64_t Scaleform_Render_MemoryBufferImage_dtor(uint64_t arg1)
+uint64_t Scaleform_Render_MemoryBufferImage_dtor(uint64_t self)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg1 + 0x50);
+    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     const uint32_t atomicValue171 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value61 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
     if (!(atomicValue171 != 0)) {
         const uint64_t value231 = Scaleform_Memory_pGlobalHeap;
@@ -346,9 +346,9 @@ uint64_t Scaleform_Render_MemoryBufferImage_dtor(uint64_t arg1)
         reinterpret_cast<DispatchInterface_21*>(value231)->Invoke((value61 & 0xfffffffffffffffcULL));
     }
     const uint64_t value361 = Scaleform_Memory_pGlobalHeap;
-    const uint64_t value431 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
+    const uint64_t value431 = *reinterpret_cast<const uint64_t*>(self + 0x38);
     reinterpret_cast<DispatchInterface_32*>(value361)->Invoke(value431);
-    return Scaleform_Render_Image_dtor(arg1);
+    return Scaleform_Render_Image_dtor(self);
 }
 }   // namespace ns_Scaleform_Render_MemoryBufferImage_dtor
 
@@ -391,13 +391,13 @@ uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
 
-uint64_t Scaleform_GFx_MemoryBufferZlibImage_dtor(uint64_t arg1)
+uint64_t Scaleform_GFx_MemoryBufferZlibImage_dtor(uint64_t self)
 {
-    const uint64_t value91 = *reinterpret_cast<const uint64_t*>(arg1 + 0x58);
+    const uint64_t value91 = *reinterpret_cast<const uint64_t*>(self + 0x58);
     if (!(value91 == 0)) {
         Scaleform_RefCountImpl_Release(value91);
     }
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(arg1 + 0x50);
+    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     const uint32_t atomicValue311 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value231 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
     if (!(atomicValue311 != 0)) {
         const uint64_t value371 = Scaleform_Memory_pGlobalHeap;
@@ -405,9 +405,9 @@ uint64_t Scaleform_GFx_MemoryBufferZlibImage_dtor(uint64_t arg1)
         reinterpret_cast<DispatchInterface_2f*>(value371)->Invoke((value231 & 0xfffffffffffffffcULL));
     }
     const uint64_t value501 = Scaleform_Memory_pGlobalHeap;
-    const uint64_t value571 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
+    const uint64_t value571 = *reinterpret_cast<const uint64_t*>(self + 0x38);
     reinterpret_cast<DispatchInterface_40*>(value501)->Invoke(value571);
-    return Scaleform_Render_Image_dtor(arg1);
+    return Scaleform_Render_Image_dtor(self);
 }
 }   // namespace ns_Scaleform_GFx_MemoryBufferZlibImage_dtor
 
@@ -416,24 +416,24 @@ namespace ns_Scaleform_GFx_Params_dtor {
 uint64_t Scaleform_Render_ImageScanlineBufferImpl_dtor(uint64_t);
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
-uint64_t Scaleform_GFx_Params_dtor(uint64_t arg1)
+uint64_t Scaleform_GFx_Params_dtor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x3598);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x3598);
     if (value1 == 0) {
-        const uint64_t callResult1 = Scaleform_Render_ImageScanlineBufferImpl_dtor(arg1 + 0x2558);
-        const uint64_t callResult2 = Scaleform_Render_ImageScanlineBufferImpl_dtor(arg1 + 0x1d00);
-        const uint64_t callResult3 = Scaleform_Render_ImageScanlineBufferImpl_dtor(arg1 + 0x14c0);
-        const uint64_t callResult4 = Scaleform_Render_ImageScanlineBufferImpl_dtor(arg1 + 0xc80);
-        const uint64_t callResult5 = Scaleform_Render_ImageScanlineBufferImpl_dtor(arg1 + 0x840);
-        return Scaleform_Render_ImageScanlineBufferImpl_dtor(arg1);
+        const uint64_t callResult1 = Scaleform_Render_ImageScanlineBufferImpl_dtor(self + 0x2558);
+        const uint64_t callResult2 = Scaleform_Render_ImageScanlineBufferImpl_dtor(self + 0x1d00);
+        const uint64_t callResult3 = Scaleform_Render_ImageScanlineBufferImpl_dtor(self + 0x14c0);
+        const uint64_t callResult4 = Scaleform_Render_ImageScanlineBufferImpl_dtor(self + 0xc80);
+        const uint64_t callResult5 = Scaleform_Render_ImageScanlineBufferImpl_dtor(self + 0x840);
+        return Scaleform_Render_ImageScanlineBufferImpl_dtor(self);
     }
     const uint64_t callResult1 = Scaleform_RefCountImpl_Release(value1);
-    const uint64_t callResult2 = Scaleform_Render_ImageScanlineBufferImpl_dtor(arg1 + 0x2558);
-    const uint64_t callResult3 = Scaleform_Render_ImageScanlineBufferImpl_dtor(arg1 + 0x1d00);
-    const uint64_t callResult4 = Scaleform_Render_ImageScanlineBufferImpl_dtor(arg1 + 0x14c0);
-    const uint64_t callResult5 = Scaleform_Render_ImageScanlineBufferImpl_dtor(arg1 + 0xc80);
-    Scaleform_Render_ImageScanlineBufferImpl_dtor(arg1 + 0x840);
-    return Scaleform_Render_ImageScanlineBufferImpl_dtor(arg1);
+    const uint64_t callResult2 = Scaleform_Render_ImageScanlineBufferImpl_dtor(self + 0x2558);
+    const uint64_t callResult3 = Scaleform_Render_ImageScanlineBufferImpl_dtor(self + 0x1d00);
+    const uint64_t callResult4 = Scaleform_Render_ImageScanlineBufferImpl_dtor(self + 0x14c0);
+    const uint64_t callResult5 = Scaleform_Render_ImageScanlineBufferImpl_dtor(self + 0xc80);
+    Scaleform_Render_ImageScanlineBufferImpl_dtor(self + 0x840);
+    return Scaleform_Render_ImageScanlineBufferImpl_dtor(self);
 }
 }   // namespace ns_Scaleform_GFx_Params_dtor
 
@@ -594,10 +594,10 @@ void Scaleform_Render_FileImageSource_dtor(Object*);
 Object* Scaleform_GFx_ZlibImageSource_scalar_deleting_dtor(Object* apThis, unsigned int auiArg1)
 {
 	apThis->p0 = Scaleform_GFx_ZlibImageSource_vftable;
-	unsigned __int64 v0 = apThis->u38;
-	if (v0)
+	unsigned __int64 u382 = apThis->u38;
+	if (u382)
 	{
-	Scaleform_RefCountImpl_Release(v0);
+	Scaleform_RefCountImpl_Release(u382);
 	}
 	Scaleform_Render_FileImageSource_dtor(apThis);
 	if (((unsigned char)((unsigned int)auiArg1) & 1))

@@ -32,7 +32,7 @@ extern uint8_t * FileFinder_pFinder;
 
 uint64_t BSFile_ctor_char(uint8_t *, char *, uint32_t, uint64_t, bool);
 
-uint8_t * FileFinder_GetFile_2(char *a1,uint32_t a2,uint32_t a3,uint32_t a4)
+uint8_t * FileFinder_GetFile_2(char *apName,uint32_t aeMode,uint32_t aiSize,uint32_t aiArchiveType)
 {
     uint32_t FVar1;
     uint8_t *v2;
@@ -41,25 +41,25 @@ uint8_t * FileFinder_GetFile_2(char *a1,uint32_t a2,uint32_t a3,uint32_t a4)
 
     v3 = (uint8_t *)0x0;
     if (FileFinder_pFinder != (uint8_t *)0x0) {
-        if (a2 == 1) {
+        if (aeMode == 1) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 ::MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
             }
             v2 = ((uint8_t *)(((::MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x1b0, 0, false)));
             if (v2 != (uint8_t *)0x0) {
-                v3 = (uint8_t *)BSFile_ctor_char(v2,a1,1,(uint64_t)a3,false);
+                v3 = (uint8_t *)BSFile_ctor_char(v2,apName,1,(uint64_t)aiSize,false);
             }
         }
         else {
-            FVar1 = ((uint32_t)(((::FileFinder *)(FileFinder_pFinder))->Exist((char const *)(a1), s318, 0, a4)));
+            FVar1 = ((uint32_t)(((::FileFinder *)(FileFinder_pFinder))->Exist((char const *)(apName), s318, 0, aiArchiveType)));
             if (FVar1 != 0) {
                 if (FVar1 == 2) {
-                    v3 = (uint8_t *)((uint8_t *)(::ArchiveManager::GetFile((char const *)(s318), a3, (::ARCHIVE_TYPE)(a4))));
+                    v3 = (uint8_t *)((uint8_t *)(::ArchiveManager::GetFile((char const *)(s318), aiSize, (::ARCHIVE_TYPE)(aiArchiveType))));
                 }
                 else {
                     v2 = ((uint8_t *)(::AllocateDefaultAlignedBytes(0x1b0)));
                     if (v2 != (uint8_t *)0x0) {
-                        v3 = (uint8_t *)BSFile_ctor_char(v2,s318,a2,(uint64_t)a3,false);
+                        v3 = (uint8_t *)BSFile_ctor_char(v2,s318,aeMode,(uint64_t)aiSize,false);
                     }
                     (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)v3 + 0x48)))(v3,0,0);
                 }

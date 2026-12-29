@@ -75,11 +75,11 @@ void Scaleform_GFx_Value_ObjectInterface_Invoke(char*, char*, uint32_t, const ch
 extern __declspec(thread) uint32_t etMemContextS;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void PipboySubMenu_InvalidateData(char* arg0)
+void PipboySubMenu_InvalidateData(char* self)
 {
     uint32_t value1 = etMemContextS;
     etMemContextS = 0x44;
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x10));
+    char* value2 = *reinterpret_cast<char**>((self + 0x10));
     uint32_t value3 = *reinterpret_cast<uint32_t*>((value2 + 0x8));
     char* value4 = *reinterpret_cast<char**>((value2 + 0x10));
     char* value5 = *reinterpret_cast<char**>(value2);

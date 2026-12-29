@@ -64,7 +64,7 @@ namespace ns_Scaleform_Render_TextLayout_Builder_AddSelection {
 
 void Scaleform_ArrayStaticBuffPOD_unsigned_char_1024_2_PushBack(uint8_t*, uint8_t*);
 
-void Scaleform_Render_TextLayout_Builder_AddSelection(uint8_t* self, uint8_t* a1, uint32_t a2)
+void Scaleform_Render_TextLayout_Builder_AddSelection(uint8_t* self, uint8_t* r, uint32_t color)
 {
     uint8_t l28[24];
     uint8_t* v0;
@@ -73,14 +73,14 @@ void Scaleform_Render_TextLayout_Builder_AddSelection(uint8_t* self, uint8_t* a1
     float t1;
     float t2;
     float t3;
-    t0 = *(float*)(a1);
-    t1 = *(float*)(a1 + 0x4);
+    t0 = *(float*)(r);
+    t1 = *(float*)(r + 0x4);
     ((uint32_t*)((uint8_t*)l28))[0] = 5;
-    ((uint32_t*)((uint8_t*)l28 + 0x4))[0] = a2;
+    ((uint32_t*)((uint8_t*)l28 + 0x4))[0] = color;
     ((float*)((uint8_t*)l28 + 0x8))[0] = t0;
-    t2 = *(float*)(a1 + 0x8);
+    t2 = *(float*)(r + 0x8);
     ((float*)((uint8_t*)l28 + 0xc))[0] = t1;
-    t3 = *(float*)(a1 + 0xc);
+    t3 = *(float*)(r + 0xc);
     ((float*)((uint8_t*)l28 + 0x10))[0] = t2;
     ((float*)((uint8_t*)l28 + 0x14))[0] = t3;
     v0 = ((uint8_t*)l28);

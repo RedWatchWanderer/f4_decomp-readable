@@ -124,9 +124,9 @@ PairB220* ActorPackageLoadFormBuffer_ctor_TESPackage(PairB220* self, void* first
 namespace ns_ActorPackageData_lambda_7a6b16ce_ctor {
 // mov eax, dword ptr [rdx]. // src: reasoned name
 
-void* ActorPackageData_lambda_7a6b16ce_ctor(void* self, void* a2, void* a3, void* a4)
+void* ActorPackageData_lambda_7a6b16ce_ctor(void* self, void* _AeNewPriority, void* a3, void* a4)
 {
-    *(int*)((char*)self + 0) = *(int*)((char*)a2 + 0);
+    *(int*)((char*)self + 0) = *(int*)((char*)_AeNewPriority + 0);
     return self;
 }
 }   // namespace ns_ActorPackageData_lambda_7a6b16ce_ctor

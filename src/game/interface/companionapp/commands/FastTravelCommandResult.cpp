@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "fields/FastTravelCommandResult.h"
 
 // @f4 0x1409f8da0
 namespace ns_FastTravelCommandResult_Serialize {
@@ -17,7 +18,7 @@ uint64_t Json_Value_operator_index_char_jsoncpp(uint64_t, uint64_t);
 void Json_Value_operator_assign(uint64_t, uint64_t);
 uint64_t Json_Value_ctor_char_jsoncpp_2(uint64_t, uint64_t);
 
-void FastTravelCommandResult_Serialize(int64_t argument1,uint64_t argument2)
+void FastTravelCommandResult_Serialize(int64_t self,uint64_t serializedResult)
 
 {
   uint64_t value1;
@@ -27,17 +28,17 @@ void FastTravelCommandResult_Serialize(int64_t argument1,uint64_t argument2)
 
   PipboyCommandResult_Serialize();
   value1 = BSFixedStringCS_QString((uint64_t)(reinterpret_cast<uintptr_t>(FastTravelCommandResult_FastTravelAllowedKeySC)));
-  value2 = Json_Value_ctor_bool((uint64_t)(value4),(uint8_t)(*(uint8_t *)(argument1 + 0x10)));
-  value1 = Json_Value_operator_index_char_jsoncpp((uint64_t)(argument2),(uint64_t)(value1));
+  value2 = Json_Value_ctor_bool((uint64_t)(value4),(uint8_t)(*(uint8_t *)&((fields::FastTravelCommandResult *)self)->bFastTravelAllowed));
+  value1 = Json_Value_operator_index_char_jsoncpp((uint64_t)(serializedResult),(uint64_t)(value1));
   Json_Value_operator_assign((uint64_t)(value1),(uint64_t)(value2));
-  if (*(char *)(argument1 + 0x10) == '\0') {
+  if (*(char *)&((fields::FastTravelCommandResult *)self)->bFastTravelAllowed == '\0') {
     value3 = str_empty;
-    if (*(uint8_t **)(argument1 + 0x18) != (uint8_t *)0x0) {
-      value3 = *(uint8_t **)(argument1 + 0x18);
+    if (*(uint8_t * *)&((fields::FastTravelCommandResult *)self)->FailureMessage_pString != (uint8_t *)0x0) {
+      value3 = *(uint8_t * *)&((fields::FastTravelCommandResult *)self)->FailureMessage_pString;
     }
     value1 = BSFixedStringCS_QString((uint64_t)(reinterpret_cast<uintptr_t>(FastTravelCommandResult_FailureMessageKeySC)));
     value2 = Json_Value_ctor_char_jsoncpp_2((uint64_t)(value4),(uint64_t)(value3));
-    value1 = Json_Value_operator_index_char_jsoncpp((uint64_t)(argument2),(uint64_t)(value1));
+    value1 = Json_Value_operator_index_char_jsoncpp((uint64_t)(serializedResult),(uint64_t)(value1));
     Json_Value_operator_assign((uint64_t)(value1),(uint64_t)(value2));
   }
   return;
@@ -62,14 +63,14 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void FastTravelCommandResult_dtor(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u18;
-	if (v0)
+	unsigned __int64 u182 = apThis->u18;
+	if (u182)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)u182, false);
 	apThis->u18 = 0;
 	apThis->pVtable = PipboyCommandResult_vftable;
 	return;

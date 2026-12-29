@@ -22,24 +22,24 @@ extern unsigned char TESKey_vftable_BaseFormComponent[];
 extern unsigned char TESKey_vftable_IKeywordFormBase[];
 extern unsigned char TESKey_vftable_BGSFeaturedItemMessage[];
 
-uint64_t TESKey_ctor(uint64_t arg1)
+uint64_t TESKey_ctor(uint64_t self)
 {
     TESObjectMISC_ctor();
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(TESKey_vftable_TESBoundObject);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(TESKey_vftable_TESFullName);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x78) = reinterpret_cast<uintptr_t>(TESKey_vftable_BGSModelMaterialSwap);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1a) = 0x2f;
-    *reinterpret_cast<uint64_t*>(arg1 + 0xb8) = reinterpret_cast<uintptr_t>(TESKey_vftable_TESIcon);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xc8) = reinterpret_cast<uintptr_t>(TESKey_vftable_TESValueForm);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xd8) = reinterpret_cast<uintptr_t>(TESKey_vftable_TESWeightForm);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xe8) = reinterpret_cast<uintptr_t>(TESKey_vftable_BGSDestructibleObjectForm);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xf8) = reinterpret_cast<uintptr_t>(TESKey_vftable_BGSMessageIcon);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x110) = reinterpret_cast<uintptr_t>(TESKey_vftable_BGSPickupPutdownSounds);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x128) = reinterpret_cast<uintptr_t>(TESKey_vftable_BaseFormComponent);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x130) = reinterpret_cast<uintptr_t>(TESKey_vftable_IKeywordFormBase);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x148) = reinterpret_cast<uintptr_t>(TESKey_vftable_BGSFeaturedItemMessage);
-    TESForm_SetInitialized(arg1, 1);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESKey_vftable_TESBoundObject);
+    *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(TESKey_vftable_TESFullName);
+    *reinterpret_cast<uint64_t*>(self + 0x78) = reinterpret_cast<uintptr_t>(TESKey_vftable_BGSModelMaterialSwap);
+    *reinterpret_cast<uint8_t*>(self + 0x1a) = 0x2f;
+    *reinterpret_cast<uint64_t*>(self + 0xb8) = reinterpret_cast<uintptr_t>(TESKey_vftable_TESIcon);
+    *reinterpret_cast<uint64_t*>(self + 0xc8) = reinterpret_cast<uintptr_t>(TESKey_vftable_TESValueForm);
+    *reinterpret_cast<uint64_t*>(self + 0xd8) = reinterpret_cast<uintptr_t>(TESKey_vftable_TESWeightForm);
+    *reinterpret_cast<uint64_t*>(self + 0xe8) = reinterpret_cast<uintptr_t>(TESKey_vftable_BGSDestructibleObjectForm);
+    *reinterpret_cast<uint64_t*>(self + 0xf8) = reinterpret_cast<uintptr_t>(TESKey_vftable_BGSMessageIcon);
+    *reinterpret_cast<uint64_t*>(self + 0x110) = reinterpret_cast<uintptr_t>(TESKey_vftable_BGSPickupPutdownSounds);
+    *reinterpret_cast<uint64_t*>(self + 0x128) = reinterpret_cast<uintptr_t>(TESKey_vftable_BaseFormComponent);
+    *reinterpret_cast<uint64_t*>(self + 0x130) = reinterpret_cast<uintptr_t>(TESKey_vftable_IKeywordFormBase);
+    *reinterpret_cast<uint64_t*>(self + 0x148) = reinterpret_cast<uintptr_t>(TESKey_vftable_BGSFeaturedItemMessage);
+    TESForm_SetInitialized(self, 1);
+    return self;
 }
 }   // namespace ns_TESKey_ctor
 

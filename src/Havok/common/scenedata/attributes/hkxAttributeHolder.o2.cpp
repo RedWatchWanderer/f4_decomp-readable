@@ -3,34 +3,35 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "fields/hkxAttributeHolder.h"
 
 // @f4 0x141a87980
 namespace ns_hkxAttributeHolder_findAttributeGroupByName {
 extern uint64_t hkString_strCasecmp(uint64_t, uint64_t);
 
-uint64_t * hkxAttributeHolder_findAttributeGroupByName(int64_t argument1,int64_t argument2)
+uint64_t * hkxAttributeHolder_findAttributeGroupByName(int64_t self,int64_t name)
 {
   int value1;
   uint64_t value2;
-  int value3;
-  int64_t value4;
+  int index;
+  int64_t index2;
   uint64_t *value5;
 
-  if (argument2 == 0) {
+  if (name == 0) {
     return (uint64_t *)0x0;
   }
-  value3 = 0;
-  if (0 < *(int *)(argument1 + 0x18)) {
-    value4 = 0;
+  index = 0;
+  if (0 < ((fields::hkxAttributeHolder *)self)->m_attributeGroups_m_size) {
+    index2 = 0;
     do {
-      value5 = (uint64_t *)(*(int64_t *)(argument1 + 0x10) + value4);
+      value5 = (uint64_t *)(*(int64_t *)&((fields::hkxAttributeHolder *)self)->m_attributeGroups_m_data + index2);
       value2 = *value5 & 0xfffffffffffffffe;
-      if ((value2 != 0) && (value1 = (int)hkString_strCasecmp((uint64_t)(value2), (uint64_t)(argument2)), value1 == 0)) {
+      if ((value2 != 0) && (value1 = (int)hkString_strCasecmp((uint64_t)(value2), (uint64_t)(name)), value1 == 0)) {
         return value5;
       }
-      value3 = value3 + 1;
-      value4 = value4 + 0x18;
-    } while (value3 < *(int *)(argument1 + 0x18));
+      index = index + 1;
+      index2 = index2 + 0x18;
+    } while (index < ((fields::hkxAttributeHolder *)self)->m_attributeGroups_m_size);
   }
   return (uint64_t *)0x0;
 }

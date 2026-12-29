@@ -536,7 +536,7 @@ inline
 UPInt Format(
     const MsgFormat::Sink& result,
     const char* fmt,
-    const T1& v1,
+    const T1& matrix,
     const T2& v2,
     const T3& v3,
     const T4& v4,
@@ -546,7 +546,7 @@ UPInt Format(
 {
     MsgFormat parsed_format(result);
     parsed_format.Parse(fmt);
-    parsed_format.FormatD1(v1);
+    parsed_format.FormatD1(matrix);
     parsed_format.FormatD1(v2);
     parsed_format.FormatD1(v3);
     parsed_format.FormatD1(v4);

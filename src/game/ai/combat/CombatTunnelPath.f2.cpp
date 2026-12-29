@@ -16,10 +16,10 @@ extern float AITimer_fTimer;
 void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(void*, void*);
 unsigned int CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetClassType();
 
-void CombatTunnelPathController_ProcessEvent_CombatPathStartedEvent(__int64 a0, __int64 a1)
+void CombatTunnelPathController_ProcessEvent_CombatPathStartedEvent(__int64 a0, __int64 arEvent)
 {
     __int64 self = a0;
-    BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper((void*)(self + 0x20), (void*)(a1 + 8));
+    BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper((void*)(self + 0x20), (void*)(arEvent + 8));
     __int64 spPath = *(__int64*)(self + 0x20);
     unsigned int index = 0;
     unsigned char found = 0;

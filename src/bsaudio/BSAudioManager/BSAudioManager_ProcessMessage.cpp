@@ -771,7 +771,7 @@ public:
 
     uint64_t unk08[5];
     NiPoint3 vBeamEnd;                       // 0x30
-    uint32_t unk3c;
+    uint32_t BackupPosition_x;
     uint64_t unk40;
     struct {
         uint32_t uiFile;

@@ -3313,8 +3313,8 @@ void Scaleform_GFx_AS3_MovieRoot_ProcessLoadVarsMT(void* apArg1, Object* apArg2,
     unsigned char tmp[1024];
     if (apArg6 == 0)
     {
-        Object2* value2 = Scaleform_GFx_AS3_Instances_fl_net_URLRequest_GetUrl(apArg2->m38);
-        Scaleform_SFsprintf(tmp, 0x400, str_Can_t_open_s, value2->m0->m0);
+        Object2* url = Scaleform_GFx_AS3_Instances_fl_net_URLRequest_GetUrl(apArg2->m38);
+        Scaleform_SFsprintf(tmp, 0x400, str_Can_t_open_s, url->m0->m0);
         Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ExecuteErrorEvent(apArg2->m30, tmp);
         goto end;
     }
@@ -4712,7 +4712,7 @@ namespace ns_Scaleform_Render_ShapeDataInterface_SkipPathData {
 typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
 extern uint64_t security_cookie;
 
-void Scaleform_Render_ShapeDataInterface_SkipPathData(int64_t *argument1,uint64_t argument2)
+void Scaleform_Render_ShapeDataInterface_SkipPathData(int64_t *self,uint64_t pos)
 {
   int value1;
   uint8_t buffer48 [32];
@@ -4721,7 +4721,7 @@ void Scaleform_Render_ShapeDataInterface_SkipPathData(int64_t *argument1,uint64_
 
   frame10 = security_cookie ^ (uint64_t)buffer48;
   do {
-    value1 = (int32_t)(((Callback3R)(*(uint64_t *)(*argument1 + 0x48)))((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(buffer28)));
+    value1 = (int32_t)(((Callback3R)(*(uint64_t *)(*self + 0x48)))((uint64_t)(self), (uint64_t)(pos), (uint64_t)(buffer28)));
   } while (value1 != 0);
   return;
 }

@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysEmitterSpeedCtlr in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "shared/DispatchObject.h"
+#include "fields/NiPSysEmitter.h"
 
 // @f4 0x141c71890
 namespace ns_NiPSysEmitterSpeedCtlr_CreateClone {
@@ -169,11 +170,11 @@ struct Host {
 
 extern "C" bool NiPSysModifierCtlr_InterpTargetIsCorrectType(Host* self, Arg2* arg2);
 
-bool NiPSysEmitterSpeedCtlr_InterpTargetIsCorrectType(Host* self, Arg2* arg2) {
-    if (!NiPSysModifierCtlr_InterpTargetIsCorrectType(self, arg2)) {
+bool NiPSysEmitterSpeedCtlr_InterpTargetIsCorrectType(Host* self, Arg2* pkTarget) {
+    if (!NiPSysModifierCtlr_InterpTargetIsCorrectType(self, pkTarget)) {
         return false;
     }
-    for (Node* n = arg2->head; n; ) {
+    for (Node* n = pkTarget->head; n; ) {
         Item** pItem = &n->item;
         n = n->next;
         Item* item = *pItem;
@@ -339,9 +340,9 @@ float NiPSysEmitter_GetSpeed(C* self)
 namespace ns_NiPSysEmitter_SetSpeed {
 // movss dword ptr [rcx + 0x34], xmm1. // src: reasoned name
 
-void NiPSysEmitter_SetSpeed(void* self, float a1)
+void NiPSysEmitter_SetSpeed(void* self, float fSpeed)
 {
-    *(float*)((char*)self + 0x34) = a1;
+    ((fields::NiPSysEmitter *)self)->m_fSpeed = fSpeed;
 }
 }   // namespace ns_NiPSysEmitter_SetSpeed
 
